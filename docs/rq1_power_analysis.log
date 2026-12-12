@@ -1,0 +1,60 @@
+RQ1 power analysis on held-out test fold:
+(MDE = smallest AUC lift the registered DeLong test would reject at alpha=0.05 with the given power.)
+
+BTC:
+  n_test = 10,926, reversal rate = 0.040
+  AUC base = 0.6629, base+PD = 0.6644
+  observed delta = +0.0015 (p = 0.5096)
+  SE(delta) = 0.00235, rho(models) = 0.985
+  MDE at power 0.80 = +0.0066
+  MDE at power 0.95 = +0.0085
+  power against Δ=0.005 = 0.567
+  power against Δ=0.010 = 0.989
+  power against Δ=0.020 = 1.000
+
+ETH:
+  n_test = 10,926, reversal rate = 0.039
+  AUC base = 0.6373, base+PD = 0.6335
+  observed delta = -0.0038 (p = 0.1680)
+  SE(delta) = 0.00277, rho(models) = 0.981
+  MDE at power 0.80 = +0.0078
+  MDE at power 0.95 = +0.0100
+  power against Δ=0.005 = 0.439
+  power against Δ=0.010 = 0.951
+  power against Δ=0.020 = 1.000
+
+SOL:
+  n_test = 10,926, reversal rate = 0.052
+  AUC base = 0.5762, base+PD = 0.5770
+  observed delta = +0.0008 (p = 0.8426)
+  SE(delta) = 0.00378, rho(models) = 0.953
+  MDE at power 0.80 = +0.0106
+  MDE at power 0.95 = +0.0136
+  power against Δ=0.005 = 0.262
+  power against Δ=0.010 = 0.753
+  power against Δ=0.020 = 1.000
+
+ORDI:
+  n_test = 10,926, reversal rate = 0.005
+  AUC base = 0.5026, base+PD = 0.4869
+  observed delta = -0.0157 (p = 0.0693)
+  SE(delta) = 0.00862, rho(models) = 0.976
+  MDE at power 0.80 = +0.0242
+  MDE at power 0.95 = +0.0311
+  power against Δ=0.005 = 0.089
+  power against Δ=0.010 = 0.213
+  power against Δ=0.020 = 0.641
+
+TIA:
+  n_test = 10,926, reversal rate = 0.007
+  AUC base = 0.5983, base+PD = 0.5915
+  observed delta = -0.0069 (p = 0.5544)
+  SE(delta) = 0.01160, rho(models) = 0.940
+  MDE at power 0.80 = +0.0325
+  MDE at power 0.95 = +0.0418
+  power against Δ=0.005 = 0.072
+  power against Δ=0.010 = 0.138
+  power against Δ=0.020 = 0.407
+
+wrote <repo>\docs\rq1_power_analysis.csv
+POWER ANALYSIS COMPLETE

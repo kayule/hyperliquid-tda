@@ -1,0 +1,69 @@
+days=['20260601', '20260602', '20260603', '20260604', '20260605', '20260606']  train_days=['20260601', '20260602', '20260603', '20260604']  test_days=['20260605', '20260606']
+python.exe : <site-packages>\numpy\lib\_function_base_impl.py:
+3023: RuntimeWarning: invalid value encountered in divide
+At line:1 char:61
++ ... ython.exe"; & $py "<repo>\scripts\rq1_hl.py" -- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<home>\...tered in divide:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  c /= stddev[:, None]
+<site-packages>\numpy\lib\_function_base_impl.py:3024: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260601: freezing z-stats on 5,404 fills ...
+  day 20260601: rows so far 5,404
+<site-packages>\numpy\lib\_function_base_impl.py:3023: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>\numpy\lib\_function_base_impl.py:3024: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260602: rows so far 11,038
+<site-packages>\numpy\lib\_function_base_impl.py:3023: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>\numpy\lib\_function_base_impl.py:3024: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260603: rows so far 16,662
+<site-packages>\numpy\lib\_function_base_impl.py:3023: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>\numpy\lib\_function_base_impl.py:3024: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260604: rows so far 22,070
+<site-packages>\numpy\lib\_function_base_impl.py:3023: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>\numpy\lib\_function_base_impl.py:3024: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260605: rows so far 27,538
+<site-packages>\numpy\lib\_function_base_impl.py:3023: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>\numpy\lib\_function_base_impl.py:3024: Runtime
+Warning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260606: rows so far 32,996
+labeled n: train=22,070 test=10,926  reversal rate train=0.027 test=0.039
+
+=== RQ1 (1) discriminative ===
+AUC baseline       = 0.6373
+AUC baseline + PD  = 0.6335
+DeLong delta(PD) = -0.0038  p=0.1678
+
+=== RQ1 (2) per-PD-feature (test fold) ===
+  book_h0_entropy  cohen_d=-0.109  perm_p=0.0228
+  book_h0_max      cohen_d=+0.103  perm_p=0.0282
+  book_h0_total    cohen_d=+0.178  perm_p=0.0002
+  book_h1_max      cohen_d=-0.007  perm_p=0.8830
+  flow_h0_entropy  cohen_d=-0.023  perm_p=0.6296
+  flow_h0_max      cohen_d=-0.041  perm_p=0.4196
+  flow_h0_total    cohen_d=+0.208  perm_p=0.0000
+BH-FDR q=0.05: 4/7 PD features significant
+
+VERDICT: PD_null_on_directional_label; supporting: 4/7 per-PD-feature(s) significant under BH-FDR q=0.05
+RQ1_HL COMPLETE

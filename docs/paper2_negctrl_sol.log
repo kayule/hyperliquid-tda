@@ -1,0 +1,152 @@
+[eval] SOL 20260427..20260612 (48 files)
+[eval] 7,239,632 snapshots, 4,501,853 trades
+[eval] frozen: lag=11 theta=1.43e-03 epsilon=1146.608 stride=60
+[eval] decision points=65,215  pos_rate=8.547%
+
+########## ALIGNMENT shift=0  (REGISTERED reference — reproduces sealed result) ##########
+
+=== baseline + static-PD ===
+  folds=6  mean_lift=+0.0088  se=0.0034  t=+2.59  p=0.049  shuffle_mean_lift=+0.0008
+    fold 0: base PR-AUC=0.1275 aug=0.1318 lift=+0.0043 (n=7029, pos=301)
+    fold 1: base PR-AUC=0.1596 aug=0.1580 lift=-0.0016 (n=6897, pos=247)
+    fold 2: base PR-AUC=0.1538 aug=0.1582 lift=+0.0044 (n=7010, pos=240)
+    fold 3: base PR-AUC=0.1465 aug=0.1666 lift=+0.0201 (n=7171, pos=241)
+    fold 4: base PR-AUC=0.4853 aug=0.5025 lift=+0.0173 (n=7014, pos=1680)
+    fold 5: base PR-AUC=0.4147 aug=0.4231 lift=+0.0083 (n=6952, pos=1819)
+
+=== baseline + zigzag ===
+  folds=6  mean_lift=+0.0108  se=0.0066  t=+1.64  p=0.163  shuffle_mean_lift=-0.0004
+    fold 0: base PR-AUC=0.1275 aug=0.1347 lift=+0.0072 (n=7029, pos=301)
+    fold 1: base PR-AUC=0.1596 aug=0.1542 lift=-0.0054 (n=6897, pos=247)
+    fold 2: base PR-AUC=0.1538 aug=0.1530 lift=-0.0009 (n=7010, pos=240)
+    fold 3: base PR-AUC=0.1465 aug=0.1861 lift=+0.0396 (n=7171, pos=241)
+    fold 4: base PR-AUC=0.4853 aug=0.4918 lift=+0.0066 (n=7014, pos=1680)
+    fold 5: base PR-AUC=0.4147 aug=0.4322 lift=+0.0174 (n=6952, pos=1819)
+
+=== baseline+static + zigzag ===
+  folds=6  mean_lift=+0.0032  se=0.0043  t=+0.73  p=0.498  shuffle_mean_lift=+0.0032
+    fold 0: base PR-AUC=0.1318 aug=0.1426 lift=+0.0108 (n=7029, pos=301)
+    fold 1: base PR-AUC=0.1580 aug=0.1491 lift=-0.0089 (n=6897, pos=247)
+    fold 2: base PR-AUC=0.1582 aug=0.1666 lift=+0.0084 (n=7010, pos=240)
+    fold 3: base PR-AUC=0.1666 aug=0.1845 lift=+0.0178 (n=7171, pos=241)
+    fold 4: base PR-AUC=0.5025 aug=0.4991 lift=-0.0035 (n=7014, pos=1680)
+    fold 5: base PR-AUC=0.4231 aug=0.4175 lift=-0.0056 (n=6952, pos=1819)
+
+########## TIME-SHIFT NEGATIVE CONTROL  shift=+14821 steps (~+10.29 d)  pos_rate=8.547%  — lift MUST vanish ##########
+
+=== baseline + static-PD ===
+  folds=6  mean_lift=+0.0006  se=0.0010  t=+0.67  p=0.533  shuffle_mean_lift=-0.0004
+    fold 0: base PR-AUC=0.0211 aug=0.0209 lift=-0.0002 (n=7029, pos=139)
+    fold 1: base PR-AUC=0.0472 aug=0.0486 lift=+0.0014 (n=6897, pos=336)
+    fold 2: base PR-AUC=0.0480 aug=0.0491 lift=+0.0011 (n=7010, pos=344)
+    fold 3: base PR-AUC=0.0359 aug=0.0406 lift=+0.0047 (n=7171, pos=254)
+    fold 4: base PR-AUC=0.0310 aug=0.0296 lift=-0.0014 (n=7014, pos=222)
+    fold 5: base PR-AUC=0.0408 aug=0.0391 lift=-0.0017 (n=6952, pos=282)
+
+=== baseline + zigzag ===
+  folds=6  mean_lift=+0.0005  se=0.0008  t=+0.68  p=0.526  shuffle_mean_lift=+0.0006
+    fold 0: base PR-AUC=0.0211 aug=0.0208 lift=-0.0003 (n=7029, pos=139)
+    fold 1: base PR-AUC=0.0472 aug=0.0499 lift=+0.0027 (n=6897, pos=336)
+    fold 2: base PR-AUC=0.0480 aug=0.0461 lift=-0.0019 (n=7010, pos=344)
+    fold 3: base PR-AUC=0.0359 aug=0.0366 lift=+0.0007 (n=7171, pos=254)
+    fold 4: base PR-AUC=0.0310 aug=0.0301 lift=-0.0009 (n=7014, pos=222)
+    fold 5: base PR-AUC=0.0408 aug=0.0437 lift=+0.0029 (n=6952, pos=282)
+
+=== baseline+static + zigzag ===
+  folds=6  mean_lift=+0.0001  se=0.0006  t=+0.10  p=0.923  shuffle_mean_lift=-0.0000
+    fold 0: base PR-AUC=0.0209 aug=0.0217 lift=+0.0008 (n=7029, pos=139)
+    fold 1: base PR-AUC=0.0486 aug=0.0477 lift=-0.0008 (n=6897, pos=336)
+    fold 2: base PR-AUC=0.0491 aug=0.0475 lift=-0.0016 (n=7010, pos=344)
+    fold 3: base PR-AUC=0.0406 aug=0.0407 lift=+0.0001 (n=7171, pos=254)
+    fold 4: base PR-AUC=0.0296 aug=0.0290 lift=-0.0006 (n=7014, pos=222)
+    fold 5: base PR-AUC=0.0391 aug=0.0416 lift=+0.0025 (n=6952, pos=282)
+
+########## TIME-SHIFT NEGATIVE CONTROL  shift=-14821 steps (~-10.29 d)  pos_rate=8.547%  — lift MUST vanish ##########
+
+=== baseline + static-PD ===
+  folds=6  mean_lift=+0.0029  se=0.0025  t=+1.19  p=0.289  shuffle_mean_lift=-0.0004
+    fold 0: base PR-AUC=0.0298 aug=0.0317 lift=+0.0018 (n=7029, pos=224)
+    fold 1: base PR-AUC=0.0382 aug=0.0346 lift=-0.0036 (n=6897, pos=245)
+    fold 2: base PR-AUC=0.2670 aug=0.2693 lift=+0.0022 (n=7010, pos=2021)
+    fold 3: base PR-AUC=0.2257 aug=0.2401 lift=+0.0144 (n=7171, pos=1607)
+    fold 4: base PR-AUC=0.0532 aug=0.0546 lift=+0.0014 (n=7014, pos=346)
+    fold 5: base PR-AUC=0.0201 aug=0.0212 lift=+0.0011 (n=6952, pos=132)
+
+=== baseline + zigzag ===
+  folds=6  mean_lift=+0.0011  se=0.0012  t=+0.90  p=0.41  shuffle_mean_lift=+0.0013
+    fold 0: base PR-AUC=0.0298 aug=0.0322 lift=+0.0024 (n=7029, pos=224)
+    fold 1: base PR-AUC=0.0382 aug=0.0372 lift=-0.0009 (n=6897, pos=245)
+    fold 2: base PR-AUC=0.2670 aug=0.2650 lift=-0.0020 (n=7010, pos=2021)
+    fold 3: base PR-AUC=0.2257 aug=0.2323 lift=+0.0066 (n=7171, pos=1607)
+    fold 4: base PR-AUC=0.0532 aug=0.0535 lift=+0.0004 (n=7014, pos=346)
+    fold 5: base PR-AUC=0.0201 aug=0.0204 lift=+0.0003 (n=6952, pos=132)
+
+=== baseline+static + zigzag ===
+  folds=6  mean_lift=-0.0012  se=0.0010  t=-1.21  p=0.279  shuffle_mean_lift=-0.0002
+    fold 0: base PR-AUC=0.0317 aug=0.0319 lift=+0.0002 (n=7029, pos=224)
+    fold 1: base PR-AUC=0.0346 aug=0.0364 lift=+0.0018 (n=6897, pos=245)
+    fold 2: base PR-AUC=0.2693 aug=0.2643 lift=-0.0049 (n=7010, pos=2021)
+    fold 3: base PR-AUC=0.2401 aug=0.2376 lift=-0.0025 (n=7171, pos=1607)
+    fold 4: base PR-AUC=0.0546 aug=0.0546 lift=-0.0000 (n=7014, pos=346)
+    fold 5: base PR-AUC=0.0212 aug=0.0195 lift=-0.0016 (n=6952, pos=132)
+
+########## TIME-SHIFT NEGATIVE CONTROL  shift=+31607 steps (~+21.95 d)  pos_rate=8.547%  — lift MUST vanish ##########
+
+=== baseline + static-PD ===
+  folds=6  mean_lift=-0.0007  se=0.0014  t=-0.52  p=0.627  shuffle_mean_lift=-0.0026
+    fold 0: base PR-AUC=0.4306 aug=0.4257 lift=-0.0049 (n=7029, pos=2237)
+    fold 1: base PR-AUC=0.1152 aug=0.1200 lift=+0.0048 (n=6897, pos=713)
+    fold 2: base PR-AUC=0.0208 aug=0.0212 lift=+0.0004 (n=7010, pos=136)
+    fold 3: base PR-AUC=0.0340 aug=0.0340 lift=+0.0001 (n=7171, pos=286)
+    fold 4: base PR-AUC=0.0508 aug=0.0487 lift=-0.0021 (n=7014, pos=365)
+    fold 5: base PR-AUC=0.0406 aug=0.0381 lift=-0.0025 (n=6952, pos=280)
+
+=== baseline + zigzag ===
+  folds=6  mean_lift=-0.0008  se=0.0007  t=-1.12  p=0.313  shuffle_mean_lift=-0.0020
+    fold 0: base PR-AUC=0.4306 aug=0.4269 lift=-0.0036 (n=7029, pos=2237)
+    fold 1: base PR-AUC=0.1152 aug=0.1157 lift=+0.0005 (n=6897, pos=713)
+    fold 2: base PR-AUC=0.0208 aug=0.0194 lift=-0.0015 (n=7010, pos=136)
+    fold 3: base PR-AUC=0.0340 aug=0.0342 lift=+0.0003 (n=7171, pos=286)
+    fold 4: base PR-AUC=0.0508 aug=0.0492 lift=-0.0016 (n=7014, pos=365)
+    fold 5: base PR-AUC=0.0406 aug=0.0416 lift=+0.0010 (n=6952, pos=280)
+
+=== baseline+static + zigzag ===
+  folds=6  mean_lift=+0.0002  se=0.0009  t=+0.20  p=0.849  shuffle_mean_lift=-0.0004
+    fold 0: base PR-AUC=0.4257 aug=0.4249 lift=-0.0008 (n=7029, pos=2237)
+    fold 1: base PR-AUC=0.1200 aug=0.1179 lift=-0.0020 (n=6897, pos=713)
+    fold 2: base PR-AUC=0.0212 aug=0.0204 lift=-0.0009 (n=7010, pos=136)
+    fold 3: base PR-AUC=0.0340 aug=0.0334 lift=-0.0006 (n=7171, pos=286)
+    fold 4: base PR-AUC=0.0487 aug=0.0497 lift=+0.0011 (n=7014, pos=365)
+    fold 5: base PR-AUC=0.0381 aug=0.0424 lift=+0.0043 (n=6952, pos=280)
+
+########## TIME-SHIFT NEGATIVE CONTROL  shift=-31607 steps (~-21.95 d)  pos_rate=8.547%  — lift MUST vanish ##########
+
+=== baseline + static-PD ===
+  folds=6  mean_lift=+0.0000  se=0.0016  t=+0.02  p=0.985  shuffle_mean_lift=+0.0006
+    fold 0: base PR-AUC=0.3473 aug=0.3484 lift=+0.0011 (n=7029, pos=2465)
+    fold 1: base PR-AUC=0.1367 aug=0.1392 lift=+0.0024 (n=6897, pos=1075)
+    fold 2: base PR-AUC=0.0190 aug=0.0197 lift=+0.0007 (n=7010, pos=133)
+    fold 3: base PR-AUC=0.0359 aug=0.0385 lift=+0.0026 (n=7171, pos=240)
+    fold 4: base PR-AUC=0.0595 aug=0.0517 lift=-0.0078 (n=7014, pos=371)
+    fold 5: base PR-AUC=0.0357 aug=0.0369 lift=+0.0012 (n=6952, pos=234)
+
+=== baseline + zigzag ===
+  folds=6  mean_lift=-0.0009  se=0.0008  t=-1.13  p=0.308  shuffle_mean_lift=-0.0002
+    fold 0: base PR-AUC=0.3473 aug=0.3443 lift=-0.0030 (n=7029, pos=2465)
+    fold 1: base PR-AUC=0.1367 aug=0.1373 lift=+0.0005 (n=6897, pos=1075)
+    fold 2: base PR-AUC=0.0190 aug=0.0204 lift=+0.0014 (n=7010, pos=133)
+    fold 3: base PR-AUC=0.0359 aug=0.0348 lift=-0.0010 (n=7171, pos=240)
+    fold 4: base PR-AUC=0.0595 aug=0.0559 lift=-0.0037 (n=7014, pos=371)
+    fold 5: base PR-AUC=0.0357 aug=0.0358 lift=+0.0002 (n=6952, pos=234)
+
+=== baseline+static + zigzag ===
+  folds=6  mean_lift=+0.0010  se=0.0008  t=+1.20  p=0.282  shuffle_mean_lift=+0.0004
+    fold 0: base PR-AUC=0.3484 aug=0.3479 lift=-0.0005 (n=7029, pos=2465)
+    fold 1: base PR-AUC=0.1392 aug=0.1399 lift=+0.0007 (n=6897, pos=1075)
+    fold 2: base PR-AUC=0.0197 aug=0.0199 lift=+0.0002 (n=7010, pos=133)
+    fold 3: base PR-AUC=0.0385 aug=0.0374 lift=-0.0011 (n=7171, pos=240)
+    fold 4: base PR-AUC=0.0517 aug=0.0563 lift=+0.0046 (n=7014, pos=371)
+    fold 5: base PR-AUC=0.0369 aug=0.0390 lift=+0.0021 (n=6952, pos=234)
+
+[eval] registered test complete.
+PYEXIT_SOL=0

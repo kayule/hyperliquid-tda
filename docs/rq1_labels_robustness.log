@@ -1,0 +1,15 @@
+RQ1 label-robustness: event-time (primary) vs materiality (secondary)
+
+  BTC  event_time   n_test=10,926  rate=0.040  AUC base=0.6629  +PD=0.6644  Δ=+0.0016  p=0.508  
+  BTC  materiality  n_test= 9,273  rate=0.199  AUC base=0.7393  +PD=0.7391  Δ=-0.0001  p=0.761  δ*=2.6bps
+  ETH  event_time   n_test=10,926  rate=0.039  AUC base=0.6373  +PD=0.6335  Δ=-0.0038  p=0.168  
+  ETH  materiality  n_test= 9,167  rate=0.230  AUC base=0.7198  +PD=0.7196  Δ=-0.0002  p=0.746  δ*=2.8bps
+  SOL  event_time   n_test=10,926  rate=0.052  AUC base=0.5762  +PD=0.5770  Δ=+0.0008  p=0.840  
+  SOL  materiality  n_test= 9,128  rate=0.245  AUC base=0.6791  +PD=0.6786  Δ=-0.0004  p=0.306  δ*=3.3bps
+  ORDI  event_time   n_test=10,926  rate=0.005  AUC base=0.5026  +PD=0.4869  Δ=-0.0157  p=0.069  
+  ORDI  materiality  n_test= 3,166  rate=0.171  AUC base=0.7370  +PD=0.7320  Δ=-0.0050  p=0.035  δ*=8.2bps
+  TIA  event_time   n_test=10,926  rate=0.007  AUC base=0.5984  +PD=0.5915  Δ=-0.0069  p=0.552  
+  TIA  materiality  n_test= 4,865  rate=0.196  AUC base=0.7465  +PD=0.7461  Δ=-0.0003  p=0.763  δ*=5.6bps
+
+wrote <repo>\docs\rq1_labels_robustness.csv
+LABELS ROBUSTNESS COMPLETE

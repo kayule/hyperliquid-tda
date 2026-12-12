@@ -1,0 +1,22 @@
+loading 3 day files for BTC ...
+  book snapshots: 472,174
+  valid anchors: 500/500
+
+=== PD_book characterization (HL real depth) ===
+H0 max persistence: real median=1.828 (sd 0.207)  shuffled median=1.832
+H1 max persistence: real median=0.175 (sd 0.102)  shuffled median=0.345
+non-trivial H1 (>0.5*medianH0): real=0.0%
+feature variance (real): H0_max sd=0.207, H1_max sd=0.102 -> VARYING
+
+=== predictive probe: Spearman vs next-30s |mid move| (bps) ===
+  baseline |L1 imbalance|: rho=+0.0112
+  h0_max_persistence           real rho=-0.0339  shuffled rho=+0.0224
+  h0_total_persistence         real rho=+0.1266  shuffled rho=+0.1202
+  h0_persistence_entropy       real rho=+0.1069  shuffled rho=+0.0138
+  h1_max_persistence           real rho=-0.0079  shuffled rho=-0.0202
+  h1_total_persistence         real rho=+0.0283  shuffled rho=-0.0154
+
+best |PD_book rho|=0.1266  vs |imbalance rho|=0.0112  vs best shuffled=0.1202
+VERDICT: weak_or_no_marginal_signal
+wrote <repo>\docs\pd_book_validation_btc.csv
+PD_BOOK VALIDATION COMPLETE

@@ -1,0 +1,2 @@
+coin,n_train,n_test,rev_rate_test,auc_baseline,auc_baseline_pd,delong_delta,delong_p,n_pd_sig_bhfdr,verdict
+SOL,22070,10926,0.052352187442796995,0.5762069083128577,0.5769695945352696,0.0007626862224119346,0.8402752364128154,1,PD_null_on_directional_label

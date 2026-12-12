@@ -1,0 +1,100 @@
+Paper 2 — registration record
+(separate file; the anchored plan paper2_zigzag_ofi_plan.md must not be edited)
+
+OSF registration: https://osf.io/6gbkd
+OSF DOI:          10.17605/OSF.IO/6GBKD
+schema:           Open-Ended Registration
+status:           embargoed
+registered:       2026-06-22
+
+pinned commit:    e06dcef71109233d4c3d18c4d43da58e6794afd1
+plan sha256:      16735105093a9c946f28becaf26d02576413b24db4a06b9a6a2f95aea70ac796
+anchor sha256:    1c828bbef69b6e9cfd4545fd6f9289a5b4b8363c4fd33fa26140725cc1fb5128
+OTS proof:        docs/paper2_prereg_anchor.txt.ots (4/4 calendars; upgrade for Bitcoin block)
+
+Relationship to Paper 1: separate registration (Paper 1 = osf.io/wy2q9). Paper 2
+does not amend or supersede Paper 1; it tests the dynamic-topology question Paper 1
+raised. Any post-registration changes are recorded as deviations here, never edited
+back into the anchored protocol document.
+
+
+DEVIATIONS FROM THE REGISTRATION
+(mirrored in paper2/main.tex, sec. Protocol deviations; the anchored plan is unchanged)
+
+1. The headline is a registered SECONDARY comparison, not the primary. The registered
+   primary hypothesis (dynamic zigzag beats static persistence) is a clean null on
+   BTC/ETH/SOL. The static-over-baseline lift was a registered secondary contrast that
+   returned an unexpected positive; the paper is framed around it, stated explicitly as
+   not the pre-specified prediction.
+
+2. The time-shift negative control was added post-registration. The plan specified only
+   the feature-permutation shuffle control; on obtaining the surprising positive we added
+   a time-shift control (labels decoupled from features by +/-10.29 and +/-21.95 days) to
+   distinguish real signal from look-ahead leakage. Reported as a post-hoc robustness
+   analysis.
+
+3. All scale/coarsening, zigzag hyperparameter-sweep, rich-baseline, and
+   information-ceiling analyses are EXPLORATORY: run after the registered result with
+   researcher-chosen grids/parameters; no confirmatory inference is drawn from them
+   beyond robustness of the registered findings.
+
+4. Decision-point spacing (60 s) and a single evaluated horizon (H = 30 s, of the
+   registered {5, 30, 300} s set) are tractability choices -- disclosed, and not tuned to
+   the outcome.
+
+5. The planned 56-day extension was NOT used as the final window. Post-2026-06-12
+   collector data showed a recorder degradation (capture rate fell ~4x while still
+   "running"), so the 47-day window (2026-04-27..2026-06-12) is the final evaluation
+   window; the degradation is stated as a data limitation, not analyzed.
+
+6. The implemented microstructure baseline is slightly thinner than the plan prose:
+   trailing aggregated OFI sums (touch-level and total) rather than per-level "OFI
+   levels", and no explicit book-slope feature. Minor; the 9-feature set is the
+   registered baseline on which all results stand.
+
+None of these alter the anchored protocol document (paper2_zigzag_ofi_plan.md), which
+remains immutable and unchanged.
+
+
+DATED DOCUMENTATION UPDATE — 2026-12-09
+The preceding record is preserved verbatim as historical text. This addendum
+supersedes its stale framing/status instructions; it does not amend the anchored
+plan and is not a new OSF registration.
+
+1. Framing in SSRN v2: the headline is the registered primary null (dynamic
+   zigzag versus static persistence). The registered secondary static-over-baseline
+   positive is reported with qualifications, not as the primary contribution.
+
+2. The v2 paper lists seven deviations. In addition to the earlier six topics,
+   it records the post-registration prefix-invariance implementation audit.
+   Its exploratory-analysis disclosure also explicitly covers horizon sensitivity,
+   ablations, economic significance, estimator and sequence-model checks, and
+   GARCH, attribution and directional-split analyses. The time-shift placebo
+   tests incorrect temporal alignment; it is not a stand-alone look-ahead test.
+   See paper2/main.tex, section "Protocol deviations from the registration".
+
+3. The OpenTimestamps proofs were upgraded on 2026-12-08. The included Paper 2
+   proof attests to Bitcoin block 954731 (2026-06-21 18:38 UTC); the instruction
+   above to upgrade for a Bitcoin block is historical. Verification procedures
+   and limitations are in docs/README.md. Timestamp evidence does not establish
+   the date of first data inspection or execution of a particular analysis.
+
+4. The status "embargoed" above is the recorded registration status. A sign-in
+   redirect is not sufficient evidence of a current embargo or its end date.
+   No new public-access claim or embargo end date is made in this update.
+
+5. The anchored plan records a descriptive BTC smoke check on 2026-06-01,
+   without a model. Under the reported 14/5/5-day rolling folds starting
+   2026-04-27, that day belongs to fold 4's test interval, May 31 through June 4
+   (zero-based numbering, UTC), despite being called a train day in the plan.
+   Paper 1 also used June 1–6. This is prior exposure to reused dates, not
+   evidence here of outcome-driven tuning. See docs/PROVENANCE.md.
+
+6. The post-June-12 reduction in recorded cadence is a coverage limitation;
+   its cause is not established by the available documentation. The earlier
+   attribution to recorder degradation should not be treated as a causal finding.
+
+7. The Discussion's blanket ±0.003 placebo bound does not apply to the ETH
+   feature-permutation residual: the saved log records +0.0069. ERRATA.md
+   distinguishes this from the large time-shift placebos. No historical results
+   or anchored files have been rewritten by this documentation update.

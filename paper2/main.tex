@@ -1,0 +1,1076 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={Does temporal topology add information beyond static snapshots? A pre-registered controlled study of zigzag persistence for short-horizon tail-move prediction on Hyperliquid perpetuals},
+  pdfauthor={Aleksei Karpov},
+  pdfsubject={Pre-registered evaluation of zigzag persistence for short-horizon tail-move prediction},
+  pdfkeywords={topological data analysis, zigzag persistence, order-flow imbalance, tail risk, pre-registration, Hyperliquid}
+}
+\usepackage[round]{natbib}
+\usepackage{microtype}
+\usepackage{authblk}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=*,topsep=2pt,itemsep=1pt}
+\graphicspath{{figures/}{../docs/figures/}}
+
+\newcommand{\ofi}{\textnormal{\textsc{ofi}}}
+\newcommand{\prauc}{\textnormal{\textsc{pr-auc}}}
+\newcommand{\auc}{\textnormal{\textsc{auc}}}
+\newcommand{\Hzero}{$H_0$}
+\newcommand{\Hone}{$H_1$}
+\newcommand{\staticpd}{PD$_{\mathrm{static}}$}
+\newcommand{\zigzag}{ZZ}
+\newcommand{\dPR}{\ensuremath{\Delta\mathrm{PR\mbox{-}AUC}}}
+
+\title{Does temporal topology add information beyond static snapshots? \\
+A pre-registered controlled study of zigzag persistence for \\
+short-horizon tail-move prediction on Hyperliquid perpetuals}
+\author[1]{Aleksei Karpov}
+\affil[1]{Independent researcher}
+\date{June 2026; revised August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We pre-register (OSF
+\href{https://doi.org/10.17605/OSF.IO/6GBKD}{10.17605/OSF.IO/6GBKD},
+OpenTimestamps-anchored) a purged, embargoed walk-forward test of whether the
+\emph{temporal} topology of order flow --- zigzag persistence
+\citep{carlsson2010zigzag} of an order-flow-imbalance (\ofi) delay embedding ---
+adds short-horizon tail-move information beyond static per-window persistence.
+On $\approx$47 days of Hyperliquid BTC/ETH/SOL data, the registered primary
+contrast is null on all three symbols: $\dPR=-0.0008$, $+0.0031$, and
+$+0.0032$ (all $p>0.07$). Post-registration analyses leave this conclusion
+unchanged across coarser grids, multiple zigzag scales and frame/window choices,
+alternative estimators, a raw-\ofi{} sequence baseline, and a richer
+persistence-image/landscape vectorization. A registered secondary contrast finds
+that static persistence lifts \prauc{} over a compact nine-feature
+microstructure baseline by $+0.018$, $+0.020$, and $+0.009$. Feature-permutation
+and large time-shift placebos collapse this association, but only BTC survives
+strict per-coin correction. Against a richer thirty-feature \ofi{}-dynamics
+baseline the residual remains significant only on BTC ($+0.0055$, $p{=}0.023$),
+and a HAR realized-volatility baseline absorbs roughly half of the original
+lift. About $78\,\%$ of positives occur in one shared volatility surge. We
+therefore interpret the registered result as evidence that this temporal-topology
+construction adds no detectable information beyond its static counterpart. The
+secondary static residual is better read as a compact, regime-dependent summary
+of short-horizon flow activity and volatility than as a robustly distinct
+topological precursor. Scope is limited to one venue, a $\sim538\,\mathrm{ms}$
+snapshot feed, and the tested vectorizations; all mechanism analyses are
+exploratory.
+
+\medskip
+\noindent\textbf{Keywords:} topological data analysis, zigzag persistence,
+order-flow imbalance, market microstructure, tail risk, short-horizon volatility,
+pre-registration, perpetual futures, Hyperliquid.
+
+\noindent\textbf{JEL:} C52, C58, G14.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A companion study \citep{karpov2026static} pre-registered and reported a controlled
+null: \emph{static}, per-frame Vietoris--Rips persistence of three standard
+order-book and trade-flow constructions does not add discriminative power over a
+microstructure baseline for event-time maker-order reversals on Hyperliquid
+perpetuals. That null is about \emph{snapshots} of topology. It leaves open the
+question this paper asks: does the \emph{way that topology moves over time} carry
+information that a single snapshot does not?
+
+The motivation is mechanistic. A violent price move --- a liquidation cascade ---
+is a self-exciting loop: price moves, positions breach maintenance margin, forced
+market orders consume resting depth, price moves further. Critical-transition
+theory \citep{scheffer2009early} predicts that systems approaching such a tipping
+point exhibit characteristic dynamical signatures: rising turnover of transient
+structure (``flickering'') and the breakdown of a stable configuration. If order
+flow has a topological fingerprint of this kind, it should appear in the
+\emph{evolution} of the flow's shape, not in any one snapshot. We are careful, however,
+not to over-claim the cascade framing: the archive carries no liquidation stream, so we
+do not label cascades but a fully computable \emph{tail mid-move onset}
+(\S\ref{sec:target}) --- a $99$th-percentile $|r_H|$ event, correlated with but not
+identical to a liquidation cascade. The cascade picture motivates \emph{why} temporal
+flow-geometry might carry precursor information; the registered claim is only about
+predicting the tail-move proxy.
+
+Measuring ``topology over time'' rigorously requires more than computing a
+persistence diagram per frame and differencing the results: that silently assumes
+the feature in frame $t$ is the same feature as in frame $t{+}1$, an unsolved
+matching problem. \emph{Zigzag persistence} \citep{carlsson2010zigzag,
+carlsson2009zigzagvis} solves exactly this. By interleaving inclusions
+$X_0 \hookrightarrow X_0 \cup X_1 \hookleftarrow X_1 \hookrightarrow \cdots$ it
+returns genuine cross-time bars: a feature that persists coherently across frames
+is one bar, and its death marks the moment the structure breaks. This is the
+rigorous form of the precursor idea, and it is the construction we register and
+test.
+
+\paragraph{Contribution.} We pre-register and execute a purged, embargoed
+walk-forward evaluation of whether zigzag persistence of an \ofi{} delay embedding
+predicts tail-move onset on BTC, ETH, and SOL, against (i) a nine-feature
+microstructure baseline and (ii) the static per-window persistence it generalizes
+(the registered primary contrast). We report two findings, both replicated across
+the three symbols under the same as-of, purged, and embargoed design:
+\begin{enumerate}
+\item \textbf{The registered primary hypothesis is not supported (null $3/3$):}
+dynamic zigzag topology produces no detectable held-out \prauc{} improvement over
+static persistence on any symbol.
+\item \textbf{The registered secondary contrast is positive but fragile:} static
+\ofi{}-topology lifts \prauc{} over the compact microstructure baseline on all
+three symbols nominally, but only BTC survives strict per-coin correction.
+\end{enumerate}
+We treat the positive with the skepticism a surprising significant effect deserves: it is
+small, survives strict per-coin Bonferroni and a richer-baseline uniqueness check on
+\emph{BTC alone}, sits mostly in one shared late-window volatility regime, and carries no
+working mechanism (the flickering feature it was built on is inert). Its temporal
+alignment survives explicit placebos, while its causal interpretation rests on the
+as-of feature construction and the purge/embargo safeguards rather than on those
+placebos alone.
+The contribution is the registered null; the positive is a deliberately subordinated,
+largely-exploratory secondary, and every mechanistic interpretation is labelled as such.
+
+\section{Related work}\label{sec:related}
+
+Topological data analysis of financial time series has a substantial exploratory
+literature. The closest methodological ancestor is \citet{pereira2015persistent},
+who pioneered sliding-window delay-embedding $\to$ persistence diagram $\to$
+summary-statistic features for time-series classification, including a financial
+application; our static-persistence features are in that family.
+\citet{majumdar2020clustering} apply TDA features with random forests to classify
+and cluster financial time series and report that topology helps. Our scope and
+discipline differ in ways that reconcile their positive with our results: their
+tasks are coarse classification/clustering of whole series, without a competitive
+microstructure baseline, pre-registration, or out-of-sample leakage controls;
+ours is high-frequency tail-onset prediction against a strong baseline with a
+frozen protocol. Topology can help coarse regime identification and still add
+little, or add only through a specific channel, for high-frequency prediction ---
+which is what we find. TDA-for-crash-warning work \citep{gidea2018topological}
+typically shows a norm rising before a \emph{known} crash, in sample; we avoid
+that failure mode by an embargoed, purged, out-of-sample design with explicit
+negative controls. Sliding-window persistence of a delay embedding follows the
+SW1PerS construction \citep{perea2015sw1pers, takens1981detecting}; \ofi{} as the
+flow variable follows \citet{cont2014ofi}; the purged/embargoed walk-forward is
+\citet{lopezdeprado2018advances}; the early-warning framing is
+\citet{scheffer2009early}.
+
+\paragraph{Scope of the dynamic construction.} We test one construction --- union
+zigzag of an \ofi{} delay embedding --- because it is the most direct dynamic
+generalization of the static per-window persistence it is compared against. Richer
+temporal-topology formalisms, notably multiparameter persistence
+\citep{carlsson2009multidim} and level-set / real-valued zigzag
+\citep{carlsson2009zigzagvis}, are natural extensions but introduce additional
+hyperparameters and computational cost beyond the scope of a pre-registered
+evaluation; we leave them to future work.
+
+\section{Data}\label{sec:data}
+
+We use $\approx$47 days (2026-04-27 to 2026-06-12) of public Hyperliquid
+\texttt{l2Book} (20-level depth) and \texttt{trades} WebSocket data, recorded
+continuously by an independent collector, for BTC, ETH, and SOL perpetuals. The
+depth feed is a throttled snapshot at a $\sim$538\,ms median cadence (identical
+across symbols, i.e.\ a polling clock rather than an event stream); we document
+in \citet{karpov2026static} that this cadence resolves second-to-minute structure
+but caps sub-second dynamics. Each level carries price, size, and an order count.
+The feed contains no order identities, no per-account data, and --- relevant here
+--- no open interest, funding, or explicit liquidation flags; this constrains the
+target to a label-free construction (\S\ref{sec:target}).
+
+\section{Target: label-free tail-move onset}\label{sec:target}
+
+Because the archive has no liquidation labels, we do not label ``cascades''; we
+label a fully computable \emph{tail mid-move onset}. On a uniform 1\,s grid we take
+the as-of mid price $m(t)$ (latest depth snapshot at or before $t$; no look-ahead),
+form the $H$-horizon log return $r_H(t) = \log m(t{+}H) - \log m(t)$, and freeze a
+tail threshold $\theta_H$ as the 99th percentile of $|r_H|$ on the train fold only.
+A tail \emph{event} at $s$ is $|r_H(s)| \geq \theta_H$ (either direction); a tail
+\emph{onset} is an event whose immediately preceding non-overlapping $H$-window
+was \emph{not} an event, so we label the start of a burst rather than its
+continuation. The decision-time label is $y(t)=1$ iff an onset occurs in the
+prediction window $(t{+}\delta,\, t{+}\delta{+}H]$, where $\delta \geq H$ is an
+embargo that prevents the feature window from overlapping the move that defines the
+label. The registered run uses $H=30$\,s, $\delta=H$, and decision points every
+60\,s. The positive class is rare and clustered (BTC 7.27\%, ETH 7.05\%, SOL
+8.55\% over 65{,}215 decision points\footnote{Fewer than the $\approx$67{,}700 a
+naive 47-day $\times$ 1440-per-day count would give: decision points in the final
+$\delta{+}2H$ of the window have undeterminable labels and are dropped, as are
+points with non-finite features or labels from any feed gaps.}), which dictates
+precision--recall rather than ROC as the primary metric \citep{saito2015precision}.
+
+\section{Features}\label{sec:features}
+
+\paragraph{Microstructure baseline (9 features).} All ex-ante (as-of book state at
+or before $t$; trailing windows look only backward): touch and depth imbalance,
+relative spread, order count (the depth feed's per-level order count), trailing
+realized volatility, trailing touch-level and total \ofi{}, trade count, and
+signed trade notional.
+
+\paragraph{Base signal for topology.} Multi-level \ofi{}
+\citep{cont2014ofi} --- the signed depth change at each price level between
+consecutive snapshots, the clean pressure-side flow variable --- bucketed onto the
+decision grid.
+
+\paragraph{Static persistence (\staticpd{}, 8 features).} Over a trailing window we
+Takens-embed the \ofi{} signal \citep{takens1981detecting} (embedding lag chosen by
+the first minimum of average mutual information on the train fold,
+\citealp{fraser1986independent}) and compute the Vietoris--Rips \Hzero{}/\Hone{}
+persistence of the resulting point cloud, summarized by four scale-aware scalars
+each (max persistence, persistence entropy, total persistence, feature count).
+This is the static, per-window analogue the dynamic construction must beat.
+
+\paragraph{Zigzag persistence (\zigzag{}, the registered novelty).} Over the same
+trailing window we split the embedding into contiguous time-frames $F_0,\dots,
+F_{K-1}$ and build the union zigzag
+$\mathrm{VR}(F_0) \to \mathrm{VR}(F_0 \cup F_1) \leftarrow \mathrm{VR}(F_1) \to
+\cdots$ at a fixed scale $\varepsilon$ frozen on the train fold (a quantile of
+train-window pairwise distances), then compute its zigzag homology
+\citep{carlsson2010zigzag} with Dionysus 2 \citep{morozov2017dionysus}. A loop that
+persists coherently across frames is one long bar; a stable structural loop
+breaking is a long bar that dies before the window end. We summarize the barcode by
+the same per-dimension statistics as \staticpd{}, plus two early-warning signals
+the construction is designed to expose: the death fraction of the longest \Hone{}
+bar (structural-bar death) and the fraction of short bars (flickering).
+
+\section{Registered specification and statistical procedure}\label{sec:spec}
+
+The protocol --- target, threshold rule, feature constructions, leakage controls,
+and the three comparisons below --- was frozen and SHA-256-anchored, with an
+OpenTimestamps proof, before any test-fold evaluation (OSF
+\href{https://doi.org/10.17605/OSF.IO/6GBKD}{10.17605/OSF.IO/6GBKD}). Deviations
+are recorded in \S\ref{sec:deviations}; the frozen plan is immutable.
+
+\paragraph{Estimator and metric.} For each comparison a histogram gradient-boosted
+tree is trained on the baseline feature matrix and on the baseline augmented with
+an extra feature block; the registered statistic is the incremental held-out
+\prauc{} (denoted $\dPR$), positive when the added block helps. The augmented model
+uses the concatenation, so it is a like-for-like superset comparison. The tree
+configuration is frozen at registration (max.\ 31 leaves, min.\ 100 samples per
+leaf, learning rate 0.05, 300 iterations, $L_2 = 1$) with \emph{early stopping
+disabled on purpose}: the library's early-stopping holdout is a \emph{shuffled}
+split, which would leak serial correlation across the embargo in a time-series
+setting, so we fix the iteration count instead.
+
+\paragraph{The \dPR{} statistic and its test.} We compute \prauc{} \emph{per fold} (one
+value on each test fold's scores) and define $\dPR$ as the mean over the $K{=}6$ folds of
+the per-fold (augmented $-$ baseline) difference --- a \emph{mean-of-fold} statistic, not a
+single \prauc{} on pooled out-of-fold scores. The two diverge under the fold base-rate
+heterogeneity documented in \S\ref{sec:results-multiplicity}, so we state the definition
+wherever it matters: the registered $\dPR$ and Table~\ref{tab:main} are mean-of-fold,
+whereas the operating-point table (\S\ref{sec:results-econ}) uses \emph{pooled-OOF}
+\prauc{} and is labelled as such (both at the registered $60$\,s decision stride). The
+reported $p$ is the two-sided one-sample $t$-test of the six per-fold differences against
+zero --- there is no exact parametric test for a \prauc{} difference (DeLong is for ROC),
+so the fold is the resampling unit, and the block/wild bootstraps of
+\S\ref{sec:results-multiplicity} are the non-parametric companions (with the small-$G$
+caveat noted there). ``shuffle'' in Table~\ref{tab:main} is the same mean-of-fold $\dPR$
+after the extra block is row-permuted (the feature-permutation control); a genuine effect
+collapses there.
+
+\paragraph{Cross-validation.} Purged, embargoed walk-forward
+\citep{lopezdeprado2018advances}: 6 folds (14-day train, 5-day test, 5-day step).
+The purge drops any train point whose label window reaches forward into (or within
+the embargo of) the test fold; the label's full forward reach from a decision time is
+$\delta + 2H$ --- the embargo/gap $\delta$, the $H$-wide prediction window
+$(t{+}\delta, t{+}\delta{+}H]$, and the onset detector's own $H$-step forward return (the
+latest in-window onset, at $t{+}\delta{+}H$, needs $m(\cdot{+}H)$) --- which equals $3H$ at
+the registered $\delta{=}H$. A per-fold assertion verifies no train label window overlaps the
+embargoed test span. The embedding hyperparameters (AMI lag and the \zigzag{} scale
+$\varepsilon$) and the tail threshold $\theta_H$ are frozen \emph{once} on the
+initial train portion $[\text{start},\text{train-end})$ --- which equals the first
+fold's training window and, by construction, contains no test-fold data from any fold
+--- and applied unchanged across folds; they are not re-fit per fold. Because the
+freeze window holds no test data and $\theta_H$ defines labels identically for the
+baseline and augmented models (so any threshold choice cancels in the incremental
+contrast), this global freeze cannot use test outcomes to tune the lift.
+
+\paragraph{Three registered comparisons.}
+(1) baseline vs.\ baseline $+$ \staticpd{};
+(2) baseline vs.\ baseline $+$ \zigzag{};
+(3) baseline $+$ \staticpd{} vs.\ baseline $+$ \staticpd{} $+$ \zigzag{} ---
+\textbf{the registered primary}: does \emph{dynamic} topology add anything over
+\emph{static}?
+
+\paragraph{Controls.} (a) A feature-permutation \emph{placebo}: row-permute
+the extra block, breaking its alignment with the labels. (b) A \emph{time-shift
+placebo} (added post-registration,
+\S\ref{sec:deviations}): re-evaluate with labels shifted by $\pm 10.29$ and
+$\pm 21.95$ days relative to the features (large, non-integer-day offsets: far
+exceeding the horizon and embargo so features and labels are fully decoupled, and
+non-integer in days so intraday seasonality is broken too). The shift is a
+\emph{cyclic} roll of the label vector, so it discards no data and merely introduces
+a single short seam where the series wraps; the offsets are kept well inside the
+47-day span so that seam is a negligible fraction of the points. Both placebos ask
+whether the measured lift depends on the registered feature--label alignment. They
+do \emph{not}, by themselves, distinguish a causal predictor from correctly aligned
+look-ahead leakage, because either would collapse after permutation or a large shift.
+The leakage safeguards are instead structural: every feature at decision time $t$
+uses only observations timestamped at or before $t$, preprocessing is frozen on
+train data, and fold-level assertions enforce the complete label look-ahead plus
+embargo before each test span. A post-registration implementation audit strengthens
+the first safeguard: at four sampled decision times on each of BTC, ETH, and SOL,
+we recompute the microstructure, static-persistence, and zigzag blocks after physically
+truncating the input stream at $t$. All 36 block--cutoff comparisons reproduce the
+full-stream row exactly (maximum absolute difference zero; script
+\path{scripts/paper2_prefix_audit.py}, log \path{docs/paper2_prefix_audit.log}).
+This verifies prefix invariance of the implemented feature path; it is not evidence
+for a causal market mechanism.
+
+\section{Results}\label{sec:results}
+
+\subsection{Registered primary: dynamic does not beat static
+(\texorpdfstring{null $3/3$}{null 3/3})}
+\label{sec:results-primary}
+
+Adding zigzag persistence on top of static persistence does not improve held-out
+\prauc{} on any symbol (Table~\ref{tab:main}, last row): $\dPR = -0.0008$
+($p{=}0.79$) on BTC, $+0.0031$ ($p{=}0.078$) on ETH, $+0.0032$ ($p{=}0.498$) on
+SOL. The pre-registered hypothesis --- that tracking flow topology across time adds
+information beyond a static snapshot --- is not supported on any of the three
+symbols. The ``temporal-coherence'' machinery, the reason zigzag was registered,
+produces no detectable incremental gain over static per-window persistence.
+
+\subsection{Registered secondary: a small static-over-baseline lift}
+\label{sec:results-static}
+
+Unexpectedly, both topological blocks add over the microstructure baseline taken
+alone (Table~\ref{tab:main}). For scale, the nine-feature baseline is itself far above
+the random floor --- its pooled out-of-fold \prauc{} is $0.212$ (BTC), $0.263$ (ETH),
+and $0.248$ (SOL), against a positive base rate (the random-classifier \prauc{}) of
+$7.3$/$7.0$/$8.6\%$. Static \ofi{}-topology lifts held-out \prauc{} by
+$+0.0182$ ($p{=}0.0012$) on BTC, $+0.0202$ ($p{=}0.0195$) on ETH, and $+0.0088$
+($p{=}0.049$) on SOL --- a $+9$/$+8$/$+4\%$ \emph{relative} gain on that baseline,
+positive on every symbol. Zigzag alone also lifts the
+baseline ($+0.0100$, $+0.0149$, $+0.0108$), but, consistent with
+\S\ref{sec:results-primary}, never beyond what static already captures. The natural
+reading is that static and zigzag are \emph{redundant captures of one flow-geometry
+signal}; at the registered grid the static estimator is simply the more efficient
+of the two, so the dynamic arm adds nothing.
+
+\begin{table}[t]
+\centering
+\caption{Registered incremental held-out \prauc{} ($\dPR$, mean-of-fold) over 6 purged
+walk-forward folds, by comparison and symbol. The last row is the registered
+primary hypothesis. ``shuffle'' is the mean $\dPR$ under the feature-permutation
+control. For reference, the nine-feature baseline's own mean-of-fold \prauc{} is
+$0.21$/$0.26$/$0.25$ (BTC/ETH/SOL), against a random-classifier floor $\approx$ the
+$7.3$/$7.0$/$8.6\%$ base rate.}
+\label{tab:main}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{BTC} & \multicolumn{2}{c}{ETH} & \multicolumn{2}{c}{SOL} \\
+Comparison & $\dPR$ & ($p$, shuffle) & $\dPR$ & ($p$, shuffle) & $\dPR$ & ($p$, shuffle) \\
+\midrule
+base $+$ static & $+0.0182$ & ($.001$, $+.001$) & $+0.0202$ & ($.020$, $+.007$) & $+0.0088$ & ($.049$, $+.001$) \\
+base $+$ zigzag & $+0.0100$ & ($.005$, $-.003$) & $+0.0149$ & ($.005$, $+.001$) & $+0.0108$ & ($.163$, $-.000$) \\
+\textbf{static $\to$ +zigzag} & $-0.0008$ & ($.79$, $+.005$) & $+0.0031$ & ($.078$, $-.001$) & $+0.0032$ & ($.498$, $+.003$) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Replication and multiplicity}\label{sec:results-multiplicity}
+
+The static lift is positive and nominally significant ($p<0.05$) on all three
+symbols, and the shuffle control collapses it in every case (BTC $+0.0005$, ETH
+$+0.0069$, SOL $+0.0008$), which is inconsistent with a pure feature-count
+artifact. We do \emph{not}
+over-read ``$3/3$''. Correcting this secondary static contrast across the three
+symbols (the registered primary is a separate hypothesis, so the family is the three
+symbols, not the nine symbol$\times$comparison cells), under strict per-coin
+Bonferroni ($\alpha = 0.05/3 = 0.0167$) \textbf{only BTC survives} ($p{=}0.0012$); ETH
+($p{=}0.0195$) narrowly misses and SOL ($p{=}0.049$) does not survive. We therefore
+report the per-coin result as the registered secondary finding --- one of three
+symbols significant after correction --- and treat any cross-asset consolidation
+as \emph{exploratory robustness}, pre-specified across symbols but elaborated in
+response to external review. Two facts discipline that consolidation. First, we do \emph{not}
+lean on the apparent cross-symbol fold correlation in either direction: its sample value
+($\rho\approx-0.38$ over $K{=}6$ folds) is far too imprecise to interpret at six points ---
+its confidence interval easily spans zero and both signs --- so we neither claim
+independence nor assume shared-shock inflation.
+Second, with only six folds we prefer a clustered estimate
+to a fragile parametric combination: a fold-clustered $t$ over the six fold-means
+gives $+0.016$ (95\% CI $[+0.011, +0.020]$, $p \approx 3\times10^{-4}$), a
+block-bootstrap over folds gives $+0.016$ (95\% CI $[+0.012, +0.019]$), and a wild
+cluster bootstrap over the six fold-means agrees ($+0.016$, $[+0.013, +0.019]$) --- all
+positive within this sample. With only $G{=}6$ clusters these resampling intervals are
+\emph{indicative, not exact} --- the wild-cluster bootstrap is known to distort in the
+few-cluster regime, and the three schemes share the same six units, so their agreement is
+reassuring but not independent confirmation. A dependence caveat applies to these
+fold-based summaries and to every within-symbol $p$-value above (including the per-coin
+Bonferroni decisions): the
+six folds share training data --- a 14-day train advancing in 5-day steps, so adjacent
+folds overlap by nine train-days --- which makes the per-fold lifts positively dependent
+and the one-sample fold $t$ somewhat anti-conservative (the disjoint \emph{test} folds
+mitigate but do not remove this). The block- and wild-cluster bootstraps are more robust
+to it but still treat folds as exchangeable units; this is a further reason we read the
+cross-asset consolidation as exploratory robustness rather than a precise test, and treat
+the per-coin BTC result --- which clears correction and the richer-baseline uniqueness
+check (\S\ref{sec:results-rich}) --- as the strongest specific claim.
+Finally, as a \emph{prior-sensitivity check} --- not as additional robustness evidence ---
+we note that a hierarchical random-effects model, the natural cross-symbol pooling tool, is
+barely identified for the between-symbol variance at only three groups. A
+Bayesian normal--normal model (per-symbol mean $\sim
+\mathrm{Normal}(\mu,\sqrt{\mathrm{se}^2+\tau^2})$, weakly-informative
+$\mu\sim\mathrm{Normal}(0,0.05)$, $\tau\sim\mathrm{HalfNormal}(s_\tau)$) gives a
+population mean $\mu\approx+0.015$ with a \emph{prior-sensitive} 95\% credible interval:
+$[+0.002,+0.029]$ at $s_\tau{=}0.02$, widening to $[-0.001,+0.032]$ under a diffuse
+$s_\tau{=}0.04$. The cross-asset effect is thus robustly positive under the
+fold-clustered, block-bootstrap, and wild-bootstrap summaries, with the fully-diffuse
+hierarchical prior the single specification under which the lower bound just touches
+zero --- the honest boundary of the evidence at three symbols (flat priors,
+inappropriate here, are not used). The effect is heterogeneous --- SOL's lift is roughly
+half of BTC's and ETH's --- which we carry forward as a limitation rather than smooth
+over. Table~\ref{tab:consolidation} collects the consolidation schemes so their
+agreement and their shared caveats can be read at a glance.
+
+\begin{table}[t]
+\centering
+\caption{Cross-asset consolidation of the secondary static lift ($\dPR$),
+by scheme. Point estimates are positive throughout; the fully-diffuse hierarchical
+prior, whose lower bound just touches zero --- the honest boundary of the
+evidence at three symbols. These are \emph{exploratory robustness} summaries,
+not the registered per-coin test (only BTC clears strict correction); the
+schemes share the same six fold-units, so their agreement is reassuring but
+not independent.}
+\label{tab:consolidation}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+Scheme & estimate & 95\% interval & shared caveat \\
+\midrule
+Fold-clustered $t$ ($G{=}6$)        & $+0.016$ & $[+0.011,+0.020]$ & fold overlap; anti-conservative \\
+Block bootstrap ($G{=}6$)           & $+0.016$ & $[+0.012,+0.019]$ & indicative, not exact \\
+Wild-cluster bootstrap ($G{=}6$)    & $+0.016$ & $[+0.013,+0.019]$ & few-cluster distortion \\
+Hierarchical Bayes ($s_\tau{=}0.02$)& $+0.015$ & $[+0.002,+0.029]$ & prior-sensitive \\
+\quad diffuse ($s_\tau{=}0.04$)     & $+0.015$ & $[-0.001,+0.032]$ & lower bound touches $0$ \\
+Leave-one-symbol-out (drop BTC/ETH/SOL) & $+0.014$/$+0.014$/$+0.019$ & all exclude $0$ & not driven by one symbol \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three further checks discipline the cross-asset reading. \emph{(i) Leave-one-symbol-out:}
+the fold-clustered pooled estimate does not depend on any single symbol --- dropping BTC
+gives $+0.0145$ ($[+0.006,+0.023]$), ETH $+0.0135$ ($[+0.011,+0.016]$), SOL $+0.0192$
+($[+0.012,+0.027]$), all excluding zero --- so over the nine-feature baseline the
+combination is genuinely cross-symbol, even though (as \S\ref{sec:results-rich} shows)
+the \emph{unique} content beyond \ofi{}-dynamics survives on BTC alone. \emph{(ii)
+Fold-overlap dependence:} the 14-day train advancing in 5-day steps makes adjacent folds
+share nine train-days, so the iid fold-$t$ could in principle be anti-conservative. The
+four time-shift controls supply $4{\times}6{=}24$ null fold-lifts carrying the \emph{same}
+overlap structure; bootstrapping six-fold means from that null (block-resampled to
+preserve dependence) puts every observed lift outside the null support (empirical
+$p\approx0$ on all three symbols), and the null per-fold spread ($\mathrm{sd}\approx0.002$
+on BTC) is in fact \emph{smaller} than the registered fold spread ($\approx0.007$), so the
+dependence does not inflate the result --- the parametric $p$ is, if anything, conservative
+here. An exact sign-permutation of the six fold-differences is, by contrast, \emph{un}informative
+for the Bonferroni question at $K{=}6$: its two-sided floor is $2/2^6\approx0.031>\alpha{=}0.0167$,
+attained here by BTC's six-of-six positive folds, so \emph{no} six-fold result can clear strict
+correction by that test --- a resolution limit of six clusters, not a verdict --- which is why
+we lean on the dependence-matched empirical null (above) as the informative non-parametric
+companion to the parametric fold-$t$. \emph{(iii) Activity regime --- a first-order caveat.}
+The positive class is heavily
+concentrated in one shared late-window regime: of the \emph{test-fold} positives (the
+train-only first 14 days are never scored), folds 0--3 carry only $\sim$170--300 per symbol
+while folds 4--5 carry $\sim$1350--1820 ($\approx$77--79\% of the test positives, an $8\times$
+market-wide tail surge across all three coins). The pooled
+PR-AUC comparisons are therefore dominated by that single regime, and the ``$K{=}6$''
+framing overstates the number of \emph{informative} units --- effectively closer to one
+volatile regime plus a quieter remainder. As an \emph{exploratory} post-hoc split on an
+outcome-correlated variable (activity), the static lift nonetheless appears in
+\emph{both} regimes rather than confined to the surge --- on the low-activity folds 0--3 it
+is $+0.0213$ (BTC), $+0.0198$ (ETH), $+0.0068$ (SOL), comparable to the high-activity
+$+0.0120$/$+0.0209$/$+0.0128$ --- which is mildly reassuring for a structural reading; but
+neither side carries much weight, the low-activity estimate resting on only a few hundred
+positives and the high-activity estimate on only \emph{two} folds. Relatedly, because the
+six per-fold differences are heteroskedastic (PR-AUC variance scales with the positive
+count), an inverse-variance- (positives-) weighted fold combination shifts the headline
+toward the precise high-activity folds --- pulling BTC's lift from $+0.0182$ to $+0.0140$
+($\sim$25\% lower, since BTC's quiet folds carry an above-average lift), while ETH
+($+0.0209$) and SOL ($+0.0113$) are stable or slightly larger; the pooled-OOF $\dPR$, which
+also implicitly positives-weights, agrees ($+0.012$/$+0.034$/$+0.012$). All three
+aggregations stay positive on all three symbols. Crucially for the load-bearing ``only BTC
+survives strict correction'' claim, the positives-weighted BTC estimate ($+0.0140$, $95\%$
+wild-bootstrap CI $[+0.011,+0.017]$) still excludes zero and clears the per-coin Bonferroni
+threshold ($\alpha{=}0.0167$) --- so that claim is robust to, indeed strengthened by, the
+more-defensible weighting; the weighted ETH and SOL CIs also exclude zero, though we do not
+over-read few-cluster bootstrap intervals at $G{=}6$. We report the registered mean-of-fold
+$\dPR$ as the primary statistic and flag the BTC down-weighting as a genuine
+regime-sensitivity, not a sign change.
+We carry the regime concentration forward as a limitation on external validity
+(\S\ref{sec:limitations}) and as the reason every standard error here should be read as
+conditional on this sample's activity profile.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig2_replication_forest.pdf}
+\caption{Per-symbol static-block $\dPR$ with 95\% confidence intervals and the
+exploratory cross-asset consolidation. Positive on all three symbols; only BTC
+clears strict per-coin Bonferroni; the consolidation is positive across the
+clustered summaries but remains exploratory and conditional on this sample.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Alignment placebos: feature permutation and time shifts}\label{sec:results-leakage}
+
+The feature-permutation placebo shows that merely adding a larger feature block is
+not enough to reproduce the lift. Decoupling features from labels by
+$\pm 10.29$ and $\pm 21.95$ days, the static lift collapses to within $\pm 0.003$
+of zero at every shift on every symbol, all non-significant
+(Table~\ref{tab:timeshift}). The association is therefore specific to the
+registered temporal alignment rather than a generic feature-set effect. This is a
+useful negative control, but not a stand-alone test for look-ahead: a leaked feature
+aligned to its target would also collapse under a large label shift. The causal
+claim rests on the as-of construction, train-only freezing, and purge/embargo
+assertions described in Sec.~\ref{sec:spec}. Nor do the large shifts identify regime
+structure: under slow multi-day common nonstationarity, a small shift could retain
+some association that our $\pm10$--$22$ day placebos are not designed to measure.
+
+\begin{table}[t]
+\centering
+\caption{Time-shift placebo: static-block $\dPR$ at the registered alignment
+(shift $=0$) and at four large time shifts. The lift vanishes when the
+feature--label alignment is broken.}
+\label{tab:timeshift}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+shift (days) & $0$ (registered) & $+10.29$ & $-10.29$ & $+21.95$ & $-21.95$ \\
+\midrule
+BTC & $+0.0182$ & $-0.0001$ & $-0.0008$ & $+0.0004$ & $+0.0008$ \\
+ETH & $+0.0202$ & $-0.0008$ & $-0.0006$ & $-0.0001$ & $+0.0016$ \\
+SOL & $+0.0088$ & $+0.0006$ & $+0.0029$ & $-0.0007$ & $+0.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig1_negcontrol_shift_profile.pdf}
+\caption{Time-shift placebo. Static-block $\dPR$ as a function of the
+feature--label time shift, per symbol. The lift is present only at the registered
+alignment (shift $=0$) and collapses to within $\pm 0.003$ of zero at every large
+shift on every symbol, showing that the association is alignment-specific.}
+\label{fig:shift}
+\end{figure}
+
+\subsection{Power}\label{sec:results-power}
+
+Was the test informative? We report the \emph{minimum detectable effect} (MDE) rather than
+observed power --- the latter is a deterministic restatement of the $p$-value and carries no
+information beyond it. A fold-level noncentral-$t$ calculation (Fig.~\ref{fig:power}) gives
+the MDE at $80\%$ power ($\alpha{=}0.05$) implied by each symbol's fold-to-fold variance:
+$\approx0.010$ on BTC, $\approx0.021$ on ETH, $\approx0.012$ on SOL. BTC's observed $+0.018$
+sits well above its MDE (the design is comfortably sensitive); ETH's $+0.020$ sits right at
+its MDE; and SOL's $+0.009$ falls \emph{below} its MDE --- so SOL's marginal $p{=}0.049$
+reflects a design underpowered for an effect that small, not evidence against it. A longer
+clean window would lower SOL's MDE; we carry this as a limitation rather than a strength.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig3_power_curves.pdf}
+\caption{Sensitivity of the fold-level test, per symbol: the minimum detectable effect
+(MDE, at $80\%$ power, $\alpha{=}0.05$) implied by each symbol's fold-to-fold variance, with
+the observed effect marked. BTC's observed lift sits well above its MDE; ETH's sits at its
+MDE; SOL's falls below its MDE, so its marginal $p$ reflects a design underpowered for an
+effect that small. We report MDE rather than observed power, which is a deterministic
+restatement of the $p$-value.}
+\label{fig:power}
+\end{figure}
+
+\subsection{Robustness: doubled embargo}\label{sec:results-embargo}
+
+Doubling the embargo to $\delta = 2H$ leaves the static lift positive on all three
+symbols but attenuates it: from $+0.0182$ to $+0.0136$ on BTC ($p{=}0.072$), from
+$+0.0202$ to $+0.0137$ on ETH ($p{=}0.11$), and from $+0.0088$ to $+0.0067$ on SOL
+($p{=}0.10$). We disclose this rather than bury it: most of the signal is robust to
+the wider gap, but a portion is concentrated near the prediction horizon. Because the
+registered embargo already excludes the labelling window, the attenuation is not by
+itself evidence of boundary leakage; neither does it prove a causal precursor. It is
+equally consistent with an alignment-specific short-horizon association and with ordinary
+volatility persistence, which we do not separate here. The proportionally similar
+attenuation across symbols ($\sim$25--35\%) is descriptive evidence of a common
+horizon-distance decay, not a mechanism test.
+
+\subsection{Exploratory: uniqueness against a richer order-flow baseline}
+\label{sec:results-rich}
+
+\emph{Exploratory, post-registration.} A natural challenge to the static positive is
+that the compact nine-feature baseline omits the temporal structure of \ofi{} (it keeps
+only two trailing \ofi{} sums), so the topology block may be re-encoding \ofi{}-dynamics
+a richer baseline would already capture rather than adding a distinct shape signal. We
+test this directly: we expand the baseline to thirty features with an \ofi{}-dynamics
+block --- multi-lag \ofi{}, \ofi{} autocorrelation and an AR(1) persistence coefficient
+\citep{cont2014ofi}, \ofi{} realized volatility, multi-horizon \ofi{} sums, same-sign
+run length and run volume, and sign persistence --- and re-run the static incremental
+test against it (tree configuration held identical, so the comparison is not re-tuned
+for the larger feature set). The static lift shrinks substantially on all three symbols,
+retaining only $30$--$40\%$ of its value over the compact baseline, and remains
+significant on \emph{only} BTC: $+0.0055$ ($p{=}0.023$) on BTC, $+0.0081$ ($p{=}0.11$)
+on ETH, $+0.0031$ ($p{=}0.37$) on SOL. A feature-permutation shuffle of the static
+block against this richer baseline collapses the residual on every symbol (BTC
+$-0.0036$, ETH $-0.0023$, SOL $+0.0012$; all $p>0.09$), so the surviving BTC residual
+is alignment-dependent and is not reproduced by the permuted larger feature set.
+The reading is that the static-topology effect is \emph{largely an
+efficient encoding of \ofi{}-dynamics that ordinary scalar features can also capture};
+a distinct topological contribution survives only on the highest-signal symbol, and even
+there is modest. This is the most important bound on the positive's interpretation: the
+registered effect over the pre-specified baseline stands under the as-of,
+purged design, but
+its \emph{unique} content beyond standard \ofi{}-dynamics features is small and not
+robustly cross-symbol.
+
+\subsection{Exploratory: robustness to data scale and zigzag parameterization}
+\label{sec:results-scale}
+
+\emph{Exploratory, post-registration.} The dynamic-over-static null is not an
+artifact of the 1\,s grid or of the zigzag parameterization. At coarser grids
+(2/5\,s) the contrast stays null or negative on every symbol (BTC
+$-0.0020$/$+0.0035$, ETH $-0.0053$/$-0.0028$, SOL $-0.0011$/$-0.0015$; none
+significant), and a six-config sweep of the zigzag frame and window under a
+nested held-out split beats static nowhere ($\dPR \in [-0.0026, +0.0054]$, all
+n.s.). One BTC-only cross-grid pattern (standalone static weakening while
+standalone zigzag strengthens as the grid coarsens) does not replicate on
+ETH/SOL, so we record it as a single-symbol curiosity and draw no mechanism
+from it.
+
+The null also survives a much richer \emph{vectorization} --- the one lever
+the registered scalar summary leaves open (\S\ref{sec:limitations}). Re-encoding
+both barcodes with train-frozen persistence images ($10{\times}10$ per homology
+dimension, Gaussian-weighted birth--persistence) plus the first three sampled
+landscapes --- 296 features per block in place of the eight registered scalars
+--- the dynamic-over-static contrast stays null on every symbol ($+0.0018$,
+$-0.0007$, $+0.0012$; all $p>0.6$). The richer static block moreover adds
+nothing over the scalar one ($-0.004$/$-0.007$/$-0.000$, all $p>0.2$) and is if
+anything weaker standalone, so the four-scalar summary was not the bottleneck.
+The registered null is thus not an artifact of the scalar compression: zigzag
+adds nothing over static under either vectorization we test.
+
+Nor is it an artifact of the single frozen scale $\varepsilon$. The registered
+zigzag is a union zigzag at one $\varepsilon$, which discards the scale axis;
+the fairer dynamic arm concatenates zigzag summaries across a ladder of
+pre-frozen scales (the $0.2$/$0.3$/$0.4$/$0.5$ train-distance quantiles, the
+$0.3$ being the registered $\varepsilon$), a poor-man's multiparameter stack.
+Re-running the decisive contrast with this multi-scale dynamic arm, it still
+does not beat static on any symbol: $\dPR = -0.0069$ ($p{=}0.14$) on BTC,
+$-0.0008$ ($p{=}0.84$) on ETH, $-0.0020$ ($p{=}0.69$) on SOL, with the
+feature-permutation shuffle at or below $+0.004$ throughout. The multi-scale
+stack does lift the compact baseline standalone ($+0.011$/$+0.022$/$+0.007$),
+as the single-scale zigzag does, but adds nothing beyond static --- so the
+registered null is a statement about temporal topology across scales, not about
+one scale slice.
+
+\subsection{Exploratory: horizon sensitivity}\label{sec:results-horizon}
+
+\emph{Exploratory, post-registration.} The registered run fixed a single horizon
+($H=30$\,s) from the registered $\{5,30,300\}$\,s set; we re-evaluate the static lift at
+the other two to check it is not specific to that choice (Table~\ref{tab:horizon}). At
+$H=5$\,s the lift is, if anything, slightly stronger than at the registered $30$\,s on all
+three symbols ($+0.0205$ BTC, $+0.0201$ ETH, $+0.0140$ SOL), so the effect is not an
+artifact of the $30$\,s horizon. At $H=300$\,s it decays toward zero --- null on BTC
+($-0.0014$), marginal on ETH ($+0.0108$, $p{=}0.08$), weak on SOL ($+0.0075$, n.s.). We
+are careful \emph{not} to over-read this monotone decay as proof of an ``early-warning''
+mechanism. Realised volatility is strongly autocorrelated, and the same short-to-long
+decay is exactly what a \emph{contemporaneous volatility-clustering} account predicts: the
+topological summary of recent \ofi{} and the $|move|$ label are both functions of the same
+recent activity burst, and that shared information falls off with horizon regardless of any
+tipping-point content (the embargo prevents window \emph{overlap} but does not break
+volatility persistence across the gap). Given that the flickering/critical-transition
+feature is \emph{inert} under our own ablation (\S\ref{sec:results-ablation}), the decay
+corroborates ``a slightly better short-horizon \emph{volatility} estimator'' at least as
+well as ``a topological precursor.'' We therefore read the horizon profile as confirming
+an alignment-specific, short-horizon association --- without committing to the
+early-warning ``precursor'' interpretation that motivated the construction or to a
+causal mechanism.
+
+\begin{table}[t]
+\centering
+\caption{Static-block incremental \prauc{} ($\dPR$, two-sided $p$ in parentheses) at the
+three registered horizons. Strong at $5$ and $30$\,s, decaying by $300$\,s. $H=30$\,s is
+the registered run; $5$ and $300$\,s are exploratory.}
+\label{tab:horizon}
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & $H=5$\,s & $H=30$\,s (reg.) & $H=300$\,s \\
+\midrule
+BTC & $+0.0205$ ($.010$) & $+0.0182$ ($.001$) & $-0.0014$ ($.60$) \\
+ETH & $+0.0201$ ($.048$) & $+0.0202$ ($.020$) & $+0.0108$ ($.083$) \\
+SOL & $+0.0140$ ($.050$) & $+0.0088$ ($.049$) & $+0.0075$ ($.16$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exploratory: ablations of the dynamic block
+(flickering, scale \texorpdfstring{$\varepsilon$}{epsilon})}
+\label{sec:results-ablation}
+
+\emph{Exploratory, post-registration.} Two ablations probe whether the registered
+\emph{dynamic} null is an artifact of how the zigzag block is built. First, the
+\emph{flickering} early-warning feature (the fraction of short \Hone{} bars, the
+critical-transition signature the construction was designed to expose) is neither masking
+nor carrying the result: on all three symbols flickering alone adds essentially nothing
+over the baseline ($+0.0008$ BTC, $-0.0008$ ETH, $+0.0003$ SOL, all n.s.), dropping it
+barely changes the zigzag-over-baseline lift, and the dynamic-over-static contrast stays
+null with or without it --- the early-warning signals are inert here. Second, we re-froze
+the zigzag scale $\varepsilon$ at four train quantiles ($0.2$--$0.5$, vs.\ the registered
+$0.3$) and re-ran the dynamic-over-static contrast. It is \emph{$\varepsilon$-sensitive and
+centred near zero}: across the twelve symbol$\times$quantile cells it ranges $-0.010$ to
+$+0.011$ with a \emph{single} nominally significant cell --- BTC at $q{=}0.4$ ($+0.0074$,
+$p{=}0.0002$) --- that does \emph{not} replicate (ETH is $-0.0079$ and SOL $+0.0022$ at the
+same quantile). We flag this transparently: post-hoc tuning of $\varepsilon$ could have
+manufactured a ``dynamic-beats-static'' result on one symbol, which is exactly why
+$\varepsilon$ was frozen by a pre-specified rule. Under that registered rule the contrast
+is null, and the lone tuned exception is an isolated, non-replicating artifact --- a
+demonstration of the value of pre-registration rather than evidence against the null.
+
+\subsection{Exploratory: economic significance and operating points}\label{sec:results-econ}
+
+\emph{Exploratory, post-registration.} A $\dPR$ of $+0.018$ is hard to read without an
+operating point. Pooling the out-of-fold scores of the registered base and base$+$static
+models (at the registered $60$\,s stride), we report precision at the top $\{1,5,10\}\%$ of
+predicted probability (Table~\ref{tab:econ}). One bookkeeping note: these \emph{pooled-OOF}
+\prauc{} levels ($0.33$--$0.36$) sit above the \emph{mean-of-fold} baseline \prauc{} of
+\S\ref{sec:results-static} ($0.21$--$0.26$) --- and the pooled base rate ($\sim$9--11\%) above
+the $7$--$9\%$ full-sample rate --- precisely because pooling concatenates the high-activity
+late folds (\S\ref{sec:results-multiplicity}), whose larger, denser positive class raises
+both the pooled \prauc{} and the pooled prevalence. This is the same fold heterogeneity
+flagged below, not an inconsistency; the two aggregations answer different questions
+(per-fold effect vs.\ a single ranking over all decisions) and we keep them separate.
+Two things stand out. First, the \emph{baseline} is already a
+strong vol-timing signal: among the top $1\%$ highest-probability decision points,
+$54$--$63\%$ are genuine tail-onset events (against a $\sim$9\% pooled base rate), so the
+microstructure features alone localise imminent tail moves well. Second, the static
+topology adds a \emph{modest} edge concentrated at the high-confidence end --- top-$1\%$
+precision rises by $+6\%$ relative on BTC ($0.543{\to}0.574$) and ETH ($0.593{\to}0.631$),
+fading to $+1$--$7\%$ by top-$10\%$ and to $\approx0$ on SOL. We stress the economic
+reading is about \emph{volatility timing}, not directional alpha: the target is a
+direction-agnostic $|move|$ onset, so the natural use is risk/spread/inventory management
+or a straddle, and at a $30$\,s horizon with $60$\,s decision spacing the turnover is high
+--- an edge of this size is one fees and queue dynamics would erode in practice. We
+therefore read it as ``interesting in principle, marginal in practice.''
+
+\begin{table}[t]
+\centering
+\caption{Pooled out-of-fold precision at the top-$k\%$ of predicted probability, baseline
+(nine-feature micro) $\to$ augmented ($+$static-PD). Baseline \prauc{} and the pooled
+positive rate in the first columns. The lift concentrates at the high-confidence top-$1\%$.}
+\label{tab:econ}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & base \prauc{} & pos rate & top-1\% & top-5\% & top-10\% \\
+\midrule
+BTC & $0.328$ & $9.0\%$ & $0.543{\to}0.574$ & $0.410{\to}0.425$ & $0.349{\to}0.352$ \\
+ETH & $0.355$ & $8.9\%$ & $0.593{\to}0.631$ & $0.459{\to}0.488$ & $0.372{\to}0.397$ \\
+SOL & $0.361$ & $10.8\%$ & $0.569{\to}0.571$ & $0.467{\to}0.484$ & $0.401{\to}0.405$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exploratory: estimator and sequence-model robustness}\label{sec:results-estimator}
+
+\emph{Exploratory, post-registration.} The static lift is neither an HGBT
+artifact nor trivially recovered by a sequence model. Under $L_2$ logistic
+regression and LightGBM the base$\to{+}$static contrast (pooled-OOF \prauc{})
+matches HGBT --- BTC $+0.012$/$+0.013$/$+0.011$, ETH $+0.035$/$+0.027$/$+0.032$,
+SOL $+0.012$/$-0.004$/$+0.014$ --- so a linear model recovers essentially all of
+it and the work is done by the feature engineering, not model nonlinearity.
+Conversely, a gradient-boosted model on the trailing $60$-step raw-\ofi{} window
+scores \emph{below} the micro baseline on every symbol ($0.281$/$0.312$/$0.278$
+vs.\ $0.328$/$0.355$/$0.361$; a small LSTM underfits at $\sim$0.12), so a naive
+sequence learner over raw \ofi{} does not capture what the compact topological
+summary does.
+
+\subsection{Exploratory: what the static residual is, and is not}\label{sec:results-followup}
+
+\emph{Exploratory, post-registration.} Three checks, prompted by external
+review, characterize the static positive. \emph{Its separability from
+volatility is real but baseline-dependent and modest.} Against a zero-mean
+GARCH(1,1) conditional-volatility baseline (fit and frozen on train, filtered
+causally) the static lift retains $59$--$66\,\%$ of its value --- $+0.0107$
+($p{=}0.006$) BTC, $+0.0134$ ($p{=}0.009$) ETH, $+0.0055$ ($p{=}0.29$) SOL,
+clearing per-coin Bonferroni on BTC and ETH. But GARCH is a weak volatility
+competitor at a $1$\,s grid; against a stronger HAR-style realized-volatility
+cascade (trailing RV at $1$/$5$/$30$\,min, itself a far stronger standalone
+feature, $+0.043$--$0.044$ vs.\ GARCH's $+0.028$--$0.033$) the lift retains only
+$35$--$53\,\%$ and \emph{no} symbol clears strict correction: $+0.0096$
+($p{=}0.06$) BTC, $+0.0076$ ($p{=}0.26$) ETH, $+0.0031$ ($p{=}0.38$) SOL. A
+proper realized-volatility baseline therefore absorbs about half of the static
+residual --- a share comparable to the thirty-feature \ofi{}-dynamics baseline
+(\S\ref{sec:results-rich}) --- so the residual is best read as a short-horizon
+volatility/flow-activity feature whose unique content beyond a strong
+volatility or flow-dynamics baseline is small, not a distinct topological
+signal. \emph{It is carried by clustering, not loops:} permutation importance
+places the lift on
+the $H_0$ total-persistence and entropy scalars (held-out \prauc{} drops
+$+0.018$--$0.025$), with every $H_1$ loop scalar an order of magnitude smaller
+($\leq+0.004$) --- coherent with the inert flickering ablation
+(\S\ref{sec:results-ablation}). \emph{And it is direction-agnostic:} split by
+the sign of the largest in-window return, the lift is present both ways on BTC
+($+0.012$/$+0.010$) and ETH ($+0.015$/$+0.010$) and near zero on SOL,
+consistent with the volatility-timing --- not directional-alpha --- reading of
+\S\ref{sec:results-econ}.
+
+\section{Protocol deviations from the registration}\label{sec:deviations}
+
+In the spirit of the frozen plan we record every departure from it; the
+registration's value rests on this transparency.
+\begin{itemize}
+\item \textbf{The contribution is the registered primary null; a registered
+\emph{secondary} comparison returned an unexpected positive that we report but
+deliberately subordinate.} The registered primary hypothesis (dynamic beats static) is a
+three-symbol null and is the paper's headline result. The static-over-baseline lift was a
+registered secondary contrast; it is small and alignment-specific under the reported
+placebos, but
+largely-redundant, single-symbol after correction, and exploratory in its one novel part,
+so we present it as a caveated secondary finding rather than the headline.
+\item \textbf{The time-shift placebo was added post-registration}
+(\S\ref{sec:results-leakage}). The registration specified only the shuffle control;
+on obtaining a surprising positive we added the large time shifts to test whether the
+association survives a deliberately incorrect temporal alignment. It is a post-hoc
+robustness analysis, not a stand-alone look-ahead test, and is reported as such.
+\item \textbf{The prefix-invariance implementation audit was added for v2.}
+It removes all observations after sampled decision times and checks that every
+reported feature block is unchanged. It was not used to tune a feature, model, or
+result; it checks the implementation of the manuscript's as-of claim.
+\item \textbf{All post-registration robustness analyses are exploratory}: the
+richer-baseline uniqueness check (\S\ref{sec:results-rich}), the scale/coarsening,
+zigzag frame/window, and richer-vectorization robustness checks
+(\S\ref{sec:results-scale}), the horizon-sensitivity table at
+$H{=}5/300$\,s (\S\ref{sec:results-horizon}), the flickering and $\varepsilon$-scale
+ablations of the dynamic block (\S\ref{sec:results-ablation}), and the
+economic-significance, estimator-sensitivity, and sequence-model checks
+(\S\ref{sec:results-econ}, \S\ref{sec:results-estimator}), and the GARCH-baseline,
+feature-attribution, and directional-split checks (\S\ref{sec:results-followup})
+were all run after the
+registered result with researcher-chosen settings; no confirmatory inference is drawn
+from them beyond robustness of the registered findings (and, where noted, the explicit
+caution that $\varepsilon$-tuning can manufacture a non-replicating positive).
+\item \textbf{Decision-point spacing} (60\,s) and the \textbf{single registered
+horizon} ($H=30$\,s, of the registered $\{5,30,300\}$\,s set) are analysis choices
+made for tractability; they are disclosed and not tuned to the outcome.
+\item \textbf{A planned 56-day extension was not used as the final window}: the
+post-Jun-12 collector data showed a recorder degradation, so the 47-day window is
+the final evaluation window, and the degradation is stated as a data limitation
+(\S\ref{sec:limitations}) rather than analyzed.
+\item \textbf{The implemented microstructure baseline is slightly thinner than the
+plan prose}: it uses trailing \emph{aggregated} \ofi{} sums (touch-level and total)
+rather than per-level ``\ofi{} levels,'' and carries no explicit book-slope feature.
+This nine-feature set is the registered baseline on which every result stands; we note
+it because the secondary positive is a statement about what this specific baseline does
+not already contain (and \S\ref{sec:results-rich} probes exactly that by enriching it).
+\end{itemize}
+These deviations are mirrored in \texttt{docs/paper2\_registration.txt}; none alter
+the frozen plan, which remains immutable.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{The registered question, answered.} Tracking the topology of order flow
+\emph{across time} --- the zigzag construction that motivated this study --- does not
+produce a detectable short-horizon tail-move gain over a single static persistence
+snapshot. The result is consistent across all three symbols. Post-registration checks
+at coarser grids and across a six-configuration frame/window sweep leave the estimate
+near zero, reducing sensitivity to the registered parameterization without proving a
+universal dynamic null. The temporal-coherence summaries --- cross-time bars,
+structural-bar death, and flickering --- add no measured benefit over static per-window
+persistence in this design. That bounded negative is the paper's primary result.
+
+\paragraph{The early-warning motivation does not survive its own ablation.} We
+introduced the construction on critical-transition grounds \citep{scheffer2009early}:
+flickering (turnover of short-lived loops) and structural-bar death should rise as a
+system nears a tipping point. The flickering ablation (\S\ref{sec:results-ablation}) is
+a direct test of that mechanism, and it is \emph{inert} --- on all three symbols the
+flickering feature alone adds essentially nothing, and removing it leaves both the
+zigzag lift and the dynamic-over-static null unchanged. We take this seriously rather
+than set it aside. Three readings are consistent with it: (a) the labelled tail moves
+are not Scheffer-type critical transitions but ordinary heavy-tailed order-flow events,
+so the early-warning signatures are simply not present; (b) the $\sim$538\,ms snapshot
+cadence (\S\ref{sec:limitations}) is too coarse to resolve the sub-second flickering a
+genuine cascade would exhibit; or (c) the \ofi{} delay embedding is not the state-space
+in which such a transition is geometric. We cannot discriminate these here, but the
+honest conclusion is that the specific dynamical mechanism the construction was designed
+to detect is \emph{not} what produces the small, static, BTC-only signal that remains.
+
+\paragraph{What the static positive does and does not establish.} The unexpected
+secondary finding --- that static \ofi{}-topology lifts held-out \prauc{} over the
+microstructure baseline --- is specific to the registered temporal alignment: both
+feature permutation and large time shifts collapse the lift to within $\pm0.003$ of
+zero (\S\ref{sec:results-leakage}). These placebos argue against a generic feature-set
+artifact, but they cannot by themselves rule out alignment-specific leakage. That
+safeguard comes from the as-of construction, train-only transforms, and explicit
+purge/embargo assertions.
+But we are deliberately conservative about its reach. Only BTC survives strict
+per-coin Bonferroni; SOL is marginal and underpowered; the cross-asset consolidation
+is positive under every clustered summary, yet its lower bound just touches zero under
+a fully diffuse hierarchical prior (\S\ref{sec:results-multiplicity}). Most important,
+against a richer thirty-feature \ofi{}-dynamics baseline (\S\ref{sec:results-rich}) the
+lift retains only $30$--$40\%$ of its value and stays significant on BTC alone: the
+topology's content is \emph{largely} an efficient encoding of order-flow dynamics that
+ordinary scalar features can also recover, with a small distinct topological residual
+surviving only on the highest-signal symbol. Two exploratory attributions refine what
+kind of feature it is (\S\ref{sec:results-followup}): its separability from volatility is
+baseline-dependent --- it survives a weak GARCH(1,1) baseline (retains $59$--$66\%$,
+clearing correction on BTC/ETH) but a stronger HAR realized-volatility baseline absorbs
+about half of it, with no symbol clearing correction --- and its lift is
+carried by $H_0$ clustering scalars, with the loop ($H_1$) scalars contributing an
+order of magnitude less. The honest
+one-sentence summary is that \ofi{} persistence is, on BTC, a compact but
+marginally-unique short-horizon \emph{flow-activity-geometry} feature --- whose
+content beyond a strong realized-volatility or flow-dynamics baseline is small,
+not a new source of predictive information, and (given the inert flickering
+ablation and the weak $H_1$ attribution) not demonstrably an early-warning ``precursor''
+in the critical-transition sense the construction was motivated by.
+
+\paragraph{Static and zigzag as one signal.} The simplest account consistent with all
+of our results is that static and zigzag persistence are redundant measurements of a
+single flow-geometry signal, and that at the registered resolution the static
+estimator is the more efficient of the two --- so the dynamic arm adds nothing
+incremental. A cross-grid pattern on BTC (static weakening, zigzag strengthening as
+the grid coarsens) would fit this reading, but it did not replicate on ETH or SOL
+(\S\ref{sec:results-scale}); we therefore rest the redundancy interpretation on the
+within-grid nulls, which support it directly, rather than on the scale behaviour,
+which does not establish it.
+
+\paragraph{Reconciliation with positive TDA-in-finance results.} Our within-task
+negative does not contradict reports that topology helps in finance, e.g.\
+\citet{majumdar2020clustering}. Those tasks are coarse classification or clustering of
+whole series, typically without a competitive microstructure baseline,
+pre-registration, or out-of-sample leakage controls; ours is high-frequency tail-onset
+prediction against a strong baseline under a frozen protocol. Topology can genuinely
+aid coarse regime identification and still add little --- or only redundant content ---
+for high-frequency prediction, which is exactly the picture our two findings paint
+together. The discipline that separates the two conclusions is not the tool but the
+baseline and the controls.
+
+\paragraph{Toward an information ceiling.} The sharper question is not whether topology
+helps but \emph{how much} of the predictable signal it recovers. A
+captured-information lower bound on the real out-of-fold scores already indicates the
+scale: the static block adds on the order of $0.006$--$0.015$ bits of mutual
+information about the label (estimated from the out-of-fold score distributions, \emph{not}
+a transform of $\dPR$, which is a ranking metric) --- roughly $1$--$3\%$ of the label
+entropy $H(Y)\approx0.43$--$0.49$ bits --- on top of a baseline that, with the static block,
+captures about $19$--$22\%$ of $H(Y)$ in total. We frame this deliberately as a
+captured-information \emph{lower bound} in bits, not as a claim that some fixed
+fraction of tail moves is ``irreducible''; a dedicated information-ceiling analysis,
+with held-out calibration and an explicit Bayes-risk estimator, is the subject of a
+companion study. The contribution of the present paper is to settle, under
+pre-registration, that the temporal-topology elaboration does not move that ceiling.
+
+\section{Limitations}\label{sec:limitations}
+\begin{itemize}
+\item \textbf{The surviving signal is small and BTC-centric.} Only BTC clears strict
+per-coin Bonferroni and only BTC retains a significant lift against the richer
+\ofi{}-dynamics baseline; ETH is marginal and SOL ($p{=}0.049$, $\approx$half the
+effect) does not survive correction. The cross-asset combination is \emph{consistent}
+with a positive and is robust to leaving any one symbol out over the nine-feature
+baseline, but it is heterogeneous and underpowered on ETH/SOL, so we lean on the BTC
+residual as the strongest specific claim rather than on the pooled estimate. With only
+six folds we cannot cleanly separate structural attenuation from low power on SOL.
+\item \textbf{Single venue, throttled L2 --- a mechanism-relevant limit, not just a
+data limit.} One exchange, a $\sim$538\,ms snapshot feed with no order identities, open
+interest, or liquidation flags. Crucially, the sub-second cascade dynamics the
+introduction motivates are at or above the frequencies this polling clock can
+resolve reliably: a $\sim$538\,ms snapshot interval can alias faster flickering rather
+than measure it directly. This is one candidate explanation for the inert
+early-warning features
+(\S\ref{sec:discussion}). The target is a label-free $|move|$-onset proxy, not labelled
+liquidation cascades. A full-depth event-stream venue is the natural replication target
+and could, in principle, raise the achievable ceiling and revive the dynamic signal.
+\item \textbf{The dynamic construction is hyperparameter-sensitive.} A single
+post-hoc quantile tweak of the zigzag scale $\varepsilon$
+(\S\ref{sec:results-ablation}) recovers a nominally significant BTC positive
+that does not replicate cross-symbol. Pre-registration neutralises this for our
+inference, but it weakens any future ``use zigzag persistence to predict tails''
+claim that is not similarly frozen, and we flag it as such. (The registered
+dynamic-over-static \emph{null}, by contrast, is robust to $\varepsilon$: a
+multi-scale $\varepsilon$-stack does not beat static either,
+\S\ref{sec:results-scale}.)
+\item \textbf{Recorder degradation} in the would-be extension window (post-Jun-12)
+caps the evaluation at 47 days; a higher-power replication awaits clean data.
+\item \textbf{The lift is largely redundant with order-flow dynamics and with
+realized volatility.} Against a richer
+30-feature \ofi{}-dynamics baseline (\S\ref{sec:results-rich}) the static lift retains
+only $30$--$40\%$ of its value and is significant on BTC alone; and against a stronger
+HAR realized-volatility baseline it retains only $35$--$53\%$ with no symbol clearing
+correction (\S\ref{sec:results-followup}). It survives a \emph{weak} GARCH baseline
+(retaining $59$--$66\%$), but the residual's content beyond a strong flow-dynamics or
+realized-volatility baseline is small and not robustly cross-symbol.
+\item \textbf{Mechanism analyses are exploratory} (\S\ref{sec:results-scale}); the
+scale-redundancy reading is a hypothesis pending cross-symbol replication, not a
+tested result.
+\item \textbf{Construction scope.} We register and test a single dynamic-topology
+construction (union zigzag of an \ofi{} delay embedding); richer formalisms are an
+active scope choice (\S\ref{sec:related}), left to future work rather than overlooked.
+\item \textbf{The dynamic null is featurization-conditional --- but survives the richer
+featurizations we test.} Both registered blocks compress the barcodes to the same four
+per-dimension scalars (max/total persistence, entropy, count), plus two early-warning
+scalars for zigzag --- a lossy summary fixed \emph{a priori} to keep the static-vs-dynamic
+comparison like-for-like. The registered result is therefore that \emph{these scalar
+summaries of zigzag add nothing beyond these scalar summaries of static}, not that zigzag
+carries no cross-time information under any vectorization. An exploratory re-vectorization
+with train-calibrated persistence images and sampled landscapes
+(\S\ref{sec:results-followup}) reaches the same null on all three symbols --- with both
+arms enriched, the dynamic-over-static contrast stays within $\pm 0.002$ of zero --- so
+the caveat, while logically open for yet-richer schemata, has now failed its most natural
+test.
+\item \textbf{Regime concentration.} About $78\%$ of the positive class falls in one shared
+late-window volatility surge (\S\ref{sec:results-multiplicity}), so the pooled estimates ---
+and external validity --- are conditional on that regime; the lift does appear in the
+quieter folds too, but on only a few hundred positives.
+\end{itemize}
+
+\section{Data and code availability}\label{sec:availability}
+
+The analysis code, frozen protocol materials, and derived summaries supporting
+the reported tables and figures are maintained as a versioned research
+artifact; a public snapshot will accompany the revised SSRN record. The raw
+WebSocket JSONL archive is not redistributed because of its size. Hyperliquid's
+feed is public, and the artifact includes the collection schema and loaders
+needed to reconstruct the analysis from an independently collected mirror.
+
+\section{Pre-registration}\label{sec:repro}
+The protocol was frozen and anchored before any test-fold evaluation. The frozen
+plan (\path{paper2_zigzag_ofi_plan.md}) has SHA-256
+\path{16735105...70ac796}, committed by the OpenTimestamps proof
+\path{docs/paper2_prereg_anchor.txt.ots} (confirmed on four calendars;
+\texttt{ots verify} checks the hash against the timestamp), and the OSF
+registration (\texttt{10.17605/OSF.IO/6GBKD}) carries the same plan --- so a
+reader can independently confirm that the protocol predates any test-fold
+evaluation. The per-coin hyperparameters frozen on the initial train portion
+are in Table~\ref{tab:hyper}.
+
+\begin{table}[h]
+\centering
+\caption{Per-coin hyperparameters frozen on the train data: embedding lag (AMI first
+minimum), tail threshold $\theta_H$ (99th percentile of $|r_H|$), and the zigzag VR
+scale $\varepsilon$ (0.3-quantile of train-window pairwise distances). $\varepsilon$
+scales with each symbol's \ofi{} magnitude and is therefore not comparable across
+symbols.}
+\label{tab:hyper}
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & lag & $\theta_H$ & $\varepsilon$ \\
+\midrule
+BTC & 14 & $1.07\times10^{-3}$ & $7.04$ \\
+ETH & 12 & $1.34\times10^{-3}$ & $187.89$ \\
+SOL & 11 & $1.43\times10^{-3}$ & $1146.61$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

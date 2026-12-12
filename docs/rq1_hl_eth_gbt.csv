@@ -1,0 +1,2 @@
+coin,n_train,n_test,rev_rate_test,auc_baseline,auc_baseline_pd,delong_delta,delong_p,n_pd_sig_bhfdr,verdict
+ETH,22070,10926,0.03880651656598939,0.5248675679026098,0.5441356857453927,0.019268117842782928,0.0903277673738665,4,PD_null_on_directional_label

@@ -1,0 +1,2 @@
+coin,n_valid,h0_max_median_real,h0_max_median_shuf,h1_max_median_real,h1_max_median_shuf,nontrivial_h1_pct,imbalance_spearman,best_pd_feature,best_pd_spearman_real,best_pd_spearman_shuf,verdict
+BTC,500,1.8281071782112122,1.832077443599701,0.17504632472991943,0.34464558959007263,0.0,0.011168296720812093,h0_total_persistence,0.12657321346448935,0.12018617966962344,weak_or_no_marginal_signal

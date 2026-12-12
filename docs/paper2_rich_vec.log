@@ -1,0 +1,32 @@
+
+######## BTC loading once ########
+[BTC] loaded 57.3 min (7,240,321 snaps)
+[BTC] dp=65,215 pos=7.268% lag=14
+[BTC] static diagrams+rich block 1.7 min (aligned 65,215/65,215, width 296)
+[BTC] (ref) micro -> +static_scalar:        lift=+0.0182 p=0.001217
+[BTC] (A)   micro -> +static_rich:          lift=+0.0149 p=0.01522
+[BTC] (B)   micro+st_scalar -> +static_rich: lift=-0.0040 p=0.2184
+[BTC] zigzag rich block 40.7 min (eps=6.38)
+[BTC] (C)   micro+static_rich -> +zigzag_rich: lift=+0.0018 p=0.6797   <-- decision-rule contrast
+
+######## ETH loading once ########
+[ETH] loaded 57.4 min (7,239,698 snaps)
+[ETH] dp=65,215 pos=7.049% lag=12
+[ETH] static diagrams+rich block 2.0 min (aligned 65,215/65,215, width 296)
+[ETH] (ref) micro -> +static_scalar:        lift=+0.0202 p=0.01955
+[ETH] (A)   micro -> +static_rich:          lift=+0.0154 p=0.1491
+[ETH] (B)   micro+st_scalar -> +static_rich: lift=-0.0066 p=0.3896
+[ETH] zigzag rich block 45.2 min (eps=182)
+[ETH] (C)   micro+static_rich -> +zigzag_rich: lift=-0.0007 p=0.8634   <-- decision-rule contrast
+
+######## SOL loading once ########
+[SOL] loaded 59.1 min (7,239,632 snaps)
+[SOL] dp=65,215 pos=8.547% lag=11
+[SOL] static diagrams+rich block 2.4 min (aligned 65,215/65,215, width 296)
+[SOL] (ref) micro -> +static_scalar:        lift=+0.0088 p=0.04896
+[SOL] (A)   micro -> +static_rich:          lift=+0.0082 p=0.4248
+[SOL] (B)   micro+st_scalar -> +static_rich: lift=-0.0003 p=0.9674
+[SOL] zigzag rich block 43.0 min (eps=1.13e+03)
+[SOL] (C)   micro+static_rich -> +zigzag_rich: lift=+0.0012 p=0.8342   <-- decision-rule contrast
+
+=== RICH_VEC DONE ===

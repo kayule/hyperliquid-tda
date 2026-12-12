@@ -1,0 +1,74 @@
+
+######## BTC loading once ########
+[BTC] loaded 57.4 min (7,240,321 snaps)
+[BTC] dp=65,215 pos=7.268% static_cols=8
+
+== BTC GARCH(1,1) BASELINE ==
+   base -> +static:          lift=+0.0182 p=0.001217
+   base -> +GARCH-vol:       lift=+0.0277 p=0.003313
+   (base+GARCH) -> +static:  lift=+0.0107 p=0.005754  [retained 59% of the static lift]
+
+== BTC STATIC-PD PERMUTATION IMPORTANCE (held-out PR-AUC drop) ==
+   sp_h0_total_persistence  +0.0251
+   sp_h0_persistence_entropy +0.0131
+   sp_h0_max_persistence    +0.0040
+   sp_h1_max_persistence    +0.0038
+   sp_h1_total_persistence  +0.0034
+   sp_h1_n_features         +0.0022
+   sp_h0_n_features         +0.0000
+   sp_h1_persistence_entropy -0.0005
+
+== BTC DIRECTIONAL ASYMMETRY (up- vs down-tail onsets) ==
+   positives: total=4740 up=2330 down=2410
+   up-tail   base->+static: lift=+0.0116 p=0.01527 folds=6
+   down-tail base->+static: lift=+0.0101 p=0.1167 folds=6
+
+######## ETH loading once ########
+[ETH] loaded 57.0 min (7,239,698 snaps)
+[ETH] dp=65,215 pos=7.049% static_cols=8
+
+== ETH GARCH(1,1) BASELINE ==
+   base -> +static:          lift=+0.0202 p=0.01955
+   base -> +GARCH-vol:       lift=+0.0281 p=0.01535
+   (base+GARCH) -> +static:  lift=+0.0134 p=0.009181  [retained 66% of the static lift]
+
+== ETH STATIC-PD PERMUTATION IMPORTANCE (held-out PR-AUC drop) ==
+   sp_h0_persistence_entropy +0.0250
+   sp_h0_total_persistence  +0.0141
+   sp_h0_max_persistence    +0.0130
+   sp_h1_max_persistence    +0.0044
+   sp_h1_total_persistence  +0.0024
+   sp_h1_persistence_entropy +0.0024
+   sp_h1_n_features         +0.0003
+   sp_h0_n_features         +0.0000
+
+== ETH DIRECTIONAL ASYMMETRY (up- vs down-tail onsets) ==
+   positives: total=4597 up=2193 down=2404
+   up-tail   base->+static: lift=+0.0145 p=0.02111 folds=6
+   down-tail base->+static: lift=+0.0104 p=0.0008561 folds=6
+
+######## SOL loading once ########
+[SOL] loaded 57.0 min (7,239,632 snaps)
+[SOL] dp=65,215 pos=8.547% static_cols=8
+
+== SOL GARCH(1,1) BASELINE ==
+   base -> +static:          lift=+0.0088 p=0.04896
+   base -> +GARCH-vol:       lift=+0.0325 p=0.003063
+   (base+GARCH) -> +static:  lift=+0.0055 p=0.2861  [retained 62% of the static lift]
+
+== SOL STATIC-PD PERMUTATION IMPORTANCE (held-out PR-AUC drop) ==
+   sp_h0_persistence_entropy +0.0181
+   sp_h0_total_persistence  +0.0073
+   sp_h1_n_features         +0.0016
+   sp_h0_max_persistence    +0.0011
+   sp_h1_max_persistence    +0.0003
+   sp_h0_n_features         +0.0001
+   sp_h1_total_persistence  -0.0008
+   sp_h1_persistence_entropy -0.0032
+
+== SOL DIRECTIONAL ASYMMETRY (up- vs down-tail onsets) ==
+   positives: total=5574 up=2655 down=2919
+   up-tail   base->+static: lift=-0.0007 p=0.9007 folds=6
+   down-tail base->+static: lift=+0.0032 p=0.485 folds=6
+
+=== FOLLOWUP2 DONE ===

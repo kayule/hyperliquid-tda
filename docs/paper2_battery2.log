@@ -1,0 +1,65 @@
+
+########## BTC — loading once ##########
+[BTC] loaded in 63.4 min (7,240,321 snaps, 20,520,847 trades)
+
+== BTC COARSEN grid=2s ==
+  dp=32,590 pos=6.913% lag=9 eps=14.94
+    static-PD        folds=6 lift=+0.0167 se=0.0066 t=+2.51 p=0.05354 shuf=+0.0056
+    zigzag           folds=6 lift=+0.0192 se=0.0052 t=+3.70 p=0.01403 shuf=-0.0000
+    static->+zigzag  folds=6 lift=-0.0020 se=0.0032 t=-0.62 p=0.5627 shuf=+0.0017
+
+== BTC COARSEN grid=5s ==
+  dp=13,029 pos=5.879% lag=4 eps=34.60
+    static-PD        folds=6 lift=+0.0081 se=0.0137 t=+0.59 p=0.5819 shuf=-0.0069
+    zigzag           folds=6 lift=+0.0210 se=0.0149 t=+1.41 p=0.2172 shuf=-0.0065
+    static->+zigzag  folds=6 lift=+0.0035 se=0.0163 t=+0.22 p=0.838 shuf=-0.0099
+
+== BTC D2H (embargo=2H, static) ==
+  static-PD: folds=6 lift=+0.0136 se=0.0060 t=+2.28 p=0.07151
+
+== BTC INFO-CEILING (static, embargo=1H) ==
+  static-PD: folds=6 lift=+0.0182 p=0.001217
+  [bits] H(Y)=0.3026  I(micro)>=0.0522  I(micro+static)>=0.0562  dI_static~0.0040 (18.6% of H(Y))  Youden<= 0.735
+
+== BTC ZIGZAG SWEEP (stride=240) ==
+  frame=5 window=60 eps=7.04  reg(zz-over-static)=-0.0018(p=0.878,f=4)  held-out=-0.0041(p=0.319,f=2)
+  frame=5 window=120 eps=7.22  reg(zz-over-static)=-0.0001(p=0.988,f=4)  held-out=-0.0053(p=0.852,f=2)
+  frame=10 window=60 eps=7.04  reg(zz-over-static)=-0.0026(p=0.275,f=4)  held-out=+0.0037(p=0.674,f=2)
+  frame=10 window=120 eps=7.22  reg(zz-over-static)=-0.0023(p=0.791,f=4)  held-out=+0.0018(p=0.921,f=2)
+  frame=20 window=60 eps=7.04  reg(zz-over-static)=+0.0054(p=0.292,f=4)  held-out=-0.0020(p=0.367,f=2)
+
+########## RESUME Wed Jun 24 11:42:50 UTC 2026: ETH,SOL then BTC f20w120 ##########
+
+########## ETH — loading once ##########
+
+########## RESUME Wed Jun 24 12:30:45 UTC 2026: ETH,SOL then BTC f20w120 ##########
+
+########## ETH — loading once ##########
+
+########## RESUME Wed Jun 24 15:30:21 UTC 2026: ETH,SOL then BTC f20w120 ##########
+
+########## ETH — loading once ##########
+[ETH] loaded in 70.2 min (7,239,698 snaps, 7,911,952 trades)
+
+== ETH COARSEN grid=2s ==
+  dp=32,590 pos=6.717% lag=6 eps=378.07
+    static-PD        folds=6 lift=+0.0291 se=0.0090 t=+3.22 p=0.02336 shuf=+0.0002
+    zigzag           folds=6 lift=+0.0253 se=0.0064 t=+3.99 p=0.01047 shuf=-0.0119
+    static->+zigzag  folds=6 lift=-0.0053 se=0.0063 t=-0.84 p=0.4401 shuf=-0.0066
+
+== ETH COARSEN grid=5s ==
+  dp=13,029 pos=5.457% lag=4 eps=801.59
+    static-PD        folds=6 lift=+0.0191 se=0.0104 t=+1.84 p=0.1249 shuf=-0.0179
+    zigzag           folds=6 lift=+0.0189 se=0.0101 t=+1.88 p=0.1196 shuf=-0.0098
+    static->+zigzag  folds=6 lift=-0.0028 se=0.0083 t=-0.33 p=0.7525 shuf=+0.0065
+
+== ETH D2H (embargo=2H, static) ==
+  static-PD: folds=6 lift=+0.0137 se=0.0071 t=+1.92 p=0.1131
+
+== ETH INFO-CEILING (static, embargo=1H) ==
+  static-PD: folds=6 lift=+0.0202 p=0.01955
+  [bits] H(Y)=0.2996  I(micro)>=0.0559  I(micro+static)>=0.0661  dI_static~0.0102 (22.1% of H(Y))  Youden<= 0.801
+
+[ETH] DONE in 152.1 min
+
+########## SOL — loading once ##########

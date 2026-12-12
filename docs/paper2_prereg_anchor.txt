@@ -1,0 +1,15 @@
+tda-reversals Paper 2 pre-registration anchor
+created: 2026-06-20 (UTC+3)
+git commit: e06dcef71109233d4c3d18c4d43da58e6794afd1
+sha256 docs/paper2_zigzag_ofi_plan.md: 16735105093a9c946f28becaf26d02576413b24db4a06b9a6a2f95aea70ac796
+
+This file is timestamped with OpenTimestamps (proof: paper2_prereg_anchor.txt.ots).
+The commit hash pins the full repository state at registration (the frozen
+protocol document, the P1/P2 code it specifies, and the test suite). The file
+hash pins the frozen protocol document individually.
+
+Paper 2 is "Dynamic flow topology as a tail-move precursor: a registered
+evaluation of zigzag persistence of order-flow imbalance on Hyperliquid
+perpetuals." It is a SEPARATE registration from Paper 1 (osf.io/wy2q9); it does
+not amend or supersede that registration. The go/no-go probe and the registered
+evaluation are run only after this anchor is timestamped.

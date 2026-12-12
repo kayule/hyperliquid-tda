@@ -1,0 +1,29 @@
+
+######## BTC loading once ########
+[BTC] loaded 57.2 min (7,240,321 snaps)
+
+== BTC HAR-RV volatility competitor ==
+   base -> +static:              lift=+0.0182 p=0.001217
+   base -> +HAR-RV(std):         lift=+0.0436 p=0.0006176
+   (base+HAR-RV) -> +static:     lift=+0.0096 p=0.06414  [retained 53%]
+   (base+GARCH+HAR-RV) -> +static: lift=+0.0113 p=0.1042  [retained 62%]
+
+######## ETH loading once ########
+[ETH] loaded 57.0 min (7,239,698 snaps)
+
+== ETH HAR-RV volatility competitor ==
+   base -> +static:              lift=+0.0202 p=0.01955
+   base -> +HAR-RV(std):         lift=+0.0443 p=0.0004518
+   (base+HAR-RV) -> +static:     lift=+0.0076 p=0.2632  [retained 37%]
+   (base+GARCH+HAR-RV) -> +static: lift=+0.0074 p=0.1447  [retained 37%]
+
+######## SOL loading once ########
+[SOL] loaded 57.0 min (7,239,632 snaps)
+
+== SOL HAR-RV volatility competitor ==
+   base -> +static:              lift=+0.0088 p=0.04896
+   base -> +HAR-RV(std):         lift=+0.0428 p=0.001375
+   (base+HAR-RV) -> +static:     lift=+0.0031 p=0.3774  [retained 35%]
+   (base+GARCH+HAR-RV) -> +static: lift=+0.0046 p=0.2424  [retained 52%]
+
+=== HAR BASELINE DONE ===

@@ -1,0 +1,53 @@
+
+=== BTC ===
+PD feature               train R^2    test R^2
+  book_h0_entropy           0.2558      0.1677
+  book_h0_max               0.3404      0.3207
+  book_h0_total             0.1849      0.0988
+  book_h1_max               0.0469      0.0249
+  flow_h0_entropy           0.2549      0.0652
+  flow_h0_max               0.2356      0.1863
+  flow_h0_total             0.5937      0.5529
+
+=== ETH ===
+PD feature               train R^2    test R^2
+  book_h0_entropy           0.4326      0.0892
+  book_h0_max               0.3808      0.3935
+  book_h0_total             0.5841     -0.3661
+  book_h1_max               0.0236     -0.1721
+  flow_h0_entropy           0.2966      0.1274
+  flow_h0_max               0.2587      0.1659
+  flow_h0_total             0.6176      0.6030
+
+=== SOL ===
+PD feature               train R^2    test R^2
+  book_h0_entropy           0.1649      0.0455
+  book_h0_max               0.4898      0.5458
+  book_h0_total             0.2067      0.1860
+  book_h1_max               0.0150     -0.0158
+  flow_h0_entropy           0.5132     -0.0997
+  flow_h0_max               0.4571      0.1906
+  flow_h0_total             0.7569      0.6216
+
+=== ORDI ===
+PD feature               train R^2    test R^2
+  book_h0_entropy           0.1754      0.0573
+  book_h0_max               0.1126     -0.1159
+  book_h0_total             0.2444      0.0689
+  book_h1_max               0.1356     -0.1152
+  flow_h0_entropy           0.7149     -3.5338
+  flow_h0_max               0.7911     -4.6549
+  flow_h0_total             0.7785     -2.5757
+
+=== TIA ===
+PD feature               train R^2    test R^2
+  book_h0_entropy           0.0844     -0.2024
+  book_h0_max               0.0588     -0.0389
+  book_h0_total             0.1779      0.2250
+  book_h1_max               0.0457     -0.0962
+  flow_h0_entropy           0.6740     -0.0198
+  flow_h0_max               0.7566     -0.3742
+  flow_h0_total             0.7349     -0.0032
+
+wrote <repo>\docs\rq1_pd_redundancy.csv
+REDUNDANCY ANALYSIS COMPLETE

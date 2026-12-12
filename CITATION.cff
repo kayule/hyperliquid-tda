@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the papers listed under references."
+title: "Code and results for two pre-registered studies of persistent homology on Hyperliquid perpetuals"
+type: software
+authors:
+  - family-names: Karpov
+    given-names: Aleksei
+    orcid: "https://orcid.org/0009-0000-8178-8765"
+version: 1.0.0
+license: MIT
+keywords:
+  - topological data analysis
+  - persistent homology
+  - zigzag persistence
+  - market microstructure
+  - pre-registration
+  - Hyperliquid
+references:
+  - type: article
+    authors:
+      - family-names: Karpov
+        given-names: Aleksei
+        orcid: "https://orcid.org/0009-0000-8178-8765"
+    title: "A pre-registered controlled null: Vietoris–Rips persistence of standard order-book and trade-flow constructions does not add maker-order-reversal discrimination beyond a microstructure baseline on Hyperliquid perpetuals"
+    journal: "SSRN Electronic Journal"
+    year: 2026
+    doi: "10.2139/ssrn.6938398"
+  - type: article
+    authors:
+      - family-names: Karpov
+        given-names: Aleksei
+        orcid: "https://orcid.org/0009-0000-8178-8765"
+    title: "Does temporal topology add information beyond static snapshots? A pre-registered controlled study of zigzag persistence for short-horizon tail-move prediction on Hyperliquid perpetuals"
+    journal: "SSRN Electronic Journal"
+    year: 2026
+    doi: "10.2139/ssrn.7002981"

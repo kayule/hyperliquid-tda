@@ -1,0 +1,10 @@
+tda-reversals pre-registration anchor
+created: 2026-06-11 (UTC+3)
+git commit: 78d7d0afdc38ef8412a38a2520699b599f7f5b99
+sha256 docs/preregistration_draft.md: df338a83c28f10dba91e0373be7533a3d15055d9f6ea1afc16569333965b74c4
+sha256 docs/plan_v2.md: e10df537df6bf5a624af919c2bb328724248a6206f603ad721a06d6ec8c7bc7c
+sha256 docs/pd_path_validation_findings.md: f6f4209bb9fbe7be201040b77346eda8a1a5b3a11c6c6ecf32c5963b92341e0e
+
+This file is timestamped with OpenTimestamps (proof: prereg_anchor.txt.ots).
+The commit hash pins the full repository state containing the protocol;
+the file hashes pin the three core protocol documents individually.

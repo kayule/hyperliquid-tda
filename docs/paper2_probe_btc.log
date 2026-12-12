@@ -1,0 +1,14 @@
+[probe] BTC train days 20260427..20260510 (15 files)
+[probe] 2,095,777 snapshots
+[probe] theta=1.07e-03; onsets=9840
+[probe] frozen embed lag=14, dim=3, window=60
+[probe] pre-tail windows=9840, control windows=2000
+
+[probe] pre-tail vs control (Mann-Whitney, train portion):
+  h1_max_persistence       med_pre=3.0978 med_ctrl=0.4512 p=2.162e-291 rbc=+0.522 (n_pre=9720, n_ctrl=1956)
+  h1_total_persistence     med_pre=5.3544 med_ctrl=0.7510 p=3.651e-295 rbc=+0.525 (n_pre=9720, n_ctrl=1956)
+  h1_n_features            med_pre=3.0000 med_ctrl=3.0000 p=3.509e-60 rbc=+0.231 (n_pre=9720, n_ctrl=1956)
+  h0_persistence_entropy   med_pre=3.1155 med_ctrl=2.9226 p=1.556e-211 rbc=+0.444 (n_pre=9720, n_ctrl=1956)
+  h1_persistence_entropy   med_pre=0.9208 med_ctrl=0.6624 p=7.968e-58 rbc=+0.229 (n_pre=9720, n_ctrl=1956)
+
+[probe] GO if any H1 statistic separates with a stable effect size; else NO-GO -> pivot to the info-theoretic-ceiling companion.

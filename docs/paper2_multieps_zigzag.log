@@ -1,0 +1,23 @@
+
+######## BTC loading once ########
+[BTC] loaded 56.5 min (7,240,321 snaps)
+[BTC] frozen eps (q=(0.2, 0.3, 0.4, 0.5)): [3.704, 6.38, 10.396, 16.11]
+[BTC] multi-eps zigzag block 192.1 min (aligned 65,215/65,215, width 48)
+[BTC] base -> +multi-eps-zigzag:   lift=+0.0113 p=0.0847
+[BTC] static -> +multi-eps-zigzag: lift=-0.0069 p=0.142 shuffle=+0.0031  <-- decisive multi-scale dynamic-over-static
+
+######## ETH loading once ########
+[ETH] loaded 56.8 min (7,239,698 snaps)
+[ETH] frozen eps (q=(0.2, 0.3, 0.4, 0.5)): [106.982, 182.383, 283.979, 411.387]
+[ETH] multi-eps zigzag block 211.2 min (aligned 65,215/65,215, width 48)
+[ETH] base -> +multi-eps-zigzag:   lift=+0.0215 p=0.005344
+[ETH] static -> +multi-eps-zigzag: lift=-0.0008 p=0.8403 shuffle=-0.0042  <-- decisive multi-scale dynamic-over-static
+
+######## SOL loading once ########
+[SOL] loaded 57.0 min (7,239,632 snaps)
+[SOL] frozen eps (q=(0.2, 0.3, 0.4, 0.5)): [757.941, 1128.111, 1542.78, 2012.816]
+[SOL] multi-eps zigzag block 205.1 min (aligned 65,215/65,215, width 48)
+[SOL] base -> +multi-eps-zigzag:   lift=+0.0072 p=0.2849
+[SOL] static -> +multi-eps-zigzag: lift=-0.0020 p=0.6937 shuffle=+0.0042  <-- decisive multi-scale dynamic-over-static
+
+=== MULTIEPS ZIGZAG DONE ===

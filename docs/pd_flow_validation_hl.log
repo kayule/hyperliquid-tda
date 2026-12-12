@@ -1,0 +1,24 @@
+parsing ['hl_20260428.jsonl.gz', 'hl_20260429.jsonl.gz']
+
+=== cadence / continuity (20260428..20260429) ===
+interleaved frame gap: median=199 ms  p99.9=607 ms  max=1053.1 s
+  BTC: l2Book snapshots=320,088  median gap=538 ms  p99.9=646 ms
+  ETH: l2Book snapshots=320,061  median gap=538 ms  p99.9=646 ms
+  SOL: l2Book snapshots=320,057  median gap=538 ms  p99.9=646 ms
+  ORDI: l2Book snapshots=320,053  median gap=538 ms  p99.9=646 ms
+  TIA: l2Book snapshots=320,050  median gap=538 ms  p99.9=646 ms
+
+=== PD_flow H1 suppression, Hyperliquid archive ===
+  BTC: trades=933,697  valid clouds: 500/500
+  BTC: median H1 real=0.1914 shuffled=0.2573 ratio=0.744  nontrivial real=0.0% shuf=0.0%  wilcoxon p=5.26e-24
+  ETH: trades=348,183  valid clouds: 500/500
+  ETH: median H1 real=0.2110 shuffled=0.2621 ratio=0.805  nontrivial real=0.0% shuf=0.0%  wilcoxon p=2.77e-21
+  SOL: trades=148,174  valid clouds: 500/500
+  SOL: median H1 real=0.1734 shuffled=0.1993 ratio=0.870  nontrivial real=0.0% shuf=0.0%  wilcoxon p=4.71e-10
+  ORDI: trades=6,718  valid clouds: 500/500
+  ORDI: median H1 real=0.1324 shuffled=0.1946 ratio=0.680  nontrivial real=6.4% shuf=13.2%  wilcoxon p=4.03e-22
+  TIA: trades=10,507  valid clouds: 500/500
+  TIA: median H1 real=0.1645 shuffled=0.1793 ratio=0.917  nontrivial real=5.0% shuf=7.4%  wilcoxon p=0.000182
+
+wrote <repo>\docs\pd_flow_validation_hl_20260428_20260429.csv
+PD_FLOW HL VALIDATION COMPLETE

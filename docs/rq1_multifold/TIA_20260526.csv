@@ -1,0 +1,2 @@
+coin,n_train,n_test,rev_rate_test,auc_baseline,auc_baseline_pd,delong_delta,delong_p,n_pd_sig_bhfdr,verdict
+TIA,22488,11228,0.007926612041325259,0.46605458501408653,0.48060009824778005,0.014545513233693519,0.21534152556295472,0,PD_null_on_directional_label

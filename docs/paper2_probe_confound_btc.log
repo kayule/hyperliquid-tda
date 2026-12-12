@@ -1,0 +1,19 @@
+[confound] loading BTC 15 files ...
+[confound] 2,095,777 snapshots
+[confound] lag=14; pre=9840 ctrl=2000
+
+=== RAW (amplitude kept) ===
+  h1_max_persistence       med_pre=3.0978 med_ctrl=0.4512 p=2.16e-291 rbc=+0.522
+  h1_total_persistence     med_pre=5.3544 med_ctrl=0.7510 p=3.65e-295 rbc=+0.525
+  h1_n_features            med_pre=3.0000 med_ctrl=3.0000 p=3.51e-60 rbc=+0.231
+  h1_persistence_entropy   med_pre=0.9208 med_ctrl=0.6624 p=7.97e-58 rbc=+0.229
+  h0_persistence_entropy   med_pre=3.1155 med_ctrl=2.9226 p=1.56e-211 rbc=+0.444
+
+=== WITHIN-WINDOW STANDARDIZED (shape only) ===
+  h1_max_persistence       med_pre=0.1166 med_ctrl=0.0501 p=1.74e-112 rbc=+0.322
+  h1_total_persistence     med_pre=0.2060 med_ctrl=0.0778 p=1.25e-123 rbc=+0.338
+  h1_n_features            med_pre=3.0000 med_ctrl=3.0000 p=3.51e-60 rbc=+0.231
+  h1_persistence_entropy   med_pre=0.9208 med_ctrl=0.6624 p=7.96e-58 rbc=+0.229
+  h0_persistence_entropy   med_pre=3.1155 med_ctrl=2.9226 p=1.56e-211 rbc=+0.444
+
+[confound] READ: if h1_max/total rbc stays large under standardization -> genuine topology (GO for zigzag). If it collapses toward 0 -> the raw effect was amplitude (vol confound) -> defer to the registered baseline test.

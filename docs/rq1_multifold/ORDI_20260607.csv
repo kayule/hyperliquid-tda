@@ -1,0 +1,2 @@
+coin,n_train,n_test,rev_rate_test,auc_baseline,auc_baseline_pd,delong_delta,delong_p,n_pd_sig_bhfdr,verdict
+ORDI,21986,11140,0.0045780969479353685,0.5795223671577026,0.5796337653106152,0.00011139815291261179,0.9628171970484636,0,PD_null_on_directional_label

@@ -1,0 +1,4 @@
+coin,nontrivial_h1_real_pct,nontrivial_h1_shuffled_pct,floor_pct,wilcoxon_p,verdict
+BTC,0.4,1.4000000000000001,10.0,1.1419693810184508e-16,"FAILS floor (dropped, on-venue)"
+ETH,2.0,1.6,10.0,1.5557880799230417e-14,"FAILS floor (dropped, on-venue)"
+SOL,2.6,1.4000000000000001,10.0,1.3255234177929618e-30,"FAILS floor (dropped, on-venue)"

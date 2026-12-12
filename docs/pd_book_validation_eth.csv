@@ -1,0 +1,2 @@
+coin,n_valid,h0_max_median_real,h0_max_median_shuf,h1_max_median_real,h1_max_median_shuf,nontrivial_h1_pct,imbalance_spearman,best_pd_feature,best_pd_spearman_real,best_pd_spearman_shuf,verdict
+ETH,500,1.8570337891578674,1.9365081787109375,0.18180009722709656,0.27520686388015747,0.0,0.09760713662799715,h0_total_persistence,0.13009461133941452,0.1672758314642442,weak_or_no_marginal_signal

@@ -1,0 +1,2 @@
+coin,n_train,n_test,rev_rate_test,auc_baseline,auc_baseline_pd,delong_delta,delong_p,n_pd_sig_bhfdr,verdict
+BTC,22070,10926,0.04017938861431448,0.6345764242658173,0.6323633577791183,-0.0022130664866989447,0.7644814504029807,1,PD_null_on_directional_label

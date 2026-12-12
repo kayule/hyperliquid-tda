@@ -1,0 +1,18 @@
+[prefix-audit] command: PYTHONPATH=src python3 scripts/paper2_prefix_audit.py --date 20260601 --minutes 90 --cutoffs 4
+[prefix-audit] environment: WSL; dionysus 2.2.3; run 2026-08-22
+[prefix-audit] BTC date=20260601 minutes=90 rows=90 cutoffs=4
+  PASS cutoff=2026-06-01T01:30:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+  PASS cutoff=2026-06-01T01:59:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+  PASS cutoff=2026-06-01T02:28:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+  PASS cutoff=2026-06-01T02:58:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+[prefix-audit] ETH date=20260601 minutes=90 rows=90 cutoffs=4
+  PASS cutoff=2026-06-01T01:30:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+  PASS cutoff=2026-06-01T01:59:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+  PASS cutoff=2026-06-01T02:28:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+  PASS cutoff=2026-06-01T02:58:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+[prefix-audit] SOL date=20260601 minutes=90 rows=90 cutoffs=4
+  PASS cutoff=2026-06-01T01:30:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+  PASS cutoff=2026-06-01T01:59:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+  PASS cutoff=2026-06-01T02:28:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+  PASS cutoff=2026-06-01T02:58:49.733000+00:00 micro_max_abs=0 static_max_abs=0 zigzag_max_abs=0
+[prefix-audit] ALL PASS

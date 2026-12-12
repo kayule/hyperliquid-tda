@@ -1,0 +1,21 @@
+# Text files are stored with LF line endings.
+* text=auto
+
+# Timestamped pre-registration files: their exact bytes are hashed in the papers
+# and in the OpenTimestamps proofs, so git must never convert their line endings.
+docs/prereg_anchor.txt -text
+docs/paper2_prereg_anchor.txt -text
+docs/paper2_zigzag_ofi_plan.md -text
+*.ots binary
+
+# Paper sources: kept byte-for-byte as posted on SSRN.
+paper/main.tex -text
+paper/refs.bib -text
+paper2/main.tex -text
+paper2/refs.bib -text
+
+# Binary files.
+*.pdf binary
+*.png binary
+*.parquet binary
+*.npz binary

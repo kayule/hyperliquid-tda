@@ -1,0 +1,36 @@
+[eval] BTC 20260427..20260612 (48 files)
+[eval] 7,240,321 snapshots, 20,520,847 trades
+[eval] frozen: lag=9 theta=1.07e-03 epsilon=14.936 stride=60
+[eval] decision points=32,590  pos_rate=6.913%
+
+########## ALIGNMENT shift=0  (REGISTERED reference — reproduces sealed result) ##########
+
+=== baseline + static-PD ===
+  folds=6  mean_lift=+0.0167  se=0.0066  t=+2.51  p=0.0535  shuffle_mean_lift=+0.0056
+    fold 0: base PR-AUC=0.0663 aug=0.0821 lift=+0.0158 (n=3512, pos=89)
+    fold 1: base PR-AUC=0.1230 aug=0.1141 lift=-0.0089 (n=3446, pos=100)
+    fold 2: base PR-AUC=0.0919 aug=0.1214 lift=+0.0295 (n=3504, pos=99)
+    fold 3: base PR-AUC=0.0919 aug=0.0995 lift=+0.0076 (n=3582, pos=97)
+    fold 4: base PR-AUC=0.3812 aug=0.4183 lift=+0.0371 (n=3506, pos=790)
+    fold 5: base PR-AUC=0.3393 aug=0.3584 lift=+0.0191 (n=3474, pos=630)
+
+=== baseline + zigzag ===
+  folds=6  mean_lift=+0.0192  se=0.0052  t=+3.70  p=0.014  shuffle_mean_lift=-0.0000
+    fold 0: base PR-AUC=0.0663 aug=0.0776 lift=+0.0113 (n=3512, pos=89)
+    fold 1: base PR-AUC=0.1230 aug=0.1291 lift=+0.0061 (n=3446, pos=100)
+    fold 2: base PR-AUC=0.0919 aug=0.1321 lift=+0.0402 (n=3504, pos=99)
+    fold 3: base PR-AUC=0.0919 aug=0.1160 lift=+0.0241 (n=3582, pos=97)
+    fold 4: base PR-AUC=0.3812 aug=0.4052 lift=+0.0240 (n=3506, pos=790)
+    fold 5: base PR-AUC=0.3393 aug=0.3491 lift=+0.0098 (n=3474, pos=630)
+
+=== baseline+static + zigzag ===
+  folds=6  mean_lift=-0.0020  se=0.0032  t=-0.62  p=0.563  shuffle_mean_lift=+0.0017
+    fold 0: base PR-AUC=0.0821 aug=0.0836 lift=+0.0016 (n=3512, pos=89)
+    fold 1: base PR-AUC=0.1141 aug=0.1080 lift=-0.0061 (n=3446, pos=100)
+    fold 2: base PR-AUC=0.1214 aug=0.1286 lift=+0.0072 (n=3504, pos=99)
+    fold 3: base PR-AUC=0.0995 aug=0.0965 lift=-0.0030 (n=3582, pos=97)
+    fold 4: base PR-AUC=0.4183 aug=0.4215 lift=+0.0032 (n=3506, pos=790)
+    fold 5: base PR-AUC=0.3584 aug=0.3436 lift=-0.0148 (n=3474, pos=630)
+
+[eval] registered test complete.
+PYEXIT=0

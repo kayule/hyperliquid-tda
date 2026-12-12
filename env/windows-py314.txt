@@ -1,0 +1,16 @@
+# Windows 11 / Python 3.14.4.
+# Tested versions; current validation scope and counts: docs/VALIDATION.md.
+numpy==2.4.4
+scipy==1.17.1
+polars==1.40.1
+scikit-learn==1.8.0
+ripser==0.6.15
+matplotlib==3.10.9
+pytest==9.0.3
+ruff==0.16.1
+# installed but not exercised by the tests
+arch==8.0.0
+lightgbm==4.6.0
+torch==2.11.0
+opentimestamps-client==0.7.2
+websockets==16.0

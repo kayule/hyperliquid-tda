@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Raw Hyperliquid archive: not redistributed (see data/README.md).
+data/aegis/
+
+# Intermediate files written by some scripts. The Paper 1 day-cache is kept.
+data/interim/*
+!data/interim/rq1_hl/
+docs/bucketC/
+
+# LaTeX build output.
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper2/*.aux
+paper2/*.bbl
+paper2/*.blg
+paper2/*.log
+paper2/*.out
+paper2/*.pdf
+
+# New reruns are separate from the preserved published outputs.
+results/
+.ruff_cache/
+data/paper2_cache/

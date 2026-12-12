@@ -1,0 +1,1527 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={A pre-registered controlled null: Vietoris-Rips persistence of standard order-book and trade-flow constructions does not add maker-order-reversal discrimination beyond a microstructure baseline on Hyperliquid perpetuals},
+  pdfauthor={Aleksei Karpov},
+  pdfsubject={Pre-registered evaluation of persistent-homology features for maker-order-reversal discrimination},
+  pdfkeywords={topological data analysis, persistent homology, limit order book, maker-order reversals, pre-registration, Hyperliquid}
+}
+\usepackage[round]{natbib}
+\usepackage{microtype}
+\usepackage{authblk}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=*,topsep=2pt,itemsep=1pt}
+
+\newcommand{\pdbook}{PD$_{\mathrm{book}}$}
+\newcommand{\pdflow}{PD$_{\mathrm{flow}}$}
+\newcommand{\pdpath}{PD$_{\mathrm{path}}$}
+\newcommand{\pdliq}{PD$_{\mathrm{liq}}$}
+\newcommand{\Hzero}{$H_0$}
+\newcommand{\Hone}{$H_1$}
+\newcommand{\auc}{\textnormal{\textsc{auc}}}
+
+\title{A pre-registered controlled null: \\ Vietoris--Rips persistence of standard order-book and trade-flow \\ constructions does not add maker-order-reversal discrimination \\ beyond a microstructure baseline on Hyperliquid perpetuals}
+\author[1]{Aleksei Karpov}
+\affil[1]{Independent researcher}
+\date{June 2026; revised August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+\textbf{Question.} Does streaming Vietoris--Rips persistent homology of the
+limit order book and recent trade flow add short-horizon maker-order-reversal
+predictive power over a competitive microstructure baseline on a major crypto
+perpetual venue?
+\textbf{Method.} On $\approx$47 days of public Hyperliquid data (five
+perpetuals), we pre-register a cascade of three constructions (\pdpath{},
+\pdflow{}, \pdbook{}; \Hzero{} and \Hone{}) with eligibility rules and a paired
+DeLong test on the held-out \auc{}, evaluated against a $\sim$70-feature
+baseline. The outcome is an L2-simulator approximation to the
+\citet{albers2025} event-time reversal label; its low favorable rate among
+simulated fills ($4.6$--$6.2\,\%$, versus $\sim17\,\%$ with exact queue data) is
+the study's main scope condition.
+\textbf{Result.} No tested persistence block adds replicating held-out
+discrimination. On BTC, ETH, and SOL, the $90\,\%$ moving-block-bootstrap
+interval for $\Delta\auc$ lies inside the practical-equivalence margin
+$(-0.01,+0.01)$. A post-registration seven-fold extension gives mean lifts of
+$+0.0011$, $+0.0005$, and $+0.0001$, respectively, across quiet and surge
+regimes. A separate geometric finding is that joint coordinate coupling in the
+flow cloud suppresses \Hone{} loop structure relative to a marginal-shuffle
+null; this pattern appears in seven venue$\times$instrument cells and an
+ablation localizes it to notional$\times$price-deviation coupling.
+\textbf{Conclusion.} For these constructions, this sampling regime, and this
+label, persistence does not add practically meaningful discrimination beyond
+the tested microstructure baseline. The result does not extend to exact-queue
+data, event-time depth, or other filtration families.
+
+\medskip
+\noindent\textbf{Keywords:} topological data analysis, persistent
+homology, limit order book, market microstructure, maker-order
+reversals, pre-registration, perpetual futures, Hyperliquid.
+
+\noindent\textbf{JEL:} C52, G14.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Topological data analysis (TDA), and in particular persistent homology,
+has been advanced as a route to features that capture multi-scale
+geometric and connectivity structure invisible to first-order
+microstructure statistics. Several recent papers explore its use for
+financial time series and order-book dynamics. At the same time,
+\citet{albers2025} document a maker-order reversal label whose
+mechanics --- fill-conditioning at the touch combined with the next
+post-fill mid-price change --- provide a natural target for short-horizon
+microstructure models without leakage. We bring the two together: does
+streaming persistent homology of the limit order book and the recent
+trade flow add discriminative power for event-time maker-order reversals
+on a public crypto perpetual venue, over a competitive (held-out
+$\auc \approx 0.65$) microstructure
+baseline?
+
+\paragraph{Contribution.} Rather than presenting a positive result, we
+present a \emph{registered, controlled null}. We pre-specify three
+persistence constructions (\pdpath{}, \pdflow{}, \pdbook{}), two
+homology dimensions, decision rules for each construction's eligibility
+into the discriminative test, and the discriminative test itself (a
+paired DeLong test on the held-out test \auc{}~of a baseline augmented
+with PD-derived scalar features). We carry out the registered cascade
+honestly. We find no replicating discriminative power. We also show that
+the registered test had high statistical power to detect a small but
+real AUC lift, making the null informative rather than uninformative.
+Three further internal controls --- shuffle nulls on the topological
+features, cross-symbol replication, and a robustness check under a
+secondary label --- support the same conclusion.
+
+\paragraph{Scope.} This is a deliberately narrow result, and its value is
+in that narrowness. We test three specific Vietoris--Rips constructions on
+one venue's L2 feed against one microstructure-native label, under a frozen
+protocol with the power to detect a small lift --- not ``TDA does not work
+in finance.'' The registration originally scoped a broader study (more
+venues, more folds, a larger feature set); Section~\ref{sec:deviations}
+records every reduction explicitly, and each is a narrowing of \emph{scope},
+not a change to the registered test that was applied to the held-out fold.
+The conclusions are conditional on this scope: single-venue (Hyperliquid),
+L2 (no per-order identities in the depth feed), three construction families.
+Section~\ref{sec:discussion} states precisely what our result does and does
+not bear on, and what an L3 or cross-venue follow-up could change.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{TDA in financial time series.} Persistent homology has
+been applied to financial time series at the index and asset-return
+level since at least \citet{gidea2018topological}, who use the
+sliding-window Vietoris--Rips construction \citep{perea2015sw1pers}
+to detect topological precursors of market crashes.
+\citet{ismail2020early} extend the approach to crash-warning signals
+on equity index data, \citet{katz2017persistent} apply persistence
+to cryptocurrency price networks, and \citet{guo2020topological}
+study topological properties of cryptocurrency co-movement networks.
+Two recurring features of this literature are that (i)~the targets
+are typically realized volatility, regime indicators, or generic
+next-return prediction, not a strictly fill-conditioned microstructure
+label; and (ii)~the statistical discipline is heterogeneous, with
+shuffle controls, multiplicity correction, and informative power
+statements appearing inconsistently. The present work brings these
+into a single, registered framework on a microstructure-native label.
+
+\paragraph{Maker-order reversals.} The reversal label and the
+associated trade-off between fill probability and post-fill returns
+were formalized by \citet{albers2025} on Binance bitcoin
+perpetual data via a one-week live experiment with $2.3 \times 10^5$
+minimum-size maker orders. They report no AUC, evaluating instead via
+threshold-conditioned strategy returns. Our work uses their event-time
+label as a registered primary target on a different venue (Hyperliquid)
+and a different data window, and reports the registered DeLong test
+that the previous literature did not run, with a pre-committed cascade
+that decides which constructions are eligible to enter it.
+
+\paragraph{Stability and statistical guarantees of persistence.} The
+Wasserstein stability of persistence diagrams
+\citep{cohen-steiner2007stability} is the foundational result that
+makes any persistence-based feature class a candidate for noisy
+high-dimensional inputs. Our work takes this as motivation but does not
+itself contribute to the theoretical literature on stability; the
+contribution is empirical and methodological.
+
+\paragraph{Honest negatives and pre-registration in finance.}
+Publication of negative results in financial machine learning is
+rare, for reasons documented at length in the wider replication
+crisis literature \citep{ioannidis2005most,harvey2016presidential}
+and specifically in the financial-strategy backtesting context
+\citep{lopez2015backtest}. The pre-registration discipline that
+mitigates this in clinical and psychological research is uncommon in
+microstructure ML. We hope this paper is useful as a concrete
+template: pre-registration, shuffle controls, cross-symbol
+replication, power analysis, label-robustness, and measured
+redundancy, applied to a feature class sufficiently expressive that
+a clear, controlled negative is itself a finding worth publishing.
+
+\section{Data}\label{sec:data}
+
+\paragraph{Source.} Hyperliquid \texttt{l2Book} (depth-20 snapshots) and
+\texttt{trades} from the public WebSocket
+\url{wss://api.hyperliquid.xyz/ws}, recorded continuously from
+2026-04-27, written as gzipped JSONL by day. We use 2026-06-01 through
+2026-06-06 (six days) for the registered RQ1 evaluation, with frozen
+train-fold statistics drawn from the first day.
+
+\paragraph{Instruments.} The registered RQ$_1$ panel is the full five
+HL instruments: BTC, ETH, and SOL as the three adequately-powered symbols
+(test-fold reversal rates $3.9$--$5.2\,\%$, registered DeLong test power $\geq
+75\,\%$ against $\Delta\auc=+0.01$), and ORDI and TIA as supplementary
+low-activity symbols (reversal rates $< 1\,\%$, power $< 25\,\%$) where
+the same registered test is reported for transparency but is not
+claimed as primary evidence. Hyperliquid tick sizes (verified
+from the feed) are 1.0, 0.1, $10^{-3}$, $10^{-4}$, and $10^{-5}$
+respectively, spanning roughly an order of magnitude in
+relative-to-price tick scale.
+
+\paragraph{Volume.} Each day yields $\approx$1.0--1.1\,M frames per
+five-instrument file: $\approx$153\,k \texttt{l2Book} snapshots per coin
+per day, with near-identical counts across the five instruments (e.g.\
+153{,}342--153{,}356 on 2026-06-01) --- the signature of a per-instrument
+polling clock --- plus $\approx$265\,k \texttt{trades} frames whose
+activity is concentrated in BTC and ETH.
+
+\paragraph{Cadence.} The depth feed is a throttled snapshot stream, not
+an event stream: the median inter-snapshot gap is $\approx$539\,ms per
+instrument and effectively identical across instruments. This cadence
+resolves the second-to-minute structure the constructions below consume
+but caps sub-second dynamics, bounding the fastest structure any
+feature in this study can see.
+
+\paragraph{Continuity.} On the six evaluation days, the recorded
+intra-day inter-frame gap (interleaved across instruments and channels)
+has median $0.13$--$0.20\,\mathrm{s}$ and $99.9$th percentile
+$0.60$--$0.62\,\mathrm{s}$ --- the $\approx$538\,ms per-instrument
+polling clock plus jitter. Each day also contains one to three longer
+recording interruptions ($>1$\,min, totalling $3.5$--$15$\,min per day
+and $\approx$59\,min over the six days; the largest is a
+$\approx$15\,min gap on Jun~2), for a frame coverage of
+$98.9$--$99.7\,\%$ of each recorded span. SHA-256 verification of the
+on-disk archive is performed at upload. The known recorder rotation
+issue at 00:30 UTC results in a recorded span of
+$\approx 23\,\mathrm{h}$ rather than the full UTC day on some files;
+the interruption statistics above are measured within the recorded
+spans.
+
+\paragraph{Conventions.} All timestamps are converted from Hyperliquid
+milliseconds to microseconds for downstream consistency. The
+\texttt{trades} \texttt{side} field is the taker aggressor (B = taker
+buy, A = taker sell), mapped to the project canonical buy/sell labels.
+The L2 mid is the midpoint of best bid and best ask. There is no per-order
+identifier in the public depth feed; queue position is approximated by
+displayed size at the relevant level.
+
+\paragraph{Maker-fill simulator.} We post synthetic minimum-size maker
+orders on a 30\,s grid on both sides at the prevailing best quote and
+resolve fills against the trade tape with L2 mechanics: the queue at
+submission equals the displayed size at the order's level, consumed by
+opposite-side taker prints at that price; a trade through the level
+causes an immediate fill; otherwise orders expire after 60\,s. This is
+the standard L2-approximation of the maker-fill problem with no per-order
+queue tracking; we return to this simplification in
+Section~\ref{sec:discussion}.
+
+\section{Labels}\label{sec:label}
+
+The pre-registered primary label is the \emph{event-time} reversal label
+of \citet{albers2025}: an order with fill time $T$ gets $\varphi=1$ if
+the first post-fill change of the mid price favors the maker
+(\textit{i.e.}~upward for a buy fill, downward for a sell fill), and
+$\varphi=0$ otherwise. Crucially, the horizon is event-time rather than
+wall-clock: $T'$ is defined as the first $t>T$ with a non-zero mid
+change, eliminating the small-tick degeneracy that materiality-thresholded
+labels are forced to handle.
+
+\paragraph{Evaluation sample, stated up front because it conditions the
+result.} Following \citet{albers2025}, the label is defined over their
+modeling sample $O$: \emph{all} posted maker orders on the 30\,s grid (both
+sides), scored $\varphi=1$ iff the order fills \emph{and} its first post-fill
+mid change is favorable, and $\varphi=0$ otherwise --- \emph{including
+unfilled orders}. The registered test thus evaluates a joint
+fill-and-favorable event over $O$, not reversal among fills alone (hence the
+identical $n_{\mathrm{test}}=10{,}926$ across symbols, which is the shared
+grid: a $2$-day, $30$\,s, two-sided grid nominally yields $11{,}520$ points,
+and the $\approx$5\,\% shortfall is recording gaps plus boundary points whose
+label window runs past the data). Over $O$ the favorable rate is $3.9$--$5.2\,\%$; restricting to the
+$\sim$84\,\% of orders that fill, the among-fills favorable rate is
+$4.6$--$6.2\,\%$ --- still well below the $\sim$17\,\% among-fills rate
+\citet{albers2025} report on Binance. That residual gap, present \emph{even
+among fills}, indicates our L2 queue approximation yields systematically more
+adverse fills (sweep-driven fills land at snapshots already reflecting the
+adverse move) than a venue with exact queue position. This is the paper's
+most consequential scope condition: if much of the label variance is
+mechanical fill-adversity that the first-order baseline already captures, the
+achievable lift for \emph{any} added feature class is structurally near-capped,
+so the null is sharper about this label construction than about TDA
+specifically. The shift is identical for both models, so it cannot bias the
+incremental contrast. A fills-only re-run isolates the reversal component:
+the baseline \auc{} on fills only is $0.641$/$0.617$/$0.565$
+(BTC/ETH/SOL), only $\approx$0.01--0.02 below its value over $O$
+($0.663$/$0.637$/$0.576$), so most of the baseline's discrimination is
+reversal-relevant rather than fill-prediction --- and PD still adds
+nothing on that component ($\Delta\auc=+0.0019$/$-0.0035$/$+0.0016$, all
+n.s.). Nor is the $\approx$0.66 baseline a label \emph{noise} ceiling: as
+an upper-bound calibration, adding the realized post-fill return direction
+as a deliberately leaky feature drives held-out \auc{} to $\approx$1.00 on
+every symbol, so the label is fully learnable in principle and the
+$0.66$ reflects the \emph{honest features'} information, not a saturated
+target. The label composition therefore bounds what these features can
+reveal without implying the reversal signal is irreducible noise;
+mechanical fill-adversity caps the \emph{realistically} achievable lift
+(Sec.~\ref{sec:discussion}), the honest features capture most of what they
+can, and topology adds nothing on top.
+
+As a check on a \emph{related but distinct} target --- not a mere
+robustness variant of the reversal label --- we also evaluate the
+registered test on a materiality-thresholded label
+\(\varphi^{\mathrm{mat}}=\mathbf{1}\{|\text{5\,s drift}| \geq
+\delta\,\,\text{and}\,\,\text{sign(drift)} \neq \text{sign(imbalance)}\}\),
+with \(\delta\)~calibrated on the training fold to the published
+12--18\,\% rate corridor of \citet{albers2025}, then frozen. This label is
+also fill-conditioned: it is defined only on \emph{filled} orders with a
+computable 5\,s drift and non-zero submission imbalance. Its evaluation
+sample is therefore that determinable subset --- $\approx$9\,200 of the
+grid's 10\,926 points on the primary symbols (the $\sim$85\,\% that fill,
+minus points with no mid change in the 5\,s window), and only 3\,166 on
+ORDI, whose low fill and update rates leave far fewer determinable points.
+Because it targets adverse \emph{drift}--imbalance disagreement rather than
+the first post-fill mid move, it is a companion target, and the null
+holding on both is the robustness content.
+
+\section{Baseline features}\label{sec:baseline}
+
+The baseline ($\sim$70 features after categorical encoding) follows the
+BBO-computable subset of the \citet{albers2025} feature set. It comprises:
+(i)~top-of-book state (spread bps, L1 imbalance, log queue sizes,
+microprice deviation);
+(ii)~trade aggregates over \{100\,ms, 500\,ms, 1\,s, 5\,s, 30\,s\}
+windows (log1p count and notional, signed flow imbalance, buy share);
+(iii)~BBO update statistics over the same windows (log1p update count,
+log1p mid-change count, signed absolute mid move);
+(iv)~realized and range volatility at 1\,s and 120\,s;
+(v)~mid momentum;
+(vi)~order-flow long-memory (sign autocorrelation at lags 10/50/200
+trades, current run length and signed run volume, time since last sign
+flip);
+(vii)~hour-of-day (sine/cosine), session indicator (Asia/EU/US), and
+weekend flag;\footnote{On the registered fold (Mon--Thu train, Fri--Sat
+test) the weekend flag is constant (zero) in training, so its fitted
+coefficient is zero and it activates only out-of-distribution on the test
+fold --- harmless to the incremental contrast (both models see it) but a
+small illustration of why the single $4{:}2$ fold was fragile, which the
+v1.1 multi-fold extension (\S\ref{sec:results-multifold}) addresses.}
+(viii)~log1p queue and log1p opposite queue at submission.
+
+All baseline features are computable ex ante from the BBO and trade
+stream and are exposed to the model jointly. The classifier is an
+$L_1$-regularized logistic regression with the regularization strength
+$C$ fixed to the value selected in earlier development on a different
+dataset; the regularization is held constant across symbols and folds
+to remove a degree of freedom from the discriminative comparison.
+
+\section{Persistence constructions}\label{sec:pd}
+
+\subsection{Why persistence might have been a plausible signal}\label{sec:pd-motivation}
+
+Before specifying the constructions, we record the prior that motivates
+running the test at all. Three threads in the literature, taken
+together, suggest that persistent homology could in principle add
+information for short-horizon maker-order classification beyond a
+first-order microstructure baseline.
+
+First, the limit order book is a multi-scale object: levels close to
+the touch carry information about immediate adverse selection, while
+deeper levels carry information about latent supply and
+demand~\citep{gould2013limit}. First-order statistics (e.g., L1
+imbalance, top-of-book spread) sample one scale; persistent homology of
+the depth-coordinate point cloud is a candidate summary of the
+multi-scale clustering and connectivity structure that is, by
+construction, not captured by any single scalar feature.
+
+Second, the trade tape carries a temporally-decorrelated joint
+structure: large directional trades cluster in time (the well-known
+sign-autocorrelation phenomenon) and propagate price in a
+size-dependent way \citep[the propagator
+literature][]{bouchaud2009price}. Persistence diagrams of the trade
+point cloud, with a recency-decayed time coordinate, are a candidate
+summary of the local geometric coupling of size, time, and price
+deviation. If joint structure carries information beyond what the
+individual marginals do, the persistence diagram has a plausible route
+to encode it.
+
+Third, the stability theorem for persistence
+\citep{cohen-steiner2007stability} bounds the bottleneck distance
+between persistence diagrams in terms of the supremum distance
+between the underlying filtration functions. This makes persistence
+diagrams robust summaries of noisy point clouds in a precise sense,
+which would be a useful property for streaming microstructure data
+where snapshot noise is non-negligible.
+
+We do not claim that any of these threads constitute a derivation of
+\emph{why} persistence must help; the present paper is the test of
+whether the prior they jointly support survives a registered
+discriminative comparison against a competitive baseline. Our result is
+that it does not, under the construction families we test.
+
+\subsection{Specification}
+
+We pre-specified three persistence constructions:
+
+\paragraph{\pdpath{}.} A 1D embedding of mid returns via the SW1PerS
+construction at the snapshot timescale. Three formulations were
+declared in advance with a cascade of fallbacks: raw mid returns,
+trade-tape signed log returns, and 100\,ms VWAP-binned trade returns.
+
+\paragraph{\pdflow{}.} A 3D point cloud of the most recent $N=200$
+trades at the construction time, with coordinates \((\text{sign} \times
+\log_{10}(\text{notional}+1),\,\exp(-(t-t_{\text{trade}})/\tau),\,(\text{price}-\text{mid})/\text{mid}\cdot 10^{4})\),
+$\tau=2\,$s.
+
+\paragraph{\pdbook{}.} A 3D point cloud of the top 20 levels per side
+with coordinates
+\[
+(\text{signed bps deviation},\,\log_{10}(\text{size}+1),\,
+\text{sign}\!\cdot\!\log_{10}(\text{cumulative depth in USD}+1)).
+\]
+Coordinates are z-scored
+with statistics frozen on the training day.
+
+For each construction we compute the Vietoris--Rips persistence diagram
+with maximum homology dimension 1 (using \texttt{ripser},
+\citealp{bauer2021ripser}), dropping the
+unique infinite \Hzero{}~bar. Each PD is summarized by four scalar
+features per homology dimension --- maximum persistence, total
+persistence (integrated Betti curve), persistence entropy, and feature
+count --- plus the $L^1$, $L^2$, and $L^5$ norms of the first
+persistence landscape.
+
+\paragraph{Which features actually enter the DeLong test.} This registered
+schema is a \emph{superset}; the augmented model in the registered test uses
+the seven non-degenerate scalars that survive the cascade and the data, and
+we state this explicitly to reconcile the spec with
+Tables~\ref{tab:bhfdr}--\ref{tab:redundancy}. Because \pdpath{} is dropped
+(\S\ref{sec:results-cascade}), only \pdbook{} and \pdflow{} constructions
+enter. Because \Hone{} is null on both (near-zero non-trivial-\Hone{}
+fraction), every \Hone{} summary except \texttt{book\_h1\_max} is degenerate
+(identically zero or constant across windows) and carries no information; such
+constant columns are dropped as they cannot affect a fitted model. The
+landscape $L^p$ norms and the feature-count scalar likewise collapse on the
+sparse, low-cardinality diagrams these constructions produce and were not
+retained. The seven that enter --- \pdbook{} \Hzero{} max/total/entropy and
+\Hone{} max, \pdflow{} \Hzero{} max/total/entropy --- are the informative
+scalars; dropping degenerate columns is a data-driven pruning, not a
+re-specification, and it is recorded as a deviation (\S\ref{sec:deviations}).
+
+\subsection{Registered eligibility cascade}
+
+Before the directional discriminative test, we apply a registered
+cascade to each construction:
+
+\begin{enumerate}
+\item Sample 500 snapshots per construction and per symbol.
+\item Compute the construction's \Hone{} max persistence on each sample.
+\item Reject the construction if fewer than 10\,\% of samples have
+\Hone{} max persistence above $0.5\times$~the median \Hzero{} max
+persistence. The threshold is pre-specified and label-independent.
+\end{enumerate}
+
+The cascade is paired with a per-coordinate shuffle null: each sample's
+point cloud is randomly permuted within each coordinate. A construction
+whose real \Hone{} signal does not exceed its shuffled null is flagged
+as failing the dynamical-signal test even if it passes the 10\,\%
+threshold.
+
+\section{Statistical procedure}\label{sec:stat}
+
+The pre-registered RQ$_1$ question is: \emph{does augmenting the
+baseline feature set with PD-derived scalar features yield a
+significant lift in held-out test \auc{}~for the event-time reversal
+label?} The discriminative test is the paired DeLong test
+\citep{delong1988comparing} on the
+held-out test fold, evaluated separately per symbol. The walk-forward
+split allocates the first $\lceil 0.6 \cdot n_\text{days} \rceil$ days
+to training and the remainder to test, with no overlap.
+
+A secondary, per-feature analysis evaluates the marginal discrimination
+of each PD feature individually via a two-sample permutation test, with
+Benjamini--Hochberg FDR control \citep{benjamini1995controlling} at
+$q=0.05$. The registered verdict
+function uses the DeLong test result; per-feature significance is
+reported but not used to flip the verdict, as a feature that shifts
+between classes but is redundant with the baseline (\textit{i.e.}~adds
+no held-out \auc{}) is precisely what the paired DeLong test is
+designed to flag.
+
+\section{Results}\label{sec:results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_cascade.pdf}
+\caption{Pre-registered cascade of constructions and tests. Each
+construction enters the registered RQ$_1$ DeLong test only if it passes
+the construction-level eligibility checks (the $H_1$ floor for
+\pdpath{}, the $H_1$ shuffle test for \pdflow{} and \pdbook{}). The
+diagram captures the project's full ``what was tested, what survived''
+at a glance.}
+\label{fig:cascade}
+\end{figure}
+
+Figure~\ref{fig:cascade} summarizes the pre-registered cascade. We
+discuss each row in turn.
+
+\subsection{Construction cascade}\label{sec:results-cascade}
+
+\paragraph{\pdpath{} (dropped).} All three pre-specified formulations
+fail the 10\,\% non-trivial-\Hone{} floor (eligibility probes run at
+development time on the Binance development dataset, as recorded in the
+registration). The raw-mid-returns
+formulation produces 0.8\,\% non-trivial windows on BTC and 1.6\,\% on
+ETH. The trade-tape and 100\,ms-VWAP formulations are similarly null,
+with real \Hone{} indistinguishable from the per-coordinate shuffled
+null on a Wilcoxon signed-rank test ($p \approx 0.3$ on BTC at
+the registered threshold). We confirm the drop is not an artifact of the
+development venue: re-running the identical raw-mid-returns probe (500
+windows, same diagnostic) on the Hyperliquid archive itself yields
+non-trivial-\Hone{} fractions far below the $10\,\%$ floor and barely
+above their coordinate-shuffled nulls, on two disjoint windows ---
+$1.6$/$0.8$/$1.0\,\%$ (BTC/ETH/SOL) in late April and $0.4$/$2.0$/%
+$2.6\,\%$ in early June. The other two registered formulations fail
+on-venue too: trade-tape signed log returns give $5.0$/$0.0$/$0.6\,\%$
+and $100$\,ms-VWAP-binned returns $2.5$/$2.9$/$0.0\,\%$ (the VWAP
+variant qualifying on few windows for the lower-activity symbols under
+the throttled feed) --- all below the floor. All three registered
+\pdpath{} formulations therefore fail on Hyperliquid, exactly as on the
+development data. Per the registered cascade, \pdpath{} is
+dropped before reaching the discriminative test.
+
+To confirm the cascade did not accidentally screen out a hidden positive,
+we ran the same DeLong test on \pdpath{} anyway (unregistered
+supplementary): summarizing each decision's $128$-mid-return window by the
+same four-per-dimension scalar schema (eight scalars, before the
+degenerate-column pruning the eligible constructions undergo) and adding
+them to the baseline, \pdpath{} adds no held-out AUC on any primary symbol
+($\Delta\auc = -0.0002$ BTC, $-0.0012$ ETH, $-0.0021$ SOL; DeLong
+$p=0.60$/$0.11$/$0.51$) --- if anything mildly negative. The drop is also
+not knife-edge: the non-trivial-\Hone{} fractions ($0.4$--$2.6\,\%$) sit
+far below any floor in the $5$--$15\,\%$ range and below a $0.3$--$0.7\times$
+median-\Hzero{} multiplier, so no reasonable threshold reverses the
+verdict. The cascade discards a genuinely null construction, not a
+suppressed signal.
+
+\paragraph{\pdflow{} (\Hone{} null, \Hzero{} retained).} The 500-anchor
+shuffle test shows median \Hone{} max persistence \emph{lower} for the
+real flow cloud than for its per-coordinate-shuffled null --- the
+joint coupling of (signed log notional, exp recency, signed price
+deviation) suppresses, rather than amplifies, \Hone{} relative to a
+marginal-only null. First observed at development time on the Binance
+development pair (ratio $0.71$ on both BTC and ETH, Wilcoxon
+$p<10^{-20}$ on each), the suppression replicates on the Hyperliquid
+archive itself on all five instruments (ratio $0.68$--$0.92$;
+Sec.~\ref{sec:results-h1-suppression}). \pdflow{}~\Hzero{}
+retains real structure (median max persistence $0.8$--$4.6$ across the
+five instruments), but its
+discriminative value is the question of the registered test.
+
+\paragraph{\pdbook{} (passes characterization, fails predictive
+probe).} On real Hyperliquid 20-level depth, \pdbook{} produces
+non-degenerate diagrams that vary across book states (\Hzero{} max
+persistence sd $\approx 0.2$ on BTC, $0.5$ on ETH). \Hone{}~is null
+again (0\,\% non-trivial, real $<$ shuffled). A label-free predictive
+probe (Spearman correlation of each scalar with the next-30\,s
+$|\text{mid move}|$) identifies a single feature whose correlation
+beats its shuffled null on BTC (\texttt{book\_h0\_persistence\_entropy},
+$\rho=+0.107$ vs.~$+0.014$ shuffled); on ETH the same feature flips
+sign to $\rho=-0.079$. Cross-symbol sign reversal is the textbook
+signature of multiple-testing noise. The probe gives no replicating
+positive.
+
+The \Hone{}-null verdict is visible directly as a time series.
+Figure~\ref{fig:betti} tracks the Betti numbers of the rolling \pdflow{}
+cloud over a 15-minute window: the number of loops $\beta_1$ stays at
+essentially zero throughout (median $0$), while the number of components
+$\beta_0$ rises and falls with trade activity. The \Hzero{} clustering
+channel carries time-varying structure; the \Hone{} loop channel is
+chronically empty --- not a fold-specific artifact but the standing state
+of these clouds.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_betti_dynamics.pdf}
+\caption{Betti numbers of the rolling \pdflow{} cloud over a 15-minute BTC
+window (5\,s steps). $\beta_1$ (loops) stays $\approx0$ throughout, visualizing
+the \Hone{}-null finding as a time series, while $\beta_0$ (components) tracks
+trade activity; the mid price is shown below for context.}
+\label{fig:betti}
+\end{figure}
+
+\subsection{A substantive side-finding: \texorpdfstring{H$_1$}{H1}
+suppression by joint coordinate coupling}\label{sec:results-h1-suppression}
+
+The \pdflow{} \Hone{} shuffle test produces what we believe is the most
+substantive empirical regularity in the paper. On every
+instrument$\times$venue cell we test --- the five Hyperliquid
+perpetuals, spanning five orders of magnitude in tick size, plus the
+two Binance development-data symbols the check was first run on --- the
+median \Hone{} max persistence of the real flow cloud is \emph{lower}
+than that of its per-coordinate-shuffled null (Wilcoxon
+$p \leq 2\times10^{-4}$ in every cell):
+
+\begin{table}[h]
+\centering
+\caption{Median \Hone{} max persistence on \pdflow{}, real cloud vs.\
+per-coordinate shuffled null; 500 anchors per cell, 200-trade clouds,
+z-stats frozen on the first half of anchors. Hyperliquid rows: two
+archive days (2026-04-28/29), disjoint from the evaluation window;
+Binance rows: the December-2025 development window on which the check
+was first run. The suppression direction is universal; the ratio is
+not a constant. (Version note: v1 of this paper reported only the two
+development rows and mislabelled their venue and tick sizes as
+Hyperliquid; this revision corrects the attribution and adds the
+five-instrument Hyperliquid replication.)}
+\label{tab:h1-ratio}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Venue & Symbol & tick & median \Hone{} real & median \Hone{} shuffled & ratio \\
+\midrule
+Hyperliquid & BTC  & $1.0$     & $0.191$ & $0.257$ & $\mathbf{0.74}$ \\
+Hyperliquid & ETH  & $0.1$     & $0.211$ & $0.262$ & $\mathbf{0.81}$ \\
+Hyperliquid & SOL  & $10^{-3}$ & $0.173$ & $0.199$ & $\mathbf{0.87}$ \\
+Hyperliquid & ORDI & $10^{-4}$ & $0.132$ & $0.195$ & $\mathbf{0.68}$ \\
+Hyperliquid & TIA  & $10^{-5}$ & $0.165$ & $0.179$ & $\mathbf{0.92}$ \\
+\midrule
+Binance (dev) & BTC & $0.1$    & $0.160$ & $0.226$ & $\mathbf{0.71}$ \\
+Binance (dev) & ETH & $0.01$   & $0.196$ & $0.274$ & $\mathbf{0.71}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A geometrically-informed reader will not find the \emph{sign} surprising:
+correlated, ridge-like data lives closer to a lower-dimensional manifold
+and yields less spurious \Hone{} than its dispersed marginal shuffle,
+which fills the ambient box and inflates apparent topology --- a
+well-known hazard of surrogate/shuffle nulls for persistence
+\citep{theiler1992testing}. So the marginal-shuffle null is a stricter
+comparator than the ``more coupling, more topology'' intuition suggests,
+not a paradox. What the exercise contributes is quantification: the joint
+coupling of (signed log notional, exp recency, signed price deviation)
+\emph{suppresses} \Hone{} relative to the marginal null, and does so
+consistently.
+
+\paragraph{Mechanistic reading.} In the joint distribution, large
+signed-notional trades that occur recently tend to print near the
+prevailing mid (taker buys lift, taker sells press down), so the cloud
+arranges into a one-dimensional ridge with strong (signed price deviation
+$\times$~signed log notional) correlation. Independently shuffling
+those coordinates breaks the ridge and disperses the points more
+uniformly through the box, increasing the chance that any
+sufficiently dense random pattern produces a loop with non-zero
+persistence. The real cloud, in being directional and ridge-like, is
+\emph{less} loop-friendly than its randomized marginal. The
+suppression's sign is preserved across two venues, seven
+instrument$\times$venue cells, five orders of magnitude in tick size,
+and a ${\sim}10^{2}\times$ range of trade rates --- what a structural,
+rather than venue- or instrument-specific, mechanism predicts.
+
+We can localise the coupling directly rather than assert it. Shuffling
+one coordinate at a time (breaking only that coordinate's coupling to
+the others) recovers the \Hone{} toward the full-shuffle level unevenly:
+shuffling either signed-log-notional or signed-deviation recovers most
+of it ($70$--$112\,\%$ across BTC/ETH/SOL), while shuffling the recency
+coordinate recovers much less ($24$--$67\,\%$). The suppressor is thus
+specifically the \emph{notional$\times$deviation} coupling, not recency
+--- confirming the ridge reading above. Notably the pooled-cloud linear
+correlations are near zero ($|\rho|<0.07$), so the effect is a
+\emph{per-window} geometric coupling that a pooled correlation does not
+see, which is why the topological summary detects it and a linear
+statistic would not (Fig.~\ref{fig:flow-cloud}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_flow_cloud.pdf}
+\caption{\pdflow{} point clouds (signed log notional, recency, signed price
+deviation) for a low-activity and a high-activity BTC window. The points
+arrange along a directional notional$\times$deviation ridge --- recent
+signed-notional trades print near the prevailing mid --- rather than filling
+the box; this ridge is \emph{less} loop-friendly than a per-coordinate shuffle,
+the geometry behind the \Hone{}-suppression of Sec.~\ref{sec:results-h1-suppression}.}
+\label{fig:flow-cloud}
+\end{figure}
+
+The
+ratio's magnitude, by contrast, varies ($0.68$--$0.92$): the
+two-decimal coincidence of the original development pair does not
+persist as a universal constant, and we attach no interpretation to
+the ratio's specific value.
+
+\paragraph{What this implies for TDA in microstructure.} For studies
+that propose to use \Hone{} of flow-like point clouds as a feature: the
+sign of the expected effect relative to a marginal null is not what
+the natural intuition suggests. If a downstream model expects $H_1$
+to grow with ``more flow structure'', the registered prior is wrong;
+the joint structure of the flow \emph{suppresses} measured $H_1$.
+This is not a claim that $H_1$ is uninformative as a feature ---
+informativeness is a label-conditional question --- but it is a claim
+about the geometry of the trade cloud that future work would do well
+to anchor on.
+
+The same suppression direction is present in the \pdbook{} \Hone{}
+shuffle test (Sec.~\ref{sec:results-cascade}), where the real median
+is below the shuffled median on both BTC and ETH, with the same sign
+and qualitative magnitude.
+
+\subsection{Registered \texorpdfstring{RQ$_1$}{RQ1}: directional discriminative test}\label{sec:results-rq1}
+
+Table~\ref{tab:rq1} reports the registered DeLong test on the held-out
+test fold per symbol. The first four days of the window train the
+model; the last two days form the held-out test fold, with no overlap.
+The upstream cascade-level probes in Sec.~\ref{sec:results-cascade}
+were run on a BTC--ETH pair --- \pdbook{}'s on the Hyperliquid archive
+itself, \pdpath{}'s and \pdflow{}'s at development time on the Binance
+development dataset, with \pdflow{}'s shuffle check since replicated on
+all five Hyperliquid instruments
+(Sec.~\ref{sec:results-h1-suppression}); SOL, ORDI, and TIA enter at the
+directional DeLong test as cross-asset replication on instruments with
+tick sizes from $10^{-1}$ to $10^{-5}$ relative to BTC. The three rows
+with primary statistical power (BTC, ETH, SOL) and the two
+low-activity supplementary rows (ORDI, TIA) are reported in the same
+tables but flagged accordingly.
+
+\begin{table}[t]
+\centering
+\caption{Registered RQ$_1$ DeLong test on the held-out test fold.
+$\Delta\auc = \auc(\text{baseline + PD}) - \auc(\text{baseline})$; positive
+values indicate PD adds discriminative power. Cohen's $d$ and BH-FDR
+significance for the per-feature analysis are reported in
+Appendix~\ref{sec:appendix-bhfdr}.}
+\label{tab:rq1}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Symbol & $n_\text{test}$ & rate & $\auc_{\mathrm{base}}$ & $\auc_{\mathrm{base+PD}}$ & $\Delta\auc$ & DeLong $p$ \\
+\midrule
+BTC             & 10\,926 & 0.040  & 0.6629 & 0.6644 & $+0.0016$ & 0.51 \\
+ETH             & 10\,926 & 0.039  & 0.6373 & 0.6335 & $-0.0038$ & 0.17 \\
+SOL             & 10\,926 & 0.052  & 0.5762 & 0.5770 & $+0.0008$ & 0.84 \\
+ORDI$^\dagger$  & 10\,926 & 0.005  & 0.5026 & 0.4869 & $-0.0157$ & 0.07 \\
+TIA$^\dagger$   & 10\,926 & 0.007  & 0.5983 & 0.5915 & $-0.0069$ & 0.55 \\
+\midrule
+\multicolumn{7}{p{0.92\linewidth}}{\footnotesize $^\dagger$
+Supplementary low-activity instruments: reversal rates $< 1\,\%$
+yield only $\sim 50$--$70$ positive labels on the test fold; the
+DeLong test on these symbols has $<25\,\%$ power against a true
+$\Delta\auc=+0.01$ (Sec.~\ref{sec:results-power}). The directional
+sign on both rows is negative, consistent with PD-noise overfitting
+at very low event rates rather than with PD lift.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:roc} shows the corresponding receiver operating
+characteristics for all five symbols, with baseline (blue) and
+baseline + PD (red) curves nearly overlapping.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_roc.pdf}
+\caption{ROC curves on the held-out test fold for the event-time
+reversal label. The baseline (blue) and baseline + PD (red) classifiers
+are nearly indistinguishable; the DeLong test fails to reject the null
+of no AUC difference on any of the five symbols. The two low-activity
+panels (ORDI, TIA) are noisier because of small positive-class
+counts; both show baseline + PD AUC \emph{below} baseline AUC,
+inconsistent with PD adding genuine discriminative information.}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Power}\label{sec:results-power}
+
+Was the registered test informative? The standard error of $\Delta\auc$
+on the held-out test fold, accounting for the high model correlation
+($\rho \approx 0.94$--$0.98$) between the baseline and baseline + PD scores,
+is $\mathrm{SE}_{\Delta} = 2.35\times 10^{-3}$ on BTC, $2.77\times 10^{-3}$
+on ETH, and $3.78\times 10^{-3}$ on SOL. The minimum detectable AUC lift
+at $\alpha=0.05$ and power $0.80$ is therefore $\Delta_{\mathrm{MDE}}^{0.80}
+= +0.0066$ on BTC, $+0.0078$ on ETH, and $+0.0106$ on SOL; at power
+$0.95$, $+0.0085$, $+0.0100$, and $+0.0136$ respectively.
+
+Equivalently, the registered test had $\approx 99\%$ (BTC), $\approx 95\%$
+(ETH), and $\approx 75\%$ (SOL) power to reject the null of zero lift
+against a true $\Delta\auc = +0.01$, a small but practically meaningful
+microstructure improvement. We observed $|\Delta\auc| < 4\times 10^{-3}$
+on all three adequately-powered symbols.
+
+The two supplementary low-activity symbols (ORDI, TIA) have reversal
+rates below $1\,\%$ on the test fold ($\sim 50$ ORDI positives,
+$\sim 72$ TIA positives), inflating $\mathrm{SE}_{\Delta}$ to
+$8.6\times 10^{-3}$ and $1.2\times 10^{-2}$ respectively. Their MDEs at
+$\alpha=0.05$, power~$0.80$ are $+0.024$ and $+0.033$, and the
+registered test had only $\approx 21\%$ (ORDI) and $\approx 14\%$ (TIA)
+power against $\Delta\auc=+0.01$. We therefore do not interpret these
+two as registered evidence either for or against PD adding power; the
+relevant supplementary observation is that the observed $\Delta\auc$
+is \emph{negative} on both, by margins much larger than any of the
+three adequately-powered symbols, in the direction consistent with a noise
+feature overfitted at very low positive-class density rather than with
+PD lift. Figure~\ref{fig:mde} plots the corresponding power
+curves.
+
+\paragraph{Dependence-robust inference and a formal equivalence test.}
+The DeLong standard error assumes independent observations, whereas
+30\,s-grid orders with 60\,s lifetimes carry serially correlated labels,
+which could deflate $\mathrm{SE}_{\Delta}$ and inflate the power figures.
+We check this with a moving-block bootstrap of $\Delta\auc$ (one-minute
+blocks, preserving the serial dependence): the bootstrap standard errors
+--- $2.3/2.8/3.8\times10^{-3}$ on BTC/ETH/SOL --- essentially match the
+DeLong values, so the dependence does not materially inflate precision
+here and the power statement stands. Widening the block to five minutes,
+which also spans slower volatility clustering, leaves the standard errors
+and intervals essentially unchanged (SE $2.3/2.8/3.8\times10^{-3}$), so
+the inference is not an artifact of the block length. More directly, the
+``informative null'' claim is properly a \emph{two-one-sided-tests}
+(TOST) equivalence statement, and it passes: the $90\,\%$ block-bootstrap
+interval for $\Delta\auc$ lies inside $(-0.01,+0.01)$ on all three
+primary symbols (BTC $[-0.002,+0.005]$, ETH $[-0.008,+0.001]$, SOL
+$[-0.006,+0.007]$). This satisfies the TOST criterion for practical
+equivalence within that margin at the $5\,\%$ level --- a stronger and more
+precise statement than merely failing to reject zero.
+The $\pm0.01$ margin is not arbitrary: a $+0.01$ \auc{} gain is the
+smallest lift that would plausibly register economically in the
+\citet{albers2025} strategy framing at this label's base rate, so it is
+the natural ``does it matter'' threshold rather than a statistical
+convenience.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig_mde.pdf}
+\caption{Statistical power of the registered DeLong test against a true
+$\Delta\auc$, on a milli-AUC scale ($10^{-3}$). The observed $\Delta\auc$
+on each symbol (filled markers) is well below the $80\,\%$ MDE (dashed
+vertical lines); the test had high power to detect a real but small
+improvement, and did not.}
+\label{fig:mde}
+\end{figure}
+
+\subsection{Sensitivity to the regularization parameter}\label{sec:results-c}
+
+The registered RQ$_1$ pipeline holds the L$_1$ regularization strength
+$C$ fixed at $0.1$. To verify that the verdict is not contingent on
+this choice, we re-run the registered DeLong test on the held-out test
+fold for $C \in \{0.01, 0.03, 0.1, 0.3, 1.0, 3.0\}$, spanning two
+orders of magnitude in regularization strength.
+
+\begin{table}[t]
+\centering
+\caption{Sensitivity of the registered $\Delta\auc$ and DeLong $p$ to
+the L$_1$ regularization strength $C$. The conclusion is invariant
+across two orders of magnitude in $C$: no value yields a significant
+$\Delta\auc$ on any of the three adequately-powered symbols.}
+\label{tab:c-sensitivity}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{r|rrrr|rrrr|rrrr}
+\toprule
+ & \multicolumn{4}{c|}{BTC} & \multicolumn{4}{c|}{ETH} & \multicolumn{4}{c}{SOL} \\
+$C$ & $\auc_{\mathrm{base}}$ & $\auc_{\mathrm{base+PD}}$ & $\Delta\auc$ & $p$
+    & $\auc_{\mathrm{base}}$ & $\auc_{\mathrm{base+PD}}$ & $\Delta\auc$ & $p$
+    & $\auc_{\mathrm{base}}$ & $\auc_{\mathrm{base+PD}}$ & $\Delta\auc$ & $p$ \\
+\midrule
+$0.01$ & $0.667$ & $0.667$ & $+0.000$ & $0.92$ & $0.637$ & $0.637$ & $-0.001$ & $0.58$ & $0.578$ & $0.578$ & $+0.000$ & $0.78$ \\
+$0.03$ & $0.666$ & $0.667$ & $+0.001$ & $0.29$ & $0.644$ & $0.643$ & $-0.001$ & $0.66$ & $0.581$ & $0.583$ & $+0.002$ & $0.51$ \\
+$0.10$ & $0.663$ & $0.664$ & $+0.002$ & $0.51$ & $0.637$ & $0.634$ & $-0.004$ & $0.17$ & $0.576$ & $0.577$ & $+0.001$ & $0.84$ \\
+$0.30$ & $0.658$ & $0.660$ & $+0.002$ & $0.43$ & $0.622$ & $0.619$ & $-0.003$ & $0.32$ & $0.568$ & $0.569$ & $+0.001$ & $0.86$ \\
+$1.00$ & $0.655$ & $0.657$ & $+0.003$ & $0.40$ & $0.614$ & $0.612$ & $-0.003$ & $0.35$ & $0.565$ & $0.566$ & $+0.001$ & $0.82$ \\
+$3.00$ & $0.653$ & $0.656$ & $+0.003$ & $0.42$ & $0.612$ & $0.609$ & $-0.003$ & $0.30$ & $0.564$ & $0.565$ & $+0.001$ & $0.79$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Table~\ref{tab:c-sensitivity} reports the full grid. On BTC,
+$\Delta\auc$ ranges over $[0.000, +0.003]$ with all $p$-values $\geq 0.29$;
+on ETH, $\Delta\auc$ ranges over $[-0.004, -0.001]$ with all
+$p$-values $\geq 0.17$; on SOL, $\Delta\auc$ ranges over $[0.000, +0.002]$
+with all $p$-values $\geq 0.51$. The registered conclusion --- no
+significant $\Delta\auc$ --- is invariant to the regularization choice on
+all three adequately-powered symbols.
+
+On the two supplementary low-activity symbols, the same C grid shows
+$\Delta\auc \leq +0.004$ everywhere with no value reaching significance
+(largest effect ORDI at $C=0.1$, $\Delta=-0.016$, $p=0.07$, the value
+reported in Table~\ref{tab:rq1}). At $C \in \{0.01, 0.03\}$ the L$_1$
+penalty zeros all coefficients on the small positive class and AUC
+collapses to $0.5$; at $C \geq 0.3$ the baseline itself begins to
+overfit on the noise of the rare positive class and slips below $0.5$
+on ORDI; PD does not lift it back in any case. The pattern is again
+inconsistent with PD adding genuine information.
+
+The null is also not an artifact of the linear model. Re-running the
+registered incremental DeLong test with a histogram gradient-boosted tree
+(the nonlinear estimator Paper~2 uses, same feature matrix) leaves the
+verdict unchanged on all three adequately-powered symbols: $\Delta\auc = -0.0022$
+($p=0.76$) on BTC, $+0.0193$ ($p=0.09$) on ETH, and $-0.0062$ ($p=0.53$) on
+SOL --- none significant, and the tree's own baseline \auc{} is if anything
+lower than the logistic model's on this short train fold. The two
+supplementary low-activity symbols are likewise null under the tree (ORDI
+$-0.045$, $p=0.15$; TIA $+0.003$, $p=0.90$). A model able to
+exploit interaction-shaped structure, had the PD block carried any, finds no
+more than the linear one does.
+
+\subsection{Label robustness}\label{sec:results-robust}
+
+Under the secondary materiality label
+($\delta^{*}_{\mathrm{BTC}}=2.6\,$bps, $\delta^{*}_{\mathrm{ETH}}=2.8\,$bps,
+$\delta^{*}_{\mathrm{SOL}}=3.3\,$bps, $\delta^{*}_{\mathrm{ORDI}}=8.2\,$bps,
+$\delta^{*}_{\mathrm{TIA}}=5.6\,$bps, calibrated on the training fold and
+frozen):
+
+\begin{table}[t]
+\centering
+\caption{Label-robustness: same registered DeLong test under the
+secondary materiality label. Baseline AUC is higher because the
+label conditions on $|\text{drift}|\geq\delta$, but the $\Delta\auc$
+contributed by PD remains indistinguishable from zero.}
+\label{tab:robust}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Symbol / label & $n_\text{test}$ & rate & $\auc_{\mathrm{base}}$ & $\auc_{\mathrm{base+PD}}$ & $\Delta\auc$ & DeLong $p$ \\
+\midrule
+BTC / event-time            & 10\,926 & 0.040 & 0.6629 & 0.6644 & $+0.0016$ & 0.51 \\
+BTC / materiality           &  9\,273 & 0.199 & 0.7393 & 0.7391 & $-0.0001$ & 0.76 \\
+ETH / event-time            & 10\,926 & 0.039 & 0.6373 & 0.6335 & $-0.0038$ & 0.17 \\
+ETH / materiality           &  9\,167 & 0.230 & 0.7198 & 0.7196 & $-0.0002$ & 0.75 \\
+SOL / event-time            & 10\,926 & 0.052 & 0.5762 & 0.5770 & $+0.0008$ & 0.84 \\
+SOL / materiality           &  9\,128 & 0.245 & 0.6791 & 0.6786 & $-0.0004$ & 0.31 \\
+ORDI$^\dagger$ / event-time & 10\,926 & 0.005 & 0.5026 & 0.4869 & $-0.0157$ & 0.07 \\
+ORDI$^\dagger$ / materiality &  3\,166 & 0.171 & 0.7370 & 0.7320 & $-0.0050$ & 0.04 \\
+TIA$^\dagger$ / event-time  & 10\,926 & 0.007 & 0.5983 & 0.5915 & $-0.0069$ & 0.55 \\
+TIA$^\dagger$ / materiality &  4\,865 & 0.196 & 0.7465 & 0.7461 & $-0.0003$ & 0.76 \\
+\midrule
+\multicolumn{7}{p{0.92\linewidth}}{\footnotesize $^\dagger$
+Supplementary low-activity symbols (see Table~\ref{tab:rq1} footnote).
+The ORDI materiality $\Delta\auc = -0.005$ at $p = 0.04$ is in the
+same direction as the event-time row (PD lowering AUC) and is reported
+verbatim; we do not flag it as evidence of a real effect because (i)
+the direction would imply PD is a counter-signal, which is not a
+positive claim about PD adding information; (ii) the materiality
+threshold $\delta^*_{\mathrm{ORDI}}=8.2\,$bps is the largest of any
+symbol, indicating a fragile train-fold calibration on rare events; and
+(iii) across the ten tests in this table a single nominal $p=0.04$ is
+close to the expected minimum under the global null.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The conclusion is robust to the label choice: under both the
+pre-registered primary event-time label and the secondary
+materiality-thresholded label, PD features add no detectable
+discriminative power.
+
+\subsection{Post-registration multi-fold extension: the null is stable across regimes (v1.1)}\label{sec:results-multifold}
+
+Deviation D6's promised extension is executed in this revision: seven
+non-overlapping six-day folds (the registered $4{:}2$ train/test shape,
+with the per-fold frozen-statistics procedure applied unchanged to each)
+tile the archive backward from 2026-06-12, preserving the registered
+window (2026-06-01--06) as fold six. The added folds cover a
+substantially different regime: test-fold reversal rates on the May
+folds run $1.9$--$2.6\,\%$ on BTC/ETH versus $\approx 4\,\%$ in the
+registered window, which sat inside a market-wide volatility surge.
+
+\begin{table}[t]
+\centering
+\caption{Multi-fold extension: registered DeLong $\Delta\auc$ (in
+milli-\textsc{auc}, $10^{-3}$) per non-overlapping fold, with the
+across-fold mean and a one-sample fold-$t$ $p$-value. Fold 06/01 is the
+registered window of Table~\ref{tab:rq1}. No symbol's mean is
+significant; on the three adequately-powered symbols every mean is within
+$\pm 1.1$ milli-\textsc{auc} of zero, an order of magnitude below the
+single-fold MDE of Sec.~\ref{sec:results-power}.}
+\label{tab:multifold}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Symbol & 05/02 & 05/08 & 05/14 & 05/20 & 05/26 & 06/01 & 06/07 & mean & fold-$t$ $p$ \\
+\midrule
+BTC  & $+2.5$ & $-0.8$ & $-0.9$ & $+2.7$ & $+1.5$ & $+1.6$ & $+1.3$ & $+1.1$ & $0.09$ \\
+ETH  & $+4.4$ & $-0.6$ & $+1.9$ & $-1.8$ & $+0.4$ & $-3.8$ & $+2.9$ & $+0.5$ & $0.66$ \\
+SOL  & $+5.1$ & $+0.9$ & $-2.3$ & $-0.3$ & $-1.0$ & $+0.8$ & $-2.4$ & $+0.1$ & $0.91$ \\
+ORDI$^\dagger$ & $-8.3$ & $-11.4$ & $-0.4$ & $+7.7$ & $+1.7$ & $-15.7$ & $+0.1$ & $-3.8$ & $0.27$ \\
+TIA$^\dagger$  & $+0.3$ & $-12.3$ & $-8.2$ & $+39.5$ & $+14.5$ & $-6.9$ & $+2.4$ & $+4.2$ & $0.56$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:multifold} reports the result. The post-registration
+extension applies the registered procedure unchanged. Across
+$3 \times 7 = 21$ primary-symbol cells the mean $\Delta\auc$ is
+$+1.1$/$+0.5$/$+0.1$ milli-\textsc{auc} (BTC/ETH/SOL), none
+significant. This is an exploratory robustness result, not a second
+confirmatory test. The claim is not ``exactly zero'': the registered-fold
+TOST result in Sec.~\ref{sec:results-power} supports equivalence within
+$\pm0.01$, while the panel shows that near-zero estimates are not confined to
+one volatility regime. BTC's $+1.1$ milli-\textsc{auc} mean, positive in
+5 of 7 folds (fold-$t$ $p=0.09$), is exactly what a tiny real lift
+\emph{below} that MDE would look like; we neither dismiss nor promote it,
+and the same holds for the tree-model ETH cell ($+0.019$, $p=0.09$,
+Sec.~\ref{sec:results-c}). The v1 concern that a single held-out fold
+might be regime-specific is materially reduced, but not eliminated:
+estimates remain near zero in the quiet May regime and in the June surge,
+all on the same venue and archive. The fold-$t$ over the seven means
+treats the folds as exchangeable, which is imperfect --- adjacent folds,
+though non-overlapping, can share a volatility regime --- but with no
+cell significant this dependence changes nothing material. On the two
+supplementary
+low-activity symbols the per-fold estimates swing by tens of
+milli-\textsc{auc}, as their $\sim$50--150 test positives imply; the
+single nominally extreme cell (TIA 05/20, $+39.5$, unadjusted
+$p<10^{-3}$) does not replicate in any adjacent fold and is, at 35
+cells, the expected extreme of a multiplicity family --- we report it
+as such rather than interpret it, exactly as we treat the
+supplementary rows throughout.
+
+We note that the materiality reversal rate on the test fold ($19.9\,\%$
+BTC, $23.0\,\%$ ETH, $24.5\,\%$ SOL, $17.1\,\%$ ORDI, $19.6\,\%$ TIA)
+sits above the corridor midpoint or upper edge of the published
+$12$--$18\,\%$ band of \citet{albers2025} on every symbol, despite the
+threshold $\delta$ being calibrated to the corridor midpoint on the
+training fold and then frozen. This is a non-stationarity of the underlying
+realized-drift distribution between train and test days, not of the
+calibration procedure; we report it explicitly because the rate
+mismatch is itself a small empirical observation about the dataset.
+It does not affect the registered DeLong test on the materiality label
+because the test compares the baseline and baseline+PD models on the
+same test-fold labels.
+
+\section{Protocol deviations from the registration}\label{sec:deviations}
+
+The pre-registered protocol called for a strictly larger study than the
+one this paper reports. We list every deviation explicitly, in the
+order in which it materialized, and the reasoning that led to executing
+the narrower version. The registration itself, which is anchored on
+the public blockchain through OpenTimestamps over the relevant
+repository commit, is unchanged; deviations are recorded here and in
+the project's deviations log.
+
+\paragraph{D1. Reversal-rate corridor denominator (label specification,
+pre-data).} The registration paraphrased the published Albers
+reversal rate as ``12--18\,\% of filled orders.'' On reading the
+\citet{albers2025} text, that figure is over a fill-probability-thresholded
+sample $O$ that includes unfilled orders as $\varphi=0$; among fills it
+is $\sim 17\,\%$. We adjust the calibration target for the secondary
+materiality label and the description of the published corridor;
+neither change moves any test-fold quantity.
+
+\paragraph{D2. AUC threshold provenance (pre-data).} The registration
+described the held-out AUC threshold of $0.62$ as a literature-inherited
+gate. The \citet{albers2025} paper reports no AUC anywhere
+(its evaluation is purely economic). The 0.62 figure is self-imposed.
+The figure is unchanged; only its description is corrected.
+
+\paragraph{D3. Sharpe 11.97 comparability accounting (pre-data
+clarification).} The registration referenced an Albers balanced-inventory
+Sharpe of $11.97$ as a comparison anchor for a future strategy
+evaluation. That Sharpe is hourly-annualized over a $\sim 3.5$-day test
+window with minimum-size orders and the best-tier rebate, and the
+authors explicitly disclaim persistence at larger sizes. Any future
+strategy comparison must implement the same accounting; the present
+paper does not run that comparison.
+
+\paragraph{D4. Label-interpretation pre-commitment (pre-data).}
+A development-time experiment showed the registered label was ambiguous
+between event-time and materiality readings, and that the two could give
+different verdicts on dev data. We pre-committed event-time as the
+primary interpretation and materiality as the secondary
+\emph{before any test-fold data was constructed}, recorded the choice
+in the deviations log, and report both in
+Sec.~\ref{sec:results-rq1}/\ref{sec:results-robust}.
+
+\paragraph{D5. Venue scope (post-registration scope reduction).}
+The registration named three venues (Hyperliquid, Binance L3 via
+Tardis, Bybit L2). The present paper evaluates on Hyperliquid alone.
+The Binance L3 path required commercial data
+(\$$1\,500$--$3\,000$ tier) that was not procured for v1; the Bybit
+L2 path was not executed. The paper's conclusion is therefore strictly
+Hyperliquid; we discuss what an L3 or cross-venue evaluation could and
+could not change in Sec.~\ref{sec:discussion}.
+
+\paragraph{D6. Walk-forward fold structure (post-registration scope
+reduction).} The registration called for $\sim 20$ sliding test folds
+per venue under a $35{:}7{:}7$~day train/validation/test schedule. The
+present paper reports one fold per symbol under a $4{:}0{:}2$~day
+schedule, on a $6$-day window. The reduction is a function of the
+calendar coverage of the dataset at the time of writing and the
+day-cache compute cost. \textbf{Registration timeline, stated
+explicitly:} the protocol was frozen and anchored on 2026-06-11
+(Section~\ref{sec:repro}), whereas the archive spans 2026-04-27 to
+06-12, so essentially all evaluation data was \emph{recorded before} the
+freeze. The pre-registration guarantee is therefore procedural --- the
+target, features, cascade, and test were fixed before any test-fold
+\emph{evaluation} was run --- not that the data was collected afterward;
+freezing the procedure, not the calendar, is what removes the
+researcher's degrees of freedom. The registered window (2026-06-01
+through 06-06) was chosen \emph{prior to inspection of the test fold} as
+the earliest contiguous full-day block, and the choice was not optimized
+against any test-fold quantity. The v1.1 multi-fold extension tiles back
+to 2026-05-02; those folds' data likewise predates the freeze, and the
+pipeline that scores them is byte-identical to the anchored one.
+Statistical power on the single registered fold is high
+(Sec.~\ref{sec:results-power}); the limitation additional folds address
+is regime specificity, not power. \textbf{Executed in v1.1:} seven
+non-overlapping folds spanning 2026-05-02--06-12 replicate the null in
+every cell (Sec.~\ref{sec:results-multifold}).
+
+\paragraph{D7. Extended baseline feature set (post-registration scope
+reduction).} The registration called for a feature set of $\sim 210$
+features (the L3 Albers superset plus extensions). The present paper
+uses the $\sim 70$-feature BBO-computable subset, since the L3-dependent
+features (queue position summaries, full-depth liquidity walks) are not
+defined on L2-only data. The subset comprises the BBO subset of the
+Albers features plus the order-flow long-memory features in the
+extended set; in particular the included subset is the same set of
+features whose AUC the registered DeLong test is computed against, so
+the result is internally consistent.
+
+\paragraph{D8. PD$_{\mathrm{liq}}$ as a conditional fourth construction
+(deferred).} The registration described a conditional fourth
+construction, PD$_{\mathrm{liq}}$, over a sliding window of
+liquidation events. The Hyperliquid liquidation feed is available on
+the same WebSocket the depth feed is drawn from, but the loader for
+that channel and the construction's eligibility test are not in v1.
+This is registered as a deferred extension; analogous validation is
+straightforward to run when the channel is wired in.
+
+\paragraph{D9. PD feature pruning (data-driven).} The registered PD
+schema (\S\ref{sec:pd}) is a superset --- four scalars plus three
+landscape norms per homology dimension per construction. In execution,
+seven scalars enter the DeLong test: \pdpath{} is dropped by the
+cascade, and on the surviving \pdbook{}/\pdflow{} constructions the
+\Hone{} block (bar \texttt{book\_h1\_max}), the landscape norms, and the
+feature-count scalar are degenerate --- identically zero or constant
+across windows on these sparse, low-cardinality diagrams --- so they
+carry no information and are dropped as constant columns.
+(\texttt{book\_h1\_max} survives because the \emph{raw} longest-\Hone{}
+bar still varies window to window even where the eligibility ``non-trivial
+fraction'' --- defined relative to the $0.5\times$ median-\Hzero{}
+threshold --- is $\approx$0; the two are different quantities, so an
+\Hone{}-null diagram set can still yield a non-constant \texttt{h1\_max}
+column.) This is a
+data-driven pruning of degenerate features, not a re-specification; the
+seven that enter are listed in \S\ref{sec:pd} and populate
+Tables~\ref{tab:bhfdr}--\ref{tab:redundancy}.
+
+D1--D4 are pre-data deviations recorded in the project's deviations
+log; D5--D9 are scope and execution reductions under the same registered
+test procedure with strictly smaller resource consumption. None of
+the deviations alter the test that was applied to the test fold.
+
+\paragraph{v1.1 reporting corrections.} Three reporting errors in v1
+are corrected in this revision, none affecting any test statistic:
+(i)~the per-coin \texttt{l2Book} snapshot count in Sec.~\ref{sec:data}
+(v1 reported $\sim$650\,k per coin per day; the measured figure is
+$\approx$153\,k, at the $\approx$538\,ms polling cadence now documented
+there); (ii)~the continuity audit (v1 reported a sub-$0.6$\,s
+$99.9$th-percentile inter-frame gap and a single $\sim$2-minute
+outlier; the corrected audit finds $0.60$--$0.62$\,s and one-to-three
+multi-minute interruptions per day, $98.9$--$99.7\,\%$ coverage); and
+(iii)~the venue attribution of the \Hone{}-suppression table
+(Table~\ref{tab:h1-ratio}), whose v1 rows were development-data
+(Binance) results mislabelled with Hyperliquid tick sizes --- corrected,
+with a five-instrument Hyperliquid replication added. The description
+of the $0.62$ \auc{} gate in Sec.~\ref{sec:discussion} is also aligned
+with deviation~D2 (self-imposed, not literature-inherited).
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What we have shown, and what we have not}
+
+We have shown that, on Hyperliquid perpetual order-book and trade data,
+across three Vietoris--Rips constructions, two homology dimensions, a
+five-instrument panel (three adequately-powered, two supplementary
+low-activity), two labels, and two probes (label-free volatility
+magnitude and label-conditional event-time reversal), \emph{no
+persistence-derived feature from the construction families we test
+adds replicating discriminative power over a competitive
+microstructure baseline}. The baseline reaches a held-out $\auc$ of
+$0.66$ on BTC, $0.64$ on ETH, and $0.58$ on SOL on this label, above
+chance on each instrument, although these numbers do
+not approach what would be possible with exact L3 queue information. We
+retire the $0.62$ \auc{} figure from any gatekeeping role: it was
+self-imposed (deviation~D2), \citet{albers2025} report no \auc{}, and it
+is orthogonal to the power that qualifies a symbol as adequately-powered
+(a function of the test-fold SE, not the baseline's \auc{} level). SOL's
+$0.58$ baseline sits below that self-imposed figure yet SOL remains
+adequately-powered (its SE gives $\geq75\,\%$ power against
+$\Delta\auc=+0.01$); the two axes are distinct, and we do not lean on the
+$0.62$ figure to certify the baseline as ``competitive.'' What supports
+that word is the baseline's construction --- the BBO-computable subset of
+the \citet{albers2025} feature set plus order-flow long-memory --- and its
+clearly above-chance, reversal-relevant discrimination (the fills-only
+\auc{} of \S\ref{sec:label}).
+We have shown this with shuffle nulls, cross-symbol
+replication, an informative-power diagnostic, a label-robustness
+check, and a measured-redundancy check on the per-feature significant
+PD scalar.
+
+We have \emph{not} shown that streaming persistent homology fails on
+all venues or all labels. The most consequential limitation is L2
+queue approximation: our maker-fill simulator approximates queue
+position by displayed size at the level. When fills occur via
+``sweeps'' that destroy the level, the snapshot at the fill timestamp
+already reflects the adverse price change, and the first post-fill
+mid change is almost certainly adverse by construction. This
+mechanism shifts the marginal distribution of $\varphi=1$ events
+relative to a venue where the synthetic maker would have sat at a
+specific position in the resting queue and observed the next mid
+change independently of the act of being filled. An exact-queue L3
+evaluation could in principle change the label distribution to which
+PD features are exposed, and we expect it to raise the rate of
+favorable post-fill changes; whether that shift would expose PD
+discriminative power that the present L2 approximation hides is the
+question deviation~D5 leaves open.
+
+A co-equal scope condition is the feed cadence. The depth stream is a
+$\approx$539\,ms throttled snapshot (Section~\ref{sec:data}), a heavily
+coarsened view of a market whose order-flow geometry --- the very thing
+TDA is meant to capture --- most proponents would locate at event-time
+resolution. Our null is therefore a statement about persistence of
+$\approx$half-second snapshots, not about the event-time limit; a
+full-depth event-stream feed is the natural setting in which the
+construction families we test would get their fairest hearing, and we do
+not claim our result forecloses that setting.
+
+A third scope condition, co-equal with the previous two, is the geometry
+of the point clouds themselves. \pdbook{} is a $40$-point cloud (20 levels
+$\times$ 2 sides) that is nearly monotone in the depth coordinate, and
+\pdflow{} a $200$-point cloud whose ridge structure is our own
+side-finding (\S\ref{sec:results-h1-suppression}); Vietoris--Rips \Hone{}
+on small, quasi-one-dimensional clouds is close to null almost by
+geometry, as our own example diagrams (Fig.~\ref{fig:pd-examples},
+$n\!\approx\!2$--$3$ near-diagonal \Hone{} points) illustrate. A fair
+reading is therefore that the \Hone{} arm was unlikely to be a live
+hypothesis for \emph{these} constructions, so the operative registered
+test is closer to ``do the \Hzero{} clustering scalars plus a single raw
+\Hone{} maximum add \auc{}'' than to ``does persistent homology help'' in
+full generality. This does not weaken the registered verdict --- the
+constructions were pre-specified and are representative of what the
+applied literature actually uses --- but it bounds the claim: our null is
+about low-cardinality Vietoris--Rips persistence of these standard clouds,
+and a construction engineered to carry genuine \Hone{} (denser clouds,
+graph or witness filtrations) is untested here. The construction
+hyperparameters ($N{=}200$, $\tau{=}2$\,s, the $z$-scoring, 20 depth
+levels) were also fixed at registration rather than swept; a sensitivity
+grid over them is the natural robustness extension, and we flag its
+absence.
+
+\subsection{Why we report the null}
+
+The Unprofitability Principle articulated in \citet{albers2025} states
+that ease-of-prediction times ease-of-exploitation is bounded by market
+inefficiency. A clear positive on a feature class as expressive as
+persistent homology, on a venue as liquid as Hyperliquid perpetuals,
+under a label as standard as event-time reversals, would be informative
+precisely because it would be surprising. The negative we report is
+informative in the symmetric sense: with pre-registered controls and
+the power to detect a small lift, we did not find one. This is the
+outcome the pre-registration was designed to be able to report
+honestly. We note one epistemic asymmetry candidly. Because the freeze
+(2026-06-11) postdates the archive and the development-time cascade
+probes were run on Binance data, the author had prior exposure to
+closely related data and to those probe outcomes when choosing what to
+register; the registration removes test-fold degrees of freedom but
+cannot rule out that the registered constructions were ones already
+expected to fail. For a positive result this would be a serious
+concern; for a null it cuts the other way --- pre-registering a study
+one expects to be null is not a route to a false positive --- but the
+epistemics differ from a registration that predates data collection,
+and we do not claim otherwise.
+
+\subsection{Methodological contribution}
+
+Independently of the empirical result, the paper contributes a
+controlled-null methodology for microstructure-ML research:
+(i)~pre-registered cascade with construction-level pivot rules and
+explicit shuffle-controlled diagnostics, ensuring that constructions
+which fail can be dropped without ad-hoc rationalization;
+(ii)~the dev-versus-test separation of materiality and event-time
+labels, with the choice committed before the test data is seen;
+(iii)~an informative-power report alongside the registered $p$-values,
+making the null statement quantitative rather than rhetorical;
+(iv)~a blockchain-anchored pre-registration whose freeze provably
+predates any test-fold result and is independently verifiable
+(Section~\ref{sec:repro}).
+
+\subsection{Future work}
+
+We highlight the families of extensions that the present registered
+result does \emph{not} cover, so that ``no signal'' is read with the
+correct scope.
+
+\paragraph{Data extensions.} \textbf{L3 evaluation}: an exact-queue L3
+dataset would let the same protocol run against a label distribution that
+does not depend on the present L2 fill approximation; the conclusion could
+change under that more faithful execution model. \textbf{External validation}:
+the post-registration seven-fold extension in
+Sec.~\ref{sec:results-multifold} reduces within-archive regime concerns, but an
+independent venue and a later market period remain necessary to test transport.
+\textbf{Event-time depth}: a full-depth event stream would test whether the
+half-second sampling clock has removed the geometry of interest before the TDA
+construction is applied.
+
+\paragraph{Construction extensions.} We have tested three standard
+Vietoris--Rips constructions on Euclidean point clouds derived from
+book depth, recent trade flow, and a sliding window of mid returns.
+Families of TDA construction we have \emph{not} tested, any of which
+could in principle produce a positive result on the same label:
+\begin{itemize}
+\item \textbf{Graph filtrations} of the limit order book (e.g.,
+clique filtrations on a queue-adjacency graph, or filtrations on a
+trade-flow co-trading network) instead of Vietoris--Rips on a point
+cloud.
+\item \textbf{Zigzag persistence} of a streaming point cloud, which
+respects the temporal direction of the filtration in a way ordinary
+persistence does not. A companion study \citep{karpov2026zigzag} has
+since executed exactly this extension under its own pre-registration ---
+union zigzag of an order-flow-imbalance delay embedding, evaluated
+against a short-horizon tail-move label on a $\approx$47-day window of
+the same archive --- and reports a further controlled null: the zigzag
+summaries add nothing over their static per-window counterparts.
+\item \textbf{Mapper} as a topological clustering of the joint
+(book, flow) state space, with reversal rate as a node-level
+annotation.
+\item \textbf{Witness complexes} and \textbf{multi-parameter
+persistence}, which would be a natural next step if a single-parameter
+filtration is suspected of being the bottleneck.
+\item \textbf{Directed} or \textbf{path-complex} persistence on the
+order-flow event sequence, which encodes time-direction in the
+topology directly rather than via a recency-decayed coordinate.
+\item \textbf{Liquidation-state topology}: a separate, pre-registered study
+could combine identified liquidation events, open interest, and leverage or
+position-state information. This is a different data-generating object from the
+book/flow clouds tested here and should not be treated as a routine additional
+feature block.
+\end{itemize}
+
+A positive result on any of these would not contradict the present finding: our
+result is that the three tested Vietoris--Rips constructions do not add
+out-of-sample discrimination beyond the tested baseline on this label and
+sampling regime. It is not a claim about other constructions, labels, or market
+data resolutions.
+
+\section{Data and code availability}\label{sec:availability}
+
+The analysis code, frozen protocol materials, and derived summaries supporting
+the reported tables and figures are maintained as a versioned research
+artifact; a public snapshot will accompany the revised SSRN record. The raw
+WebSocket JSONL archive is not redistributed because of its size. Hyperliquid's
+feed is public, and the artifact includes the collection schema and loaders
+needed to reconstruct the analysis from an independently collected mirror.
+
+\section{Pre-registration}\label{sec:repro}
+
+The protocol --- target, threshold rule, feature constructions,
+eligibility cascade, and the discriminative test --- was frozen and
+anchored before any test-fold evaluation. The OSF embargoed registration
+(DOI \href{https://doi.org/10.17605/OSF.IO/WY2Q9}{10.17605/OSF.IO/WY2Q9},
+embargoed until 2029-06-15) and an OpenTimestamps proof
+(\texttt{docs/prereg\_anchor.txt.ots}) attest the anchor file
+\texttt{docs/prereg\_anchor.txt} (SHA-256
+\texttt{6b72158\ldots49f0e61}), which pins the registered git commit
+\texttt{78d7d0a\ldots9f7f5b99} containing the pre-registration documents.
+This chain fixes the protocol this paper executes, independently of the
+authors, so a reader can confirm the registration predates any test-fold
+result.
+
+\section*{Acknowledgments}
+
+The protocol deviations (D1--D9) recorded in
+Sec.~\ref{sec:deviations} and in the project's deviations log were logged
+as they arose during execution; the paper reports the scope-narrowing,
+redundancy quantification, and registered-vs.-executed accounting they
+entail.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Per-feature BH-FDR}\label{sec:appendix-bhfdr}
+
+For completeness we report the per-feature permutation test results
+on the held-out test fold, with Benjamini--Hochberg FDR control at
+$q=0.05$. Significant features on at least one symbol shift
+univariately between reversal and non-reversal but do not produce a
+significant DeLong $\Delta\auc$.
+
+\paragraph{Reconciling two different per-feature outcomes.} Two
+features cleared at least one symbol's univariate threshold but were
+rejected as evidence for PD adding signal, for two \emph{distinct}
+reasons. We make the distinction explicit because the asymmetry could
+otherwise read as motivated reasoning. The \texttt{book\_h0\_entropy}
+feature shifted on BTC under the label-free volatility-magnitude probe
+of Sec.~\ref{sec:results-cascade} ($\rho = +0.107$, exceeding its
+shuffled control by $\sim 7\times$) but \emph{flipped sign} on ETH
+($\rho = -0.079$, no longer exceeding its shuffled control). The
+direction did not replicate; we read it as multiple-testing noise.
+\texttt{flow\_h0\_total}, by contrast, cleared BH-FDR with the same
+positive sign on all three adequately-powered symbols ($d = +0.238$ on BTC,
+$d = +0.208$ on ETH, $d = +0.136$ on SOL) and also on TIA ($d = +0.398$);
+on ORDI the same feature has the same positive sign ($d = +0.027$) but
+the per-feature permutation $p$ is non-significant on the rare-event
+positive class. The direction replicates wherever the test fold has
+enough positive labels to estimate it, and we cannot dismiss it as
+noise. We instead measure directly, in
+Appendix~\ref{sec:appendix-redundancy}, that the feature is recovered
+from the baseline by a ridge regression with held-out $R^2 \geq 0.55$
+on the three primary symbols and with train-fold $R^2$ in the same
+range on the two low-activity symbols. The two checks answer different questions: the
+cross-symbol sign test asks whether a univariate shift replicates,
+and the redundancy test asks whether a replicating shift carries
+information the baseline does not already encode. Both rule PD out of
+adding AUC, but they rule it out for distinct reasons that should not
+be conflated.
+
+\begin{table}[h]
+\centering
+\caption{Per-PD-feature Cohen's $d$ and BH-FDR significance on the
+held-out test fold. Sign indicates the direction of the shift between
+reversal-positive and reversal-negative classes.}
+\label{tab:bhfdr}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{BTC} & \multicolumn{2}{c}{ETH} & \multicolumn{2}{c}{SOL}
+ & \multicolumn{2}{c}{ORDI$^\dagger$} & \multicolumn{2}{c}{TIA$^\dagger$} \\
+Feature & $d$ & BH & $d$ & BH & $d$ & BH & $d$ & BH & $d$ & BH \\
+\midrule
+\texttt{book\_h0\_max}     & $-0.101$ &     & $+0.103$ &     & $+0.015$ &     & $-0.130$ &     & $+0.236$ &     \\
+\texttt{book\_h0\_total}   & $+0.040$ &     & $+0.178$ & $*$ & $+0.055$ &     & $+0.112$ &     & $+0.300$ & $*$ \\
+\texttt{book\_h0\_entropy} & $+0.099$ &     & $-0.109$ &     & $-0.043$ &     & $+0.215$ &     & $-0.013$ &     \\
+\texttt{book\_h1\_max}     & $+0.005$ &     & $-0.007$ &     & $-0.017$ &     & $+0.306$ &     & $-0.083$ &     \\
+\texttt{flow\_h0\_max}     & $-0.110$ &     & $-0.041$ &     & $-0.057$ &     & $+0.147$ &     & $+0.430$ & $*$ \\
+\texttt{flow\_h0\_total}   & $+0.238$ & $*$ & $+0.208$ & $*$ & $+0.136$ & $*$ & $+0.027$ &     & $+0.398$ & $*$ \\
+\texttt{flow\_h0\_entropy} & $+0.075$ &     & $-0.023$ &     & $+0.070$ &     & $-0.174$ &     & $-0.406$ & $*$ \\
+\midrule
+\multicolumn{11}{p{0.95\linewidth}}{\footnotesize $*$ denotes BH-FDR
+significant at $q=0.05$. $^\dagger$ Supplementary low-activity
+symbols: $d$ estimates and per-feature significance are noisier on
+$\sim 50$--$70$ positive labels; see Table~\ref{tab:rq1} footnote.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Linear redundancy of PD features with the baseline}\label{sec:appendix-redundancy}
+
+The registered DeLong test reports a null $\Delta\auc$ for the
+baseline-vs.-baseline+PD comparison, but a reader may reasonably ask:
+\emph{where does the information go?} Figure~\ref{fig:pd-heatmap} gives the
+granular picture --- the Pearson correlation of each PD scalar with the
+baseline features --- while this appendix quantifies it as ridge $R^2$. A
+feature that shifts univariately
+between classes (Appendix~\ref{sec:appendix-bhfdr}) yet contributes
+no held-out AUC must either be redundant with the baseline or be
+non-linear in a way the $L_1$ logistic model cannot exploit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_pd_heatmap.pdf}
+\caption{Pearson correlation of the seven PD scalars (rows) with the baseline
+microstructure features they correlate most strongly with (columns), on the BTC
+test fold. Warm cells show the PD scalars are substantially spanned by ordinary
+flow and depth features --- the redundancy this appendix measures as held-out
+ridge $R^2$.}
+\label{fig:pd-heatmap}
+\end{figure} We
+operationalize the redundancy hypothesis directly: regress each PD
+scalar on the baseline feature matrix with a ridge model and report
+the test-fold coefficient of determination, $R^2_{\mathrm{test}}$.
+A value close to one means the PD scalar is (a linear combination of)
+baseline features; a value near zero means it carries information
+orthogonal to the baseline. Table~\ref{tab:redundancy} reports the
+result on the same held-out test fold used in the registered DeLong
+test.
+
+\begin{table}[h]
+\centering
+\caption{Test-fold $R^2$ of each PD scalar regressed on the baseline
+feature matrix (ridge, $\alpha=1.0$, no PD-PD cross terms). A high
+$R^2$ means the PD feature is linearly recovered from the baseline.}
+\label{tab:redundancy}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+PD feature & BTC & ETH & SOL & ORDI$^\dagger$ & TIA$^\dagger$ \\
+\midrule
+\texttt{book\_h0\_max}     & $0.32$ & $0.39$ & $0.55$ & $-0.12$ & $-0.04$ \\
+\texttt{book\_h0\_total}   & $0.10$ & $-0.37$ & $0.19$ & $0.07$ & $0.22$ \\
+\texttt{book\_h0\_entropy} & $0.17$ & $0.09$ & $0.05$ & $0.06$ & $-0.20$ \\
+\texttt{book\_h1\_max}     & $0.02$ & $-0.17$ & $-0.02$ & $-0.12$ & $-0.10$ \\
+\texttt{flow\_h0\_max}     & $0.19$ & $0.17$ & $0.19$ & $-4.65$ & $-0.37$ \\
+\texttt{flow\_h0\_total}   & $\mathbf{0.55}$ & $\mathbf{0.60}$ & $\mathbf{0.62}$ & $-2.58$ & $-0.00$ \\
+\texttt{flow\_h0\_entropy} & $0.07$ & $0.13$ & $-0.10$ & $-3.53$ & $-0.02$ \\
+\midrule
+\multicolumn{6}{p{0.92\linewidth}}{\footnotesize $^\dagger$ Strongly
+negative test $R^2$ indicates the ridge model trained on the supplementary
+low-activity symbols' train fold does not generalize to its test fold ---
+not a claim that the PD feature is independent of the baseline.
+Train-fold $R^2$ values for the \texttt{flow\_h0\_*} features on ORDI
+are $0.71$--$0.82$ and on TIA are $0.67$--$0.76$, in the same range as
+BTC/ETH/SOL; the high-frequency train-then-test gap is a feature of
+the rare positive class, not of independent PD information.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The single PD feature that survives the BH-FDR per-feature significance
+test on all three adequately-powered symbols, \texttt{flow\_h0\_total}, has
+$R^2_{\mathrm{test}} \geq 0.55$ on each (BTC $0.55$, ETH $0.60$, SOL
+$0.62$). More than half of its variance on held-out data is recovered
+by a linear combination of $\sim 70$ baseline microstructure features,
+and the result replicates across three independent symbols with
+sufficient positive-class density. On the two supplementary
+low-activity symbols the train-fold $R^2$ for \texttt{flow\_h0\_total}
+sits in the same range ($0.78$ on ORDI, $0.73$ on TIA), so the
+redundancy of the feature with the baseline is structural across all
+five instruments; the test-fold ridge does not generalize on the
+rare-positive-class symbols, which is informative about the symbols
+but not about the PD feature. The registered DeLong null is therefore not an assertion of
+redundancy --- the redundancy is measured. The other PD features have
+lower $R^2_{\mathrm{test}}$ (and, in two cases, negative test $R^2$,
+which is the ridge model failing to generalize from train), but they
+also do not survive the BH-FDR test, so they carry neither label signal
+nor incremental information beyond the baseline. The two outcomes ---
+redundant-and-univariately-shifted vs.~neither-redundant-nor-shifted ---
+both lead to the same registered null.
+
+\section{Example persistence diagrams}\label{sec:appendix-pd}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_pd_examples.pdf}
+\caption{Vietoris--Rips persistence on \pdbook{} for two illustrative
+BTC snapshots --- a quiet book and a busy book. \Hzero{} components
+(blue, hollow circles) are clustering features; \Hone{} loops (red,
+hollow squares) are scarce on both, illustrating the \Hone{}-null
+finding visually.}
+\label{fig:pd-examples}
+\end{figure}
+
+\end{document}

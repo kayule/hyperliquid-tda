@@ -1,0 +1,795 @@
+{
+  "description": "Seeded pre-review export run; regression reference, not the original unseeded publication run.",
+  "seed": 12345,
+  "figure_matplotlib": "3.10.9",
+  "outputs": {
+    "docs/rq1_c_sensitivity.csv": {
+      "kind": "csv",
+      "absolute_tolerance": 1e-09,
+      "rows": [
+        {
+          "coin": "BTC",
+          "C": "0.01",
+          "n_test": "10926",
+          "auc_base": "0.6674224927141599",
+          "auc_pd": "0.667419234531179",
+          "delta": "-3.2581829808586704e-06",
+          "delong_p": "0.31159365888357504"
+        },
+        {
+          "coin": "BTC",
+          "C": "0.03",
+          "n_test": "10926",
+          "auc_base": "0.6657632087281075",
+          "auc_pd": "0.6671955059664932",
+          "delta": "0.0014322972383857824",
+          "delong_p": "0.285292902849948"
+        },
+        {
+          "coin": "BTC",
+          "C": "0.1",
+          "n_test": "10926",
+          "auc_base": "0.6628597332677643",
+          "auc_pd": "0.6644128004886406",
+          "delta": "0.0015530672208763363",
+          "delong_p": "0.5084663836218728"
+        },
+        {
+          "coin": "BTC",
+          "C": "0.3",
+          "n_test": "10926",
+          "auc_base": "0.6578892665243637",
+          "auc_pd": "0.6601882404356582",
+          "delta": "0.0022989739112944108",
+          "delong_p": "0.43027947204539063"
+        },
+        {
+          "coin": "BTC",
+          "C": "1.0",
+          "n_test": "10926",
+          "auc_base": "0.6546286942093182",
+          "auc_pd": "0.6573045312853988",
+          "delta": "0.002675837076080545",
+          "delong_p": "0.3953196426762693"
+        },
+        {
+          "coin": "BTC",
+          "C": "3.0",
+          "n_test": "10926",
+          "auc_base": "0.6534472770604586",
+          "auc_pd": "0.6560727209064352",
+          "delta": "0.002625443845976627",
+          "delong_p": "0.41781734082178335"
+        },
+        {
+          "coin": "ETH",
+          "C": "0.01",
+          "n_test": "10926",
+          "auc_base": "0.6373423256306975",
+          "auc_pd": "0.6367378810145776",
+          "delta": "-0.0006044446161198591",
+          "delong_p": "0.5828878561094293"
+        },
+        {
+          "coin": "ETH",
+          "C": "0.03",
+          "n_test": "10926",
+          "auc_base": "0.6438919540932005",
+          "auc_pd": "0.6428214032906581",
+          "delta": "-0.0010705508025424804",
+          "delong_p": "0.6648224547321304"
+        },
+        {
+          "coin": "ETH",
+          "C": "0.1",
+          "n_test": "10926",
+          "auc_base": "0.6373505226318078",
+          "auc_pd": "0.6335304955390348",
+          "delta": "-0.0038200270927729596",
+          "delong_p": "0.1677733719226593"
+        },
+        {
+          "coin": "ETH",
+          "C": "0.3",
+          "n_test": "10926",
+          "auc_base": "0.6218750336863059",
+          "auc_pd": "0.6191900105280935",
+          "delta": "-0.0026850231582123962",
+          "delong_p": "0.32221015142725595"
+        },
+        {
+          "coin": "ETH",
+          "C": "1.0",
+          "n_test": "10926",
+          "auc_base": "0.6143176232379817",
+          "auc_pd": "0.6116521381372102",
+          "delta": "-0.0026654851007714697",
+          "delong_p": "0.3467746697226213"
+        },
+        {
+          "coin": "ETH",
+          "C": "3.0",
+          "n_test": "10926",
+          "auc_base": "0.6118616669601118",
+          "auc_pd": "0.6088692001164199",
+          "delta": "-0.002992466843691921",
+          "delong_p": "0.2992856674541433"
+        },
+        {
+          "coin": "SOL",
+          "C": "0.01",
+          "n_test": "10926",
+          "auc_base": "0.5776871983531245",
+          "auc_pd": "0.5776850033296818",
+          "delta": "-2.1950234427858817e-06",
+          "delong_p": "0.6693501502068462"
+        },
+        {
+          "coin": "SOL",
+          "C": "0.03",
+          "n_test": "10926",
+          "auc_base": "0.5810768210927569",
+          "auc_pd": "0.5827330507043661",
+          "delta": "0.0016562296116091613",
+          "delong_p": "0.5133678116628029"
+        },
+        {
+          "coin": "SOL",
+          "C": "0.1",
+          "n_test": "10926",
+          "auc_base": "0.5762070771608149",
+          "auc_pd": "0.5769599702017125",
+          "delta": "0.0007528930408976509",
+          "delong_p": "0.8422725976234477"
+        },
+        {
+          "coin": "SOL",
+          "C": "0.3",
+          "n_test": "10926",
+          "auc_base": "0.5684561116881959",
+          "auc_pd": "0.5690840572408082",
+          "delta": "0.0006279455526123634",
+          "delong_p": "0.864264139265865"
+        },
+        {
+          "coin": "SOL",
+          "C": "1.0",
+          "n_test": "10926",
+          "auc_base": "0.565014990321635",
+          "auc_pd": "0.5658600743471325",
+          "delta": "0.0008450840254974334",
+          "delong_p": "0.8166547677456117"
+        },
+        {
+          "coin": "SOL",
+          "C": "3.0",
+          "n_test": "10926",
+          "auc_base": "0.5640642074749666",
+          "auc_pd": "0.5650325505091779",
+          "delta": "0.0009683430342113386",
+          "delong_p": "0.7930501117704565"
+        },
+        {
+          "coin": "ORDI",
+          "C": "0.01",
+          "n_test": "10926",
+          "auc_base": "0.5",
+          "auc_pd": "0.5",
+          "delta": "0.0",
+          "delong_p": "1.0"
+        },
+        {
+          "coin": "ORDI",
+          "C": "0.03",
+          "n_test": "10926",
+          "auc_base": "0.5",
+          "auc_pd": "0.5",
+          "delta": "0.0",
+          "delong_p": "1.0"
+        },
+        {
+          "coin": "ORDI",
+          "C": "0.1",
+          "n_test": "10926",
+          "auc_base": "0.502562522986392",
+          "auc_pd": "0.48689315924972415",
+          "delta": "-0.015669363736667885",
+          "delong_p": "0.06912847062631577"
+        },
+        {
+          "coin": "ORDI",
+          "C": "0.3",
+          "n_test": "10926",
+          "auc_base": "0.47173501287237957",
+          "auc_pd": "0.46899135711658696",
+          "delta": "-0.0027436557557926067",
+          "delong_p": "0.8026122283375599"
+        },
+        {
+          "coin": "ORDI",
+          "C": "1.0",
+          "n_test": "10926",
+          "auc_base": "0.4720457888929754",
+          "auc_pd": "0.47557465980139757",
+          "delta": "0.003528870908422188",
+          "delong_p": "0.8186713156707242"
+        },
+        {
+          "coin": "ORDI",
+          "C": "3.0",
+          "n_test": "10926",
+          "auc_base": "0.4766632953291651",
+          "auc_pd": "0.47908698050753956",
+          "delta": "0.002423685178374435",
+          "delong_p": "0.8731529530190691"
+        },
+        {
+          "coin": "TIA",
+          "C": "0.01",
+          "n_test": "10926",
+          "auc_base": "0.5",
+          "auc_pd": "0.5",
+          "delta": "0.0",
+          "delong_p": "1.0"
+        },
+        {
+          "coin": "TIA",
+          "C": "0.03",
+          "n_test": "10926",
+          "auc_base": "0.6489747763241406",
+          "auc_pd": "0.6490106054091681",
+          "delta": "3.5829085027527796e-05",
+          "delong_p": "0.12005036675608038"
+        },
+        {
+          "coin": "TIA",
+          "C": "0.1",
+          "n_test": "10926",
+          "auc_base": "0.5983406015191532",
+          "auc_pd": "0.5914690948549434",
+          "delta": "-0.006871506664209881",
+          "delong_p": "0.553838321173785"
+        },
+        {
+          "coin": "TIA",
+          "C": "0.3",
+          "n_test": "10926",
+          "auc_base": "0.5041612923039125",
+          "auc_pd": "0.49804091681510143",
+          "delta": "-0.006120375488811058",
+          "delong_p": "0.594839364824578"
+        },
+        {
+          "coin": "TIA",
+          "C": "1.0",
+          "n_test": "10926",
+          "auc_base": "0.4731333046700653",
+          "auc_pd": "0.46499242470773705",
+          "delta": "-0.008140879962328262",
+          "delong_p": "0.4541103556811732"
+        },
+        {
+          "coin": "TIA",
+          "C": "3.0",
+          "n_test": "10926",
+          "auc_base": "0.4727698953790717",
+          "auc_pd": "0.4604024629936736",
+          "delta": "-0.012367432385398114",
+          "delong_p": "0.23477875628873113"
+        }
+      ]
+    },
+    "docs/rq1_labels_robustness.csv": {
+      "kind": "csv",
+      "absolute_tolerance": 1e-09,
+      "rows": [
+        {
+          "auc_base": "0.6628606021165591",
+          "auc_pd": "0.6644128004886406",
+          "delta": "0.0015521983720815369",
+          "p_delong": "0.5087059176419724",
+          "rate_test": "0.04017938861431448",
+          "n_test": "10926",
+          "coin": "BTC",
+          "label_type": "event_time",
+          "delta_bps_train_calibrated": "nan"
+        },
+        {
+          "auc_base": "0.7392655163089088",
+          "auc_pd": "0.7391327121137241",
+          "delta": "-0.0001328041951846881",
+          "p_delong": "0.7622356260132128",
+          "rate_test": "0.19939609619324922",
+          "n_test": "9273",
+          "coin": "BTC",
+          "label_type": "materiality",
+          "delta_bps_train_calibrated": "2.6"
+        },
+        {
+          "auc_base": "0.6373509717825535",
+          "auc_pd": "0.633532067566645",
+          "delta": "-0.0038189042159084696",
+          "p_delong": "0.16785063104139009",
+          "rate_test": "0.03880651656598939",
+          "n_test": "10926",
+          "coin": "ETH",
+          "label_type": "event_time",
+          "delta_bps_train_calibrated": "nan"
+        },
+        {
+          "auc_base": "0.7198036932469858",
+          "auc_pd": "0.7196126469929387",
+          "delta": "-0.0001910462540470892",
+          "p_delong": "0.747787305238985",
+          "rate_test": "0.22962801352678083",
+          "n_test": "9167",
+          "coin": "ETH",
+          "label_type": "materiality",
+          "delta_bps_train_calibrated": "2.8"
+        },
+        {
+          "auc_base": "0.5762079214006005",
+          "auc_pd": "0.576970101079141",
+          "delta": "0.000762179678540531",
+          "p_delong": "0.8403815857665542",
+          "rate_test": "0.052352187442796995",
+          "n_test": "10926",
+          "coin": "SOL",
+          "label_type": "event_time",
+          "delta_bps_train_calibrated": "nan"
+        },
+        {
+          "auc_base": "0.6790687047229771",
+          "auc_pd": "0.6786450346313139",
+          "delta": "-0.00042367009166321967",
+          "p_delong": "0.30371544573112397",
+          "rate_test": "0.24485100788781772",
+          "n_test": "9128",
+          "coin": "SOL",
+          "label_type": "materiality",
+          "delta_bps_train_calibrated": "3.3"
+        },
+        {
+          "auc_base": "0.502566200809121",
+          "auc_pd": "0.48690787054063994",
+          "delta": "-0.015658330268481013",
+          "p_delong": "0.06943733626927928",
+          "rate_test": "0.004576240161083654",
+          "n_test": "10926",
+          "coin": "ORDI",
+          "label_type": "event_time",
+          "delta_bps_train_calibrated": "nan"
+        },
+        {
+          "auc_base": "0.7369751822518226",
+          "auc_pd": "0.7320026325263252",
+          "delta": "-0.004972549725497322",
+          "p_delong": "0.035454849358651064",
+          "rate_test": "0.17119393556538218",
+          "n_test": "3166",
+          "coin": "ORDI",
+          "label_type": "materiality",
+          "delta_bps_train_calibrated": "8.2"
+        },
+        {
+          "auc_base": "0.5983431607395123",
+          "auc_pd": "0.5914562987531479",
+          "delta": "-0.0068868619863644565",
+          "p_delong": "0.5528389664831346",
+          "rate_test": "0.006589785831960461",
+          "n_test": "10926",
+          "coin": "TIA",
+          "label_type": "event_time",
+          "delta_bps_train_calibrated": "nan"
+        },
+        {
+          "auc_base": "0.7464502368474233",
+          "auc_pd": "0.7461404081483876",
+          "delta": "-0.0003098286990357302",
+          "p_delong": "0.7658225770584046",
+          "rate_test": "0.19609455292908531",
+          "n_test": "4865",
+          "coin": "TIA",
+          "label_type": "materiality",
+          "delta_bps_train_calibrated": "5.6"
+        }
+      ]
+    },
+    "docs/rq1_pd_redundancy.csv": {
+      "kind": "csv",
+      "absolute_tolerance": 1e-09,
+      "rows": [
+        {
+          "coin": "BTC",
+          "pd_feature": "book_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.255790211673092",
+          "r2_test": "0.1677072964417391"
+        },
+        {
+          "coin": "BTC",
+          "pd_feature": "book_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.3403706402731449",
+          "r2_test": "0.32068819010018756"
+        },
+        {
+          "coin": "BTC",
+          "pd_feature": "book_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.1849135691256406",
+          "r2_test": "0.09880542783446111"
+        },
+        {
+          "coin": "BTC",
+          "pd_feature": "book_h1_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.04693741001565521",
+          "r2_test": "0.02488976640887519"
+        },
+        {
+          "coin": "BTC",
+          "pd_feature": "flow_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.2548858351417338",
+          "r2_test": "0.06518332258792203"
+        },
+        {
+          "coin": "BTC",
+          "pd_feature": "flow_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.23555930829270832",
+          "r2_test": "0.18625774853681798"
+        },
+        {
+          "coin": "BTC",
+          "pd_feature": "flow_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.59373906943073",
+          "r2_test": "0.5528972696623123"
+        },
+        {
+          "coin": "ETH",
+          "pd_feature": "book_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.43259576835451596",
+          "r2_test": "0.08922919742006241"
+        },
+        {
+          "coin": "ETH",
+          "pd_feature": "book_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.38081729287017585",
+          "r2_test": "0.3935028808867084"
+        },
+        {
+          "coin": "ETH",
+          "pd_feature": "book_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.5841170964947275",
+          "r2_test": "-0.3661131145617842"
+        },
+        {
+          "coin": "ETH",
+          "pd_feature": "book_h1_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.023632141420011354",
+          "r2_test": "-0.17206641721348026"
+        },
+        {
+          "coin": "ETH",
+          "pd_feature": "flow_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.2965667412927576",
+          "r2_test": "0.12740971605929252"
+        },
+        {
+          "coin": "ETH",
+          "pd_feature": "flow_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.2587072907233313",
+          "r2_test": "0.16591091538450808"
+        },
+        {
+          "coin": "ETH",
+          "pd_feature": "flow_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.61756137789959",
+          "r2_test": "0.6030198673416673"
+        },
+        {
+          "coin": "SOL",
+          "pd_feature": "book_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.16487397712182783",
+          "r2_test": "0.045452950907974854"
+        },
+        {
+          "coin": "SOL",
+          "pd_feature": "book_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.4897988000635968",
+          "r2_test": "0.5457505913689986"
+        },
+        {
+          "coin": "SOL",
+          "pd_feature": "book_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.20673906724319813",
+          "r2_test": "0.18597356733138937"
+        },
+        {
+          "coin": "SOL",
+          "pd_feature": "book_h1_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.01495683268604242",
+          "r2_test": "-0.015818722423655673"
+        },
+        {
+          "coin": "SOL",
+          "pd_feature": "flow_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.5131918009112698",
+          "r2_test": "-0.09965462336180475"
+        },
+        {
+          "coin": "SOL",
+          "pd_feature": "flow_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.45709451125208056",
+          "r2_test": "0.19058827498226028"
+        },
+        {
+          "coin": "SOL",
+          "pd_feature": "flow_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.7569079884598983",
+          "r2_test": "0.6215833435315834"
+        },
+        {
+          "coin": "ORDI",
+          "pd_feature": "book_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.17539317806961985",
+          "r2_test": "0.05727146661382054"
+        },
+        {
+          "coin": "ORDI",
+          "pd_feature": "book_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.11261032671337445",
+          "r2_test": "-0.11587739331020241"
+        },
+        {
+          "coin": "ORDI",
+          "pd_feature": "book_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.24439001016151574",
+          "r2_test": "0.06890519865684441"
+        },
+        {
+          "coin": "ORDI",
+          "pd_feature": "book_h1_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.1356037559914539",
+          "r2_test": "-0.11516026004402224"
+        },
+        {
+          "coin": "ORDI",
+          "pd_feature": "flow_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.7148628521574755",
+          "r2_test": "-3.5337969576308135"
+        },
+        {
+          "coin": "ORDI",
+          "pd_feature": "flow_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.791064370835477",
+          "r2_test": "-4.654926620032928"
+        },
+        {
+          "coin": "ORDI",
+          "pd_feature": "flow_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.7784931497307859",
+          "r2_test": "-2.575670156660393"
+        },
+        {
+          "coin": "TIA",
+          "pd_feature": "book_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.0844139477098661",
+          "r2_test": "-0.20237809200722956"
+        },
+        {
+          "coin": "TIA",
+          "pd_feature": "book_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.05883570610965483",
+          "r2_test": "-0.038860391744510725"
+        },
+        {
+          "coin": "TIA",
+          "pd_feature": "book_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.17794130891980897",
+          "r2_test": "0.22498755513993496"
+        },
+        {
+          "coin": "TIA",
+          "pd_feature": "book_h1_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.04573268050729795",
+          "r2_test": "-0.0961837028995709"
+        },
+        {
+          "coin": "TIA",
+          "pd_feature": "flow_h0_entropy",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.6739871338683738",
+          "r2_test": "-0.01976012866980592"
+        },
+        {
+          "coin": "TIA",
+          "pd_feature": "flow_h0_max",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.7566491272458299",
+          "r2_test": "-0.3741979989580806"
+        },
+        {
+          "coin": "TIA",
+          "pd_feature": "flow_h0_total",
+          "n_train": "22070",
+          "n_test": "10926",
+          "r2_train": "0.7348643503357966",
+          "r2_test": "-0.0032429823059827445"
+        }
+      ]
+    },
+    "docs/rq1_power_analysis.csv": {
+      "kind": "csv",
+      "absolute_tolerance": 1e-09,
+      "rows": [
+        {
+          "coin": "BTC",
+          "n_test": "10926",
+          "rev_rate_test": "0.04017938861431448",
+          "auc_baseline": "0.6628606021165591",
+          "auc_baseline_pd": "0.6644128004886406",
+          "delta_observed": "0.0015521983720815369",
+          "delong_p": "0.5087059176419724",
+          "se_delta": "0.0023487763700534288",
+          "rho_models": "0.9848759954967377",
+          "mde_alpha05_power80": "0.006580297158994722",
+          "mde_alpha05_power95": "0.008466910424223739",
+          "power_against_delta_0p005": "0.5670462910588446",
+          "power_against_delta_0p010": "0.9892069208802432",
+          "power_against_delta_0p020": "0.9999999999721992"
+        },
+        {
+          "coin": "ETH",
+          "n_test": "10926",
+          "rev_rate_test": "0.03880651656598939",
+          "auc_baseline": "0.6373485014534518",
+          "auc_baseline_pd": "0.6335302709636619",
+          "delta_observed": "-0.003818230489789909",
+          "delong_p": "0.16798452551661747",
+          "se_delta": "0.002769424713512884",
+          "rho_models": "0.980785450438866",
+          "mde_alpha05_power80": "0.007758779340054438",
+          "mde_alpha05_power95": "0.00998327098097112",
+          "power_against_delta_0p005": "0.4386771520214171",
+          "power_against_delta_0p010": "0.9506199264352001",
+          "power_against_delta_0p020": "0.9999999286556052"
+        },
+        {
+          "coin": "SOL",
+          "n_test": "10926",
+          "rev_rate_test": "0.052352187442796995",
+          "auc_baseline": "0.5762055575292006",
+          "auc_baseline_pd": "0.576970101079141",
+          "delta_observed": "0.0007645435499404885",
+          "delong_p": "0.8398946140488355",
+          "se_delta": "0.003784339210649192",
+          "rho_models": "0.9525921019715407",
+          "mde_alpha05_power80": "0.010602148792880075",
+          "mde_alpha05_power95": "0.013641852634406149",
+          "power_against_delta_0p005": "0.26201633966763754",
+          "power_against_delta_0p010": "0.7525423310565423",
+          "power_against_delta_0p020": "0.9995578669169868"
+        },
+        {
+          "coin": "ORDI",
+          "n_test": "10926",
+          "rev_rate_test": "0.004576240161083654",
+          "auc_baseline": "0.5025588451636631",
+          "auc_baseline_pd": "0.48691154836336886",
+          "delta_observed": "-0.015647296800294253",
+          "delong_p": "0.06951476002007828",
+          "se_delta": "0.008620817363208688",
+          "rho_models": "0.9755820340301924",
+          "mde_alpha05_power80": "0.02415195449281708",
+          "mde_alpha05_power95": "0.031076474256346624",
+          "power_against_delta_0p005": "0.08934087468337071",
+          "power_against_delta_0p010": "0.21276527242536633",
+          "power_against_delta_0p020": "0.6405863967381148"
+        },
+        {
+          "coin": "TIA",
+          "n_test": "10926",
+          "rev_rate_test": "0.006589785831960461",
+          "auc_baseline": "0.5983687529431034",
+          "auc_baseline_pd": "0.5914511803124296",
+          "delta_observed": "-0.0069175726306738294",
+          "delong_p": "0.5511673653516256",
+          "se_delta": "0.011606436323737151",
+          "rho_models": "0.9397133671275828",
+          "mde_alpha05_power80": "0.03251642043955143",
+          "mde_alpha05_power95": "0.04183908606646265",
+          "power_against_delta_0p005": "0.07151811755757191",
+          "power_against_delta_0p010": "0.13841037963367872",
+          "power_against_delta_0p020": "0.40652807876848107"
+        }
+      ]
+    },
+    "docs/figures/fig1_negcontrol_shift_profile.png": {
+      "kind": "png",
+      "sha256": "ef1fdefce85191f19f21aa99ed9e8d6683e8c7bd3159f0416d921d1d2e47b1fd"
+    },
+    "docs/figures/fig2_replication_forest.png": {
+      "kind": "png",
+      "sha256": "78693d2c27510275e2de2b108879c804903fa4934523b847335de0729e259133"
+    },
+    "docs/figures/fig3_power_curves.png": {
+      "kind": "png",
+      "sha256": "c5175868337d2d960c579e73cae02a8d83d7c96750b179344f8f07fd85051cd8"
+    },
+    "paper/figures/fig_cascade.png": {
+      "kind": "png",
+      "sha256": "75ce8e47ea7b6ee218543148f7cd1fa077f98daf055826e78525d917b6d42a94"
+    },
+    "paper/figures/fig_headline.png": {
+      "kind": "png",
+      "sha256": "30335b5e0dc9ba8ba479212c8456d49dd4433beab53635e1ae657b7587dff6b9"
+    },
+    "paper/figures/fig_pd_heatmap.png": {
+      "kind": "png",
+      "sha256": "ac3a8ad88f1e2a5a8a8dcf5d3c2d6780b58160959ad16142a9c5560c75ca3bec"
+    }
+  }
+}

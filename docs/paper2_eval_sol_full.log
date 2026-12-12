@@ -1,0 +1,34 @@
+[eval] SOL 20260427..20260612 (48 files)
+[eval] 7,239,632 snapshots, 4,501,853 trades
+[eval] frozen: lag=11 theta=1.43e-03 epsilon=1146.608 stride=60
+[eval] decision points=65,215  pos_rate=8.547%
+
+=== baseline + static-PD ===
+  folds=6  mean_lift=+0.0088  se=0.0034  t=+2.59  p=0.049  shuffle_mean_lift=+0.0008
+    fold 0: base PR-AUC=0.1275 aug=0.1318 lift=+0.0043 (n=7029, pos=301)
+    fold 1: base PR-AUC=0.1596 aug=0.1580 lift=-0.0016 (n=6897, pos=247)
+    fold 2: base PR-AUC=0.1538 aug=0.1582 lift=+0.0044 (n=7010, pos=240)
+    fold 3: base PR-AUC=0.1465 aug=0.1666 lift=+0.0201 (n=7171, pos=241)
+    fold 4: base PR-AUC=0.4853 aug=0.5025 lift=+0.0173 (n=7014, pos=1680)
+    fold 5: base PR-AUC=0.4147 aug=0.4231 lift=+0.0083 (n=6952, pos=1819)
+
+=== baseline + zigzag ===
+  folds=6  mean_lift=+0.0108  se=0.0066  t=+1.64  p=0.163  shuffle_mean_lift=-0.0004
+    fold 0: base PR-AUC=0.1275 aug=0.1347 lift=+0.0072 (n=7029, pos=301)
+    fold 1: base PR-AUC=0.1596 aug=0.1542 lift=-0.0054 (n=6897, pos=247)
+    fold 2: base PR-AUC=0.1538 aug=0.1530 lift=-0.0009 (n=7010, pos=240)
+    fold 3: base PR-AUC=0.1465 aug=0.1861 lift=+0.0396 (n=7171, pos=241)
+    fold 4: base PR-AUC=0.4853 aug=0.4918 lift=+0.0066 (n=7014, pos=1680)
+    fold 5: base PR-AUC=0.4147 aug=0.4322 lift=+0.0174 (n=6952, pos=1819)
+
+=== baseline+static + zigzag ===
+  folds=6  mean_lift=+0.0032  se=0.0043  t=+0.73  p=0.498  shuffle_mean_lift=+0.0032
+    fold 0: base PR-AUC=0.1318 aug=0.1426 lift=+0.0108 (n=7029, pos=301)
+    fold 1: base PR-AUC=0.1580 aug=0.1491 lift=-0.0089 (n=6897, pos=247)
+    fold 2: base PR-AUC=0.1582 aug=0.1666 lift=+0.0084 (n=7010, pos=240)
+    fold 3: base PR-AUC=0.1666 aug=0.1845 lift=+0.0178 (n=7171, pos=241)
+    fold 4: base PR-AUC=0.5025 aug=0.4991 lift=-0.0035 (n=7014, pos=1680)
+    fold 5: base PR-AUC=0.4231 aug=0.4175 lift=-0.0056 (n=6952, pos=1819)
+
+[eval] registered test complete.
+PYEXIT_SOL=0

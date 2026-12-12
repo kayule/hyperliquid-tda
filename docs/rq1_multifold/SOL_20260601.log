@@ -1,0 +1,30 @@
+days=['20260601', '20260602', '20260603', '20260604', '20260605', '20260606']  train_days=['20260601', '20260602', '20260603', '20260604']  test_days=['20260605', '20260606']
+<site-packages>/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260601: rows so far 5,404
+  day 20260602: rows so far 11,038
+  day 20260603: rows so far 16,662
+  day 20260604: rows so far 22,070
+  day 20260605: rows so far 27,538
+  day 20260606: rows so far 32,996
+labeled n: train=22,070 test=10,926  reversal rate train=0.042 test=0.052
+
+=== RQ1 (1) discriminative ===
+AUC baseline       = 0.5762
+AUC baseline + PD  = 0.5770
+DeLong delta(PD) = +0.0008  p=0.8427
+
+=== RQ1 (2) per-PD-feature (test fold) ===
+  book_h0_entropy  cohen_d=-0.043  perm_p=0.3208
+  book_h0_max      cohen_d=+0.015  perm_p=0.7320
+  book_h0_total    cohen_d=+0.055  perm_p=0.1952
+  book_h1_max      cohen_d=-0.017  perm_p=0.6902
+  flow_h0_entropy  cohen_d=+0.070  perm_p=0.1154
+  flow_h0_max      cohen_d=-0.057  perm_p=0.2006
+  flow_h0_total    cohen_d=+0.136  perm_p=0.0016
+BH-FDR q=0.05: 1/7 PD features significant
+
+VERDICT: PD_null_on_directional_label; supporting: 1/7 per-PD-feature(s) significant under BH-FDR q=0.05
+RQ1_HL COMPLETE

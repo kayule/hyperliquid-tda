@@ -1,0 +1,11 @@
+# Ubuntu 24.04 (WSL) / Python 3.12.3.
+# Tested versions; current validation scope and counts: docs/VALIDATION.md.
+numpy==2.4.6
+scipy==1.18.0
+polars==1.41.2
+scikit-learn==1.9.0
+ripser==0.6.15
+matplotlib==3.11.0
+dionysus==2.2.3
+pytest==9.1.1
+websockets==16.0

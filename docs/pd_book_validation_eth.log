@@ -1,0 +1,22 @@
+loading 3 day files for ETH ...
+  book snapshots: 472,138
+  valid anchors: 500/500
+
+=== PD_book characterization (HL real depth) ===
+H0 max persistence: real median=1.857 (sd 0.486)  shuffled median=1.937
+H1 max persistence: real median=0.182 (sd 0.086)  shuffled median=0.275
+non-trivial H1 (>0.5*medianH0): real=0.0%
+feature variance (real): H0_max sd=0.486, H1_max sd=0.086 -> VARYING
+
+=== predictive probe: Spearman vs next-30s |mid move| (bps) ===
+  baseline |L1 imbalance|: rho=+0.0976
+  h0_max_persistence           real rho=+0.0690  shuffled rho=+0.0805
+  h0_total_persistence         real rho=+0.1301  shuffled rho=+0.1673
+  h0_persistence_entropy       real rho=-0.0786  shuffled rho=-0.0550
+  h1_max_persistence           real rho=-0.0621  shuffled rho=-0.0428
+  h1_total_persistence         real rho=-0.0438  shuffled rho=+0.0557
+
+best |PD_book rho|=0.1301  vs |imbalance rho|=0.0976  vs best shuffled=0.1673
+VERDICT: weak_or_no_marginal_signal
+wrote <repo>\docs\pd_book_validation_eth.csv
+PD_BOOK VALIDATION COMPLETE

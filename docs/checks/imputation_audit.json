@@ -1,0 +1,59 @@
+{
+  "kind": "post-publication imputation sensitivity",
+  "seed": 0,
+  "C": 0.1,
+  "train_days": [
+    "20260601",
+    "20260602",
+    "20260603",
+    "20260604"
+  ],
+  "test_days": [
+    "20260605",
+    "20260606"
+  ],
+  "inputs_sha256": {
+    "data/interim/rq1_hl/BTC_20260601.parquet": "2cca8eec775b76a8109bc6de35d84d2bf7f612dabb3f741a0c9a1a41d450f84b",
+    "data/interim/rq1_hl/BTC_20260602.parquet": "45895bba40fedd87034500e31691ebbcb95cfc491ab00c882377c62671aa93c5",
+    "data/interim/rq1_hl/BTC_20260603.parquet": "15d1e3f5d00b6e6e1158001e75d51a72ea0710d5fe66a5ca47771d5629b3fba6",
+    "data/interim/rq1_hl/BTC_20260604.parquet": "e1b1a576235c8e8e50af6776b5dfaac3ff76ef2448ce4991bcca5114e0bd52b6",
+    "data/interim/rq1_hl/BTC_20260605.parquet": "8f4ccefc1bba9dad907bf6041b7eaaf203d0deae166d338e8d7615cc9e8449b5",
+    "data/interim/rq1_hl/BTC_20260606.parquet": "36ca09ed62adbe2b8638c612bc29c08ad773b62ad094ee51f370e97bbaa95362",
+    "data/interim/rq1_hl/ETH_20260601.parquet": "03554eea0d2584daea5f24b073f7cbe94d044e592501b1584572f5b05f4d54ca",
+    "data/interim/rq1_hl/ETH_20260602.parquet": "9979ee8148dd22af67ca93514bd006c76f3ec489a3d3f9797e2dca8a42bd1109",
+    "data/interim/rq1_hl/ETH_20260603.parquet": "43e9bfab4d4fe702c3b6b1a521ae3c6b5e1e43a9ebf604b4b023fe16e2589e40",
+    "data/interim/rq1_hl/ETH_20260604.parquet": "1f64b7e1b5500a11e919b680e04d7e851842711c32d0530f982623ae00df0871",
+    "data/interim/rq1_hl/ETH_20260605.parquet": "142fb39102c34b282e3a7ee2fcdcde3f335e1fa9792a6e7ff2918e99d77a1747",
+    "data/interim/rq1_hl/ETH_20260606.parquet": "d39fb94858c12cbba3dd53893915e8501f487692a908169fb09138774efa5539",
+    "data/interim/rq1_hl/SOL_20260601.parquet": "3bad1fb434e9a6613c090eeae8fe6ae3ad3f99778e6e0a4f729929d603dc6208",
+    "data/interim/rq1_hl/SOL_20260602.parquet": "1a24e3813f3b0d2dc310d81308106e44e030a67c54d14fd8e5b3b6a01663b2cd",
+    "data/interim/rq1_hl/SOL_20260603.parquet": "9f8c87bb2e826dcf242daf5e1420f465df70b1fdc80e472b080fe6b3fc5a96c4",
+    "data/interim/rq1_hl/SOL_20260604.parquet": "7c25a065ee17a675368e87bd62a6c40a232a9ccb4f6e592fcc05d35e978a08e8",
+    "data/interim/rq1_hl/SOL_20260605.parquet": "4ee1b650d560b74da18b6390d5ffd1b52e0f9e5f25be25323077c83cb3c48fd0",
+    "data/interim/rq1_hl/SOL_20260606.parquet": "26929497f285a4429bd2fc887af388aea052f1d6255fd14ea38ebdd4332524a3",
+    "data/interim/rq1_hl/ORDI_20260601.parquet": "9e739f49ef506af07996bb7411192c5b24db94172b83f70adbaaac44600c166f",
+    "data/interim/rq1_hl/ORDI_20260602.parquet": "eb93e3a570fe74f72124fe972bbab65707a29e74904f27aa792d714997a0648f",
+    "data/interim/rq1_hl/ORDI_20260603.parquet": "1fc855190cd1eedb7a1096895fc9d5fe8aa3640307e0cd254b371791f31bc296",
+    "data/interim/rq1_hl/ORDI_20260604.parquet": "a2a9281246ed9f2b9085b63d17f9f81d034d6bb902764aac5325e0f794230b1f",
+    "data/interim/rq1_hl/ORDI_20260605.parquet": "a774fd6eed3ed87aa022430560329e291e670d5dbbf907d8ef08d3f4431c3e0e",
+    "data/interim/rq1_hl/ORDI_20260606.parquet": "dacf7bf8405c425849fb947707d16dd9347db26b84efa233248665d16ebebc6b",
+    "data/interim/rq1_hl/TIA_20260601.parquet": "6e6cbf3b8c914a8186d2ea8e6ad05a649473875c268b5dce75dbfd09e4a689a4",
+    "data/interim/rq1_hl/TIA_20260602.parquet": "d76ec8531c853bb98c095c4eef0e820f929f97a32b6a93c10f1379173cc07355",
+    "data/interim/rq1_hl/TIA_20260603.parquet": "9a622e742f980e0ae98895610948c060856d4a055e903e23da6ffbec32086c7d",
+    "data/interim/rq1_hl/TIA_20260604.parquet": "79ebf41cb4fdf073d31ae6c63aa58b3669de607cbd04bdb1e4a58d52c2bb484b",
+    "data/interim/rq1_hl/TIA_20260605.parquet": "23a50947cfdf556bc0fcd420762e7fc886e2528b884a4b75f4d03314b745478d",
+    "data/interim/rq1_hl/TIA_20260606.parquet": "eafb541412f0f28448675c00cb5adf4526d8f70640a21652994eb555b35274db"
+  },
+  "environment": {
+    "numpy": "2.4.4",
+    "polars": "1.40.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0"
+  },
+  "source_sha256": {
+    "scripts/rq1_imputation_audit.py": "1c6a0ae16978f4019251a9383038ffae260f25462275c1e1289110d4fbffa26c",
+    "src/tda_reversals/models/logreg.py": "342d7a7580c64b9cb77c031734f661ef96443a9b848dde30f51183c7094e64d0",
+    "src/tda_reversals/features/preprocessing.py": "96d3a8125e29416f143157a3e5677a1580a249937b4d7c0e4c0ae4cfb6dbe302",
+    "src/tda_reversals/analysis/statistical_tests.py": "b14eb22f6a0909f8117260ed353a3673151350e5b32fb05e62fd393924bf11a0"
+  }
+}

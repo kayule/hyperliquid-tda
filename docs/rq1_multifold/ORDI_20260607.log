@@ -1,0 +1,51 @@
+days=['20260607', '20260608', '20260609', '20260610', '20260611', '20260612']  train_days=['20260607', '20260608', '20260609', '20260610']  test_days=['20260611', '20260612']
+<site-packages>/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260607: freezing z-stats on 5,488 fills ...
+  day 20260607: rows so far 5,488
+<site-packages>/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260608: rows so far 10,966
+<site-packages>/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260609: rows so far 16,434
+<site-packages>/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260610: rows so far 21,986
+<site-packages>/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260611: rows so far 27,560
+<site-packages>/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+<site-packages>/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  day 20260612: rows so far 33,126
+labeled n: train=21,986 test=11,140  reversal rate train=0.005 test=0.005
+
+=== RQ1 (1) discriminative ===
+AUC baseline       = 0.5795
+AUC baseline + PD  = 0.5796
+DeLong delta(PD) = +0.0001  p=0.9628
+
+=== RQ1 (2) per-PD-feature (test fold) ===
+  book_h0_entropy  cohen_d=-0.166  perm_p=0.1792
+  book_h0_max      cohen_d=+0.038  perm_p=0.7938
+  book_h0_total    cohen_d=+0.055  perm_p=0.6828
+  book_h1_max      cohen_d=+0.068  perm_p=0.6196
+  flow_h0_entropy  cohen_d=+0.070  perm_p=0.6496
+  flow_h0_max      cohen_d=-0.102  perm_p=0.5090
+  flow_h0_total    cohen_d=-0.188  perm_p=0.2016
+BH-FDR q=0.05: 0/7 PD features significant
+
+VERDICT: PD_null_on_directional_label
+RQ1_HL COMPLETE
